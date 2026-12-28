@@ -654,8 +654,6 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
       <button data-sec="wh" class="sub">المستودع</button>
       <div class="glb">التقارير</div>
       <button data-sec="staff" class="sub">الموظفون</button>
-      <div class="glb" data-adonly="1">الإدارة</div>
-      <button data-sec="staffmgr" class="sub" data-adonly="1">إدارة الموظفين</button>
     </aside>
     <main class="admain">
       <div class="adbar"><div id="adDateBox" class="dpwrap"></div><select id="adStaff" aria-label="الموظف"></select><button class="adref" id="adRefresh">تحديث</button></div>
@@ -2674,7 +2672,8 @@ var XLSX_MINI = (function(){
         (l.length ? l.map(function(x){ return '<div class="cargo-row"><span class="nm">'+esc(x.name)+'</span><button class="shipdel" style="position:static" data-staffdel="'+esc(x.id)+'" aria-label="حذف الموظف">✕</button></div>'; }).join("")
                   : '<div class="cargo-row"><span class="nm" style="color:var(--ink-soft)">لا يوجد موظفون</span></div>')+'</div>';
     }
-    return '<div class="adsub">الموظفون يظهرون كقائمة منسدلة عند الرصيف والمستودع</div>'+
+    return '<div class="adsub" style="margin-top:22px;font-weight:700">إضافة وحذف الموظفين</div>'+
+      '<div class="adsub">الموظفون يظهرون كقائمة منسدلة عند الرصيف والمستودع</div>'+
       '<div class="cargo-box"><h3>إضافة موظف</h3><div class="adinfo"><div><label for="mg_name">اسم الموظف</label><input id="mg_name" type="text" placeholder="الاسم الكامل"></div>'+
       '<div><label for="mg_sec">القسم</label><select id="mg_sec"><option value="rs">الرصيف</option><option value="ms">المستودع</option></select></div>'+
       '<button class="btn-dark" data-staffadd="1">إضافة</button></div></div>'+col("rs","موظفو الرصيف")+col("ms","موظفو المستودع");
@@ -2790,7 +2789,7 @@ var XLSX_MINI = (function(){
   /* ----- العرض العام ----- */
   function renderAdmin(){
     $("adSide").querySelectorAll("[data-sec]").forEach(function(b){ b.classList.toggle("on", b.dataset.sec===adSec); });
-    var ships = adSec==="ships" || adSec==="staffmgr";
+    var ships = adSec==="ships";
     $("adDateBox").style.display = ships ? "none" : "";
     $("adStaff").style.display = ships ? "none" : "";
     if(!ships){
@@ -2805,7 +2804,7 @@ var XLSX_MINI = (function(){
       $("adStaff").innerHTML='<option value="all">كل الموظفين</option>'+so.map(function(o){ return '<option value="'+esc(o.key)+'">'+esc(o.name)+(o.sec?' — '+o.sec:'')+'</option>'; }).join("");
       $("adStaff").value=adStaff;
     }
-    $("adBody").innerHTML = adSec==="dock" ? adSectionView("dock") : adSec==="wh" ? adSectionView("wh") : adSec==="staff" ? adStaffPage() : adSec==="staffmgr" ? adStaffMgr() : (adShip ? adShipPage() : adShipsList());
+    $("adBody").innerHTML = adSec==="dock" ? adSectionView("dock") : adSec==="wh" ? adSectionView("wh") : adSec==="staff" ? adStaffPage()+(ro() || adStaff!=="all" ? "" : adStaffMgr()) : (adShip ? adShipPage() : adShipsList());
   }
   function scheduleAdRender(){
     clearTimeout(adRT);
