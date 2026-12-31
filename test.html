@@ -297,6 +297,31 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
 .shth{font-size:12px;color:var(--ink-soft);margin:8px 2px 4px}
 .shty{margin-bottom:7px}.shty input{min-width:0;width:100%}.shty .seldel{width:40px;padding:0}
 .shadd{width:100%;padding:10px;border:1.5px dashed #CFC5B0;background:none;border-radius:9px;color:var(--ink-soft);font-weight:600;font-size:13.5px;cursor:pointer}
+.tycard{background:#fff;border:1px solid #E3DCCD;border-radius:14px;overflow:hidden;margin:14px 0 18px;box-shadow:0 1px 2px rgba(14,27,42,.05)}
+.tytop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 18px 14px;border-bottom:1px solid #ECE6DA}
+.tytop small{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:2px}
+.tytop h4{margin:0;font-family:inherit;font-size:18px;font-weight:700;color:var(--hull);line-height:1.4;overflow-wrap:anywhere}
+.tyunit{flex:none;font-size:12px;color:var(--ink-soft)}
+.tyrow{padding:16px 18px}.tyrow+.tyrow,.tyrow+.tyform,.tyform+.tyrow{border-top:1px solid #ECE6DA}
+.tyhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;margin-bottom:8px}
+.tyhead strong{font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.tyedit{flex:none;border:1px solid #DDD5C6;background:#fff;border-radius:8px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:600;color:var(--hull);cursor:pointer}
+.tybar{height:8px;border-radius:8px;background:#ECE6DA;overflow:hidden}.tybar i{display:block;height:100%;border-radius:8px;background:var(--sea)}.tybar.over i{background:var(--alert)}
+.typct{font-size:12.5px;color:var(--ink-soft);margin:6px 0 12px}.typct b{color:var(--ink)}
+.tynums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tynums>div{padding:0 12px;border-inline-start:1px solid #ECE6DA;min-width:0}.tynums>div:first-child{padding-inline-start:0;border:none}.tynums>div:last-child{padding-inline-end:0}
+.tynums small{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:3px}
+.tynums b{display:inline-block;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:clamp(13px,3.9vw,18px);font-weight:700;color:var(--hull);white-space:nowrap}.tynums .rem b{color:#1F6E58}.tynums .neg b{color:var(--alert)}
+.tytotal{padding:14px 18px 16px;background:#FAF7F0;border-top:1px solid #ECE6DA}.tytotal strong{display:block;font-size:14px;margin-bottom:9px}
+.tynone{padding:22px 18px;text-align:center;color:var(--ink-soft);font-size:14px}
+.tyadd{display:block;width:100%;border:none;border-top:1px solid #ECE6DA;background:#fff;padding:15px;font-family:inherit;font-size:14px;font-weight:700;color:var(--sea);cursor:pointer}
+.tyform{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px;background:#FAF7F0;border-top:1px solid #ECE6DA}
+.tyf{min-width:0}.tyf label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
+.tyf input{width:100%;padding:11px 12px;border:1px solid #D5CCBA;border-radius:9px;background:#fff;font-family:inherit;font-size:16px;outline:none}
+.tyf input:focus-visible{border-color:var(--hull);box-shadow:0 0 0 3px rgba(14,27,42,.08)}.tyf input[readonly]{background:#F1ECE1;color:var(--ink-soft)}
+.tyacts{grid-column:1/-1;display:flex;align-items:center;gap:8px}.tyacts .btn-sea,.tyacts .btn-ghost{padding:11px 22px;font-size:14px;border-radius:9px;font-family:inherit}
+.tydel{margin-inline-start:auto;border:none;background:none;color:var(--alert);font-family:inherit;font-size:13.5px;font-weight:600;padding:11px 4px;cursor:pointer}
+.tyedit:focus-visible,.tyadd:focus-visible,.tydel:focus-visible{outline:2px solid var(--hull);outline-offset:-2px}
 .fhint{font-size:11.5px;color:var(--ink-soft);margin:6px 2px 0}
 .cargo-row.rem{background:#EAF5F1}
 .ed-grid{display:grid;gap:10px;margin-bottom:16px}
@@ -358,8 +383,6 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
 .dprow input{width:18px;height:18px;accent-color:var(--hull)}
 .adinfo select{width:100%;padding:10px 12px;border:1.5px solid #DDD5C6;border-radius:9px;background:#FBF9F5;font-family:inherit;font-size:14px}
 .adinfo .btn-dark{width:100%;padding:12px;border-radius:11px}
-.tin{width:100%;min-width:76px;padding:8px 10px;border:1.5px solid #DDD5C6;border-radius:8px;background:#FBF9F5;font-family:inherit;font-size:13.5px;outline:none}
-.tin:focus-visible{border-color:var(--hull);background:#fff}
 .exrow{display:flex;gap:8px}.exrow .exbtn{flex:1;padding:12px 6px}
 .mrow{display:flex;gap:8px;margin-bottom:8px}.mrow input{flex:1}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
@@ -1212,7 +1235,7 @@ var XLSX_MINI = (function(){
       $("adSub").textContent = ro() ? "Sh — عرض فقط" : "المستخدم: Admin";
       document.querySelectorAll("[data-adonly]").forEach(function(el){ el.style.display = ro() ? "none" : ""; });
       $("admin").classList.add("active");
-      adSec = "ships"; adShip = ""; adDates = []; adStaff = "all"; adStatus = "all"; shDates = [];
+      tyForm=""; adSec = "ships"; adShip = ""; adDates = []; adStaff = "all"; adStatus = "all"; shDates = [];
       renderAdmin(); startSync();
       return;
     }
@@ -2491,7 +2514,7 @@ var XLSX_MINI = (function(){
         (to.length ? to.map(function(t){ return '<div class="cargo-row"><span class="nm">'+esc(t)+'</span><span class="wt mono">'+fmtKg(tm[t]/1000)+'</span></div>'; }).join("") : '<div class="cargo-row"><span class="nm">لا بيانات</span></div>')+'</div>';
     }
     effMerchants(s, list).forEach(function(m){
-      h+='<div class="adsub">'+merTitle(m)+'</div><div class="cargo-box"><div class="tblwrap"><table class="rt">'+merchantTable(s,m,list,dates,false)+'</table></div></div>';
+      h+='<div class="adsub">'+merTitle(m)+'</div><div class="cargo-box"><div class="tblwrap"><table class="rt">'+merchantTable(m,list,dates)+'</table></div></div>';
     });
     var gs=groupByType(day);
     h+='<div class="adsub">السيارات حسب النوع</div><div class="cargo-box"><div class="tblwrap"><table class="rt"><tr><th>النوع</th><th>السيارات</th><th>🟢 مستودع</th><th>🟡 رصيف</th><th>الوزن (كجم)</th></tr>'+
@@ -2669,36 +2692,74 @@ var XLSX_MINI = (function(){
     cloud.write([["set","ships/"+shipId,{ merchants:ms, company:ms.map(function(m){ return m.name; }).join("، "), ts:Date.now() }]]);
   }
   /* جدول التاجر: الصفوف أنواع الحمولة، الكمية الكلية والمفرغة والمتبقي */
-  function merchantTable(s, m, list, dates, editable){
-    var mx=maxDate(dates), hasD=!!dates.length && !editable, tT=0, tU=0, tR=0, tP=0;
+  function merchantTable(m, list, dates){
+    var mx=maxDate(dates), hasD=!!dates.length, tT=0, tU=0, tR=0, tP=0;
     var rows=m.types.map(function(t){
       var total=Math.round(t.ton*1000), unl=kgFor(list,m.id,t.name,mx), per=hasD ? kgFor(list,m.id,t.name,"",dates) : 0, rem=total-unl;
       tT+=total; tU+=unl; tP+=per; if(total) tR+=rem;
-      var at='data-m="'+esc(m.id)+'" '+(t.extra ? 'data-x="'+esc(t.name)+'"' : 'data-i="'+t.i+'"');
-      var c1 = editable && !t.extra ? '<input class="tin" '+at+' data-f="name" aria-label="اسم النوع" value="'+esc(t.name)+'">' : esc(t.name);
-      var c2 = editable ? '<input class="tin mono ltr" '+at+' data-f="total" aria-label="الكمية الكلية بالكيلوغرام" inputmode="decimal" placeholder="0" value="'+(total||"")+'">' : (total ? num(total) : "—");
-      return '<tr><td>'+c1+'</td><td class="mono">'+c2+'</td><td class="mono">'+num(unl)+'</td>'+
+      return '<tr><td>'+esc(t.name)+'</td><td class="mono">'+(total ? num(total) : "—")+'</td><td class="mono">'+num(unl)+'</td>'+
         '<td class="mono" style="color:'+(total && rem<0?'var(--alert)':'#1F6E58')+'">'+(total ? num(rem) : "—")+'</td>'+
-        (hasD ? '<td class="mono">'+num(per)+'</td>' : '')+
-        (editable ? '<td class="racts">'+(t.extra ? '' : '<button class="del" data-typedel="'+esc(m.id)+'|'+t.i+'" aria-label="حذف النوع">✕</button>')+'</td>' : '')+'</tr>';
+        (hasD ? '<td class="mono">'+num(per)+'</td>' : '')+'</tr>';
     }).join("");
-    var head='<tr><th>النوع</th><th>الكمية الكلية (كجم)</th><th>المفرغة (كجم)</th><th>المتبقي (كجم)</th>'+(hasD?'<th>المفرغ في الفترة (كجم)</th>':'')+(editable?'<th></th>':'')+'</tr>';
-    var tot='<tr style="font-weight:700;background:#FFF9EC"><td>الإجمالي</td><td class="mono">'+(tT?num(tT):"—")+'</td><td class="mono">'+num(tU)+'</td><td class="mono">'+(tT?num(tR):"—")+'</td>'+(hasD?'<td class="mono">'+num(tP)+'</td>':'')+(editable?'<td></td>':'')+'</tr>';
-    return head+(rows ? rows+tot : '<tr><td colspan="'+(editable||hasD?5:4)+'">لا أنواع معرّفة لهذا التاجر بعد</td></tr>');
+    var head='<tr><th>النوع</th><th>الكمية الكلية (كجم)</th><th>المفرغة (كجم)</th><th>المتبقي (كجم)</th>'+(hasD?'<th>المفرغ في الفترة (كجم)</th>':'')+'</tr>';
+    var tot='<tr style="font-weight:700;background:#FFF9EC"><td>الإجمالي</td><td class="mono">'+(tT?num(tT):"—")+'</td><td class="mono">'+num(tU)+'</td><td class="mono">'+(tT?num(tR):"—")+'</td>'+(hasD?'<td class="mono">'+num(tP)+'</td>':'')+'</tr>';
+    return head+(rows ? rows+tot : '<tr><td colspan="'+(hasD?5:4)+'">لا أنواع معرّفة لهذا التاجر بعد</td></tr>');
   }
   function merTitle(m){ return m.virt && m.id==="_" && !m.name ? 'الأنواع المسجّلة' : (m.name==="سيارات بلا تاجر محدد" ? '' : 'الزبون أو التاجر: ')+esc(m.name); }
+  /* ----- تبويب الأنواع: عرض نظيف، والخانات تظهر عند التعديل أو الإضافة فقط ----- */
+  var tyForm="";                                   /* "add|تاجر" أو "e|تاجر|رقم" أو "x|تاجر|اسم" */
+  function tyFormHTML(kind, m, t){
+    var add=kind==="add", id=esc(m.id);
+    return '<div class="tyform">'+
+      '<div class="tyf"><label for="ty_name">اسم النوع</label><input id="ty_name" type="text" placeholder="صويا، ذرة…" value="'+esc(t?t.name:"")+'"'+(kind==="x"?' readonly':'')+'></div>'+
+      '<div class="tyf"><label for="ty_kg">الكمية الكلية (كجم)</label><input id="ty_kg" class="mono ltr" type="text" inputmode="decimal" placeholder="0" value="'+(t&&t.ton?num(Math.round(t.ton*1000)):"")+'"></div>'+
+      '<div class="tyacts"><button class="btn-sea" data-tysave="1">'+(add?'إضافة':'حفظ')+'</button><button class="btn-ghost" data-tycancel="1">إلغاء</button>'+
+      (kind==="e" ? '<button class="tydel" data-typedel="'+id+'|'+t.i+'">حذف النوع</button>' : '')+'</div></div>';
+  }
+  function tyNums(total, unl){
+    var rem=total-unl;
+    function c(l,v,k){ return '<div'+(k?' class="'+k+'"':'')+'><small>'+l+'</small><b>'+v+'</b></div>'; }
+    return '<div class="tynums">'+c('الكلية', total?num(total):"—")+c('المفرغة', num(unl))+c('المتبقي', total?num(rem):"—", total&&rem<0?'neg':'rem')+'</div>';
+  }
+  function tyBar(total, unl){
+    if(!total) return '';
+    var p=unl/total*100, t=(p>0&&p<0.1) ? "أقل من 0.1" : (Math.floor(p*10)/10).toLocaleString("en-US");
+    return '<div class="tybar'+(p>100?' over':'')+'"><i style="width:'+Math.min(100,p).toFixed(1)+'%"></i></div><div class="typct">أُفرغ <b class="ltr" style="unicode-bidi:isolate">'+t+'%</b></div>';
+  }
   function adTypesTab(s, list){
     var ms=effMerchants(s, list);
     if(!ms.length) return '<div class="empty"><b>لا توجد أنواع بعد</b>'+(ro()?'':'<p>أضف التاجر وأنواعه من «تعديل بيانات الباخرة».</p>')+'</div>';
-    var h=ro() ? '' : '<div class="adsub">'+(merchantsOf(s).length ? 'اكتب الكمية الكلية لكل نوع بالكيلوغرام، وتُحسب المفرغة من السيارات المغلقة' : 'لتحديد وزن كل نوع اضغط «تعديل بيانات الباخرة»، وستجد الأنواع المسجّلة جاهزة هناك')+'</div>';
+    var h=(!ro() && !merchantsOf(s).length) ? '<div class="adsub">لتحديد وزن كل نوع اضغط «تعديل بيانات الباخرة»، وستجد الأنواع المسجّلة جاهزة هناك</div>' : '';
     ms.forEach(function(m){
-      var ed=!ro() && !m.virt;
-      h+='<div class="cargo-box"><h3>'+merTitle(m)+'</h3><div class="tblwrap"><table class="rt">'+merchantTable(s,m,list,[],ed)+'</table></div>'+
-        (!ed ? '' : '<div class="adinfo"><div><label for="tn_'+esc(m.id)+'">اسم النوع</label><input id="tn_'+esc(m.id)+'" type="text" placeholder="صويا، ذرة…"></div>'+
-        '<div><label for="tq_'+esc(m.id)+'">الكمية الكلية (كجم)</label><input id="tq_'+esc(m.id)+'" class="mono ltr" inputmode="decimal" placeholder="0"></div>'+
-        '<button class="btn-dark" data-typeadd="'+esc(m.id)+'">＋ إضافة نوع</button></div>')+'</div>';
+      var ed=!ro() && !m.virt, orphan=m.virt && merchantsOf(s).length, T=0, U=0;
+      var rows=m.types.map(function(t){
+        var total=Math.round(t.ton*1000), unl=kgFor(list,m.id,t.name,""), key=(t.extra?"x|":"e|")+m.id+"|"+(t.extra?t.name:t.i);
+        T+=total; U+=unl;
+        if(ed && tyForm===key) return tyFormHTML(t.extra?"x":"e", m, t);
+        return '<div class="tyrow"><div class="tyhead"><strong>'+esc(t.name)+'</strong>'+
+          (ed ? '<button class="tyedit" data-tyopen="'+esc(key)+'">'+(total?'تعديل':'تحديد الكمية')+'</button>' : '')+'</div>'+
+          tyBar(total,unl)+tyNums(total,unl)+'</div>';
+      }).join("");
+      h+='<section class="tycard"><header class="tytop"><div><small>'+(orphan?'تنبيه':m.name?'الزبون أو التاجر':'الباخرة')+'</small><h4>'+esc(m.name||"الأنواع المسجّلة")+'</h4></div>'+
+        '<span class="tyunit">الأوزان بالكيلوغرام</span></header>'+
+        (rows || '<div class="tynone">لا أنواع محدّدة لهذا التاجر بعد</div>')+
+        (m.types.length>1 ? '<div class="tytotal"><strong>الإجمالي</strong>'+tyNums(m.types.every(function(t){ return t.ton>0; }) ? T : 0, U)+'</div>' : '')+
+        (!ed ? '' : tyForm==="add|"+m.id ? tyFormHTML("add", m, null) : '<button class="tyadd" data-tyopen="add|'+esc(m.id)+'">＋ إضافة نوع</button>')+'</section>';
     });
     return h;
+  }
+  function tySave(){
+    var s=shipById(adShip); if(!s || !tyForm) return;
+    var p=tyForm.split("|"), kind=p[0], key=p.slice(2).join("|"), nm=$("ty_name").value.trim(), q=kgIn($("ty_kg").value);
+    if(!nm){ toast("أدخل اسم النوع."); $("ty_name").focus(); return; }
+    if(q!=="" && (isNaN(+q) || +q<0)){ toast("أدخل الكمية الكلية بالكيلوغرام بشكل صحيح."); $("ty_kg").focus(); return; }
+    var ms=clone(merchantsOf(s)), m=ms.filter(function(x){ return x.id===p[1]; })[0]; if(!m) return;
+    m.types=m.types||[];
+    var row=kind==="e" ? m.types[+key] : null; if(kind==="e" && !row) return;
+    if(m.types.some(function(t){ return t!==row && normName(t.name)===normName(nm); })){ toast("هذا النوع موجود لهذا التاجر."); return; }
+    if(!row){ row={}; m.types.push(row); }
+    row.name=nm; row.totalTon=q==="" ? 0 : Number(q)/1000;
+    tyForm=""; saveMerchants(s.id, ms); renderAdmin(); toast(kind==="add" ? "تمت إضافة النوع." : "تم الحفظ.");
   }
 
   /* ----- فترات الدوام في الباخرة: البدء والانتهاء والملاحظات + Excel لكل فترة ----- */
@@ -2792,7 +2853,7 @@ var XLSX_MINI = (function(){
     clearTimeout(adRT);
     adRT=setTimeout(function(){
       var a=document.activeElement;
-      var busy = (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && $("adBody").contains(a)) || helmDrag ||
+      var busy = (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && $("adBody").contains(a)) || helmDrag || (tyForm && $("ty_kg")) ||
                  $("edModal").classList.contains("on") || $("shipModal").classList.contains("on") || $("modal").classList.contains("on");
       if(busy){ scheduleAdRender(); return; }
       if($("admin").classList.contains("active")) renderAdmin();
@@ -2809,7 +2870,7 @@ var XLSX_MINI = (function(){
   $("adMenuBtn").addEventListener("click", function(){ sideOpen(!$("adSide").classList.contains("open")); });
   $("adOv").addEventListener("click", function(){ sideOpen(false); });
   $("adSide").querySelectorAll("[data-sec]").forEach(function(b){
-    b.addEventListener("click", function(){ adSec=b.dataset.sec; adShip=""; adStaff="all"; sideOpen(false); renderAdmin(); });
+    b.addEventListener("click", function(){ tyForm=""; adSec=b.dataset.sec; adShip=""; adStaff="all"; sideOpen(false); renderAdmin(); });
   });
   function dpChange(ev){
     var t=ev.target; if(!t.dataset) return;
@@ -2953,17 +3014,11 @@ var XLSX_MINI = (function(){
   });
 
   /* ----- أحداث لوحة المدير (تفويض) ----- */
+  $("adBody").addEventListener("keydown", function(ev){
+    if(!ev.target.id || ev.target.id.indexOf("ty_")!==0) return;
+    if(ev.key==="Enter"){ ev.preventDefault(); tySave(); } else if(ev.key==="Escape"){ tyForm=""; renderAdmin(); }
+  });
   $("adBody").addEventListener("change", function(ev){
-    var tt=ev.target;
-    if(tt.classList && tt.classList.contains("tin")){
-      var sI=shipById(adShip); if(!sI) return;
-      var msI=clone(merchantsOf(sI)), mI=msI.filter(function(x){ return x.id===tt.dataset.m; })[0], rI=mI && tt.dataset.x===undefined && (mI.types||[])[+tt.dataset.i];
-      if(mI && tt.dataset.x!==undefined){ rI={ name:tt.dataset.x, totalTon:0 }; (mI.types=mI.types||[]).push(rI); }
-      if(!rI) return;
-      if(tt.dataset.f==="name"){ var nv=tt.value.trim(); if(!nv){ toast("اسم النوع مطلوب."); renderAdmin(); return; } rI.name=nv; }
-      else { var v=toLatin(tt.value).replace(/,/g,"").trim(), nn=v===""?0:Number(v); if(isNaN(nn)||nn<0){ toast("أدخل كمية صحيحة بالكيلوغرام."); renderAdmin(); return; } rI.totalTon=nn/1000; }
-      saveMerchants(sI.id, msI); toast("تم الحفظ."); return;
-    }
     var t=ev.target; if(!t.dataset) return;
     if(t.dataset.shstaff){ adShipStaff=t.value||"all"; renderAdmin(); }
     else if(t.dataset.shstatus){ adStatus=t.value||"all"; renderAdmin(); }
@@ -2981,22 +3036,14 @@ var XLSX_MINI = (function(){
     if(ro() && !(d.back || d.st || d.staffrow)) return;
     if(d.newship){ openShipModal(null); return; }
     if(d.exdays){ var sx2=shipById(adShip); if(sx2) exportDays(sx2); return; }
-    if(d.typeadd){
-      var sa=shipById(adShip); if(!sa) return;
-      var nm2=($("tn_"+d.typeadd).value||"").trim(), q2=toLatin($("tq_"+d.typeadd).value).replace(/,/g,"").trim();
-      if(nm2.length<1){ toast("أدخل اسم النوع."); return; }
-      if(q2!=="" && (isNaN(+q2) || +q2<0)){ toast("أدخل الكمية الكلية بالكيلوغرام بشكل صحيح."); return; }
-      var ms2=clone(merchantsOf(sa)), mm=ms2.filter(function(x){ return x.id===d.typeadd; })[0]; if(!mm) return;
-      mm.types=mm.types||[];
-      if(mm.types.some(function(t){ return normName(t.name)===normName(nm2); })){ toast("هذا النوع موجود لهذا التاجر."); return; }
-      mm.types.push({ name:nm2, totalTon: q2==="" ? 0 : Number(q2)/1000 });
-      saveMerchants(sa.id, ms2); toast("تمت إضافة النوع."); return;
-    }
+    if(d.tyopen){ tyForm=d.tyopen; renderAdmin(); var fi=$(tyForm.charAt(0)==="a" ? "ty_name" : "ty_kg"); if(fi){ fi.focus(); if(fi.id==="ty_kg") fi.select(); } return; }
+    if(d.tycancel){ tyForm=""; renderAdmin(); return; }
+    if(d.tysave){ tySave(); return; }
     if(d.typedel){
       var sd2=shipById(adShip); if(!sd2) return;
       var parts=d.typedel.split("|"), ms3=clone(merchantsOf(sd2)), m3=ms3.filter(function(x){ return x.id===parts[0]; })[0], row3=m3 && (m3.types||[])[+parts[1]];
       if(!row3) return;
-      ask("حذف النوع","هل تريد حذف النوع «"+row3.name+"» من جدول «"+m3.name+"»؟ لا تُحذف السيارات المسجّلة.", function(){ m3.types.splice(+parts[1],1); saveMerchants(sd2.id, ms3); toast("تم حذف النوع."); });
+      ask("حذف النوع","هل تريد حذف النوع «"+row3.name+"» من جدول «"+m3.name+"»؟ لا تُحذف السيارات المسجّلة.", function(){ m3.types.splice(+parts[1],1); tyForm=""; saveMerchants(sd2.id, ms3); toast("تم حذف النوع."); });
       return;
     }
     if(d.staffadd){
@@ -3013,8 +3060,8 @@ var XLSX_MINI = (function(){
       ask("حذف الموظف","هل تريد حذف الموظف «"+sx.name+"» من قائمة "+(sx.section==="rs"?"الرصيف":"المستودع")+"؟ لا تتأثر السيارات التي سجّلها سابقاً.", function(){ cloud.write([["del","staff/"+sx.id]]); toast("تم حذف الموظف."); });
       return;
     }
-    if(d.back){ adShip=""; renderAdmin(); return; }
-    if(d.st){ adShipTab=d.st; adShipStaff="all"; renderAdmin(); return; }
+    if(d.back){ tyForm=""; adShip=""; renderAdmin(); return; }
+    if(d.st){ tyForm=""; adShipTab=d.st; adShipStaff="all"; renderAdmin(); return; }
     if(d.staffrow){ adStaff=d.staffrow; renderAdmin(); return; }
     if(d.shedit){ var s1=shipById(adShip); if(s1) openShipModal(s1); return; }
     if(d.shstate){
