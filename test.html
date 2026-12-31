@@ -291,6 +291,12 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
 .pact{padding:0 15px 12px}.pact .exbtn{margin:0;padding:11px}
 .psug{display:flex;flex-wrap:wrap;gap:7px}.psug:not(:empty){margin-top:8px}
 .psug button{padding:10px 15px;border:1.5px solid #E3C98B;background:#FFF9EC;border-radius:9px;font-size:15px;font-weight:700;color:var(--hull);cursor:pointer}
+.ed-grid .full{grid-column:1/-1}
+.shm{border:1px solid #E3DCCD;border-radius:11px;padding:10px;margin-bottom:10px;background:#FCFAF5}
+.shth,.shty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:7px}
+.shth{font-size:12px;color:var(--ink-soft);margin:8px 2px 4px}
+.shty{margin-bottom:7px}.shty input{min-width:0;width:100%}.shty .seldel{width:40px;padding:0}
+.shadd{width:100%;padding:10px;border:1.5px dashed #CFC5B0;background:none;border-radius:9px;color:var(--ink-soft);font-weight:600;font-size:13.5px;cursor:pointer}
 .fhint{font-size:11.5px;color:var(--ink-soft);margin:6px 2px 0}
 .cargo-row.rem{background:#EAF5F1}
 .ed-grid{display:grid;gap:10px;margin-bottom:16px}
@@ -577,9 +583,7 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
         <div class="f" id="f_merchant" style="display:none"><label for="i_merchant">الزبون أو التاجر</label>
           <select id="i_merchant"></select><div class="msg"></div></div>
         <div class="f" id="f_cargo"><label for="i_cargo_sel">نوع الشحنة</label>
-          <div class="selrow"><select id="i_cargo_sel"></select>
-            <button type="button" class="seldel" id="cargoDel" aria-label="حذف النوع المحدد من القائمة" style="display:none">✕</button></div>
-          <input id="i_cargo" type="text" placeholder="اكتب النوع الجديد: صويا، ذرة…" style="display:none;margin-top:8px"><div class="msg"></div></div>
+          <div class="selrow"><select id="i_cargo_sel"></select></div><div class="msg"></div></div>
         <div class="f" id="f_receipt"><label for="i_receipt">رقم الإيصال</label>
           <input id="i_receipt" type="tel" inputmode="numeric" pattern="[0-9]*" class="mono ltr" placeholder="0000"><p class="fhint" id="receiptHint" style="display:none">رقم مقترح — طابِقه مع الدفتر، ويمكنك تعديله.</p><div class="msg"></div></div>
         <div class="f" id="f_arrive"><label for="i_arrive">وقت الوصول إلى الرصيف<button class="now" data-now="i_arrive">الآن</button></label>
@@ -689,8 +693,8 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
     <h3 id="shTitle">باخرة جديدة</h3>
     <div class="ed-grid">
       <div><label for="sh_name">اسم الباخرة</label><input id="sh_name" type="text" placeholder="اسم الباخرة"></div>
-      <div><label>الزبون أو التاجر</label><div id="sh_merchants"></div><button type="button" class="btn-ghost" id="sh_addm" style="width:100%;margin-top:2px">＋ إضافة تاجر آخر</button></div>
-      <div><label for="sh_weight">وزن الباخرة الإجمالي (بالكيلوغرام)</label><input id="sh_weight" type="text" inputmode="decimal" class="mono ltr" placeholder="0"></div>
+      <div class="full"><label>الزبون أو التاجر، وأنواع حمولته</label><div id="sh_merchants"></div><button type="button" class="btn-ghost" id="sh_addm" style="width:100%;margin-top:2px">＋ إضافة تاجر آخر</button></div>
+      <div><label for="sh_weight">وزن الباخرة الإجمالي (بالكيلوغرام)</label><input id="sh_weight" type="text" inputmode="decimal" class="mono ltr" placeholder="يُجمع من الأنواع إن تُرك فارغاً"><p class="fhint" id="sh_sum"></p></div>
       <div><label for="sh_date">تاريخ الوصول</label><input id="sh_date" type="date"></div>
     </div>
     <div class="modal-acts"><button class="btn-ghost" id="shNo">إلغاء</button><button class="btn-dark" id="shYes">إنشاء</button></div>
@@ -908,7 +912,6 @@ var XLSX_MINI = (function(){
   var pad = function(n){ return String(n).padStart(2,"0"); };
   var num = function(n){ return Number(n||0).toLocaleString("en-US"); };
   function cars(n){ n=Number(n)||0; if(n===1) return "سيارة واحدة"; if(n===2) return "سيارتان"; return num(n)+(n>=3&&n<=10?" سيارات":" سيارة"); }
-  function tons(kg){ return (Number(kg||0)/1000).toLocaleString("en-US",{maximumFractionDigits:3}); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
   function nowHM(){ var d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); }
@@ -928,14 +931,38 @@ var XLSX_MINI = (function(){
   function shipTotalTon(s){
     var w=Number(s && s.weightTon)||0; if(w>=500000) w=w/1000;   /* لا توجد باخرة بهذا الحجم بالطن: أُدخل بالكيلوغرام */
     if(w>0) return w;
-    var t=0; merchantsOf(s).forEach(function(m){ (m.types||[]).forEach(function(x){ t+=Number(x.totalTon)||0; }); }); return t;
+    var t=0; merchantsOf(s).forEach(function(m){ (m.types||[]).forEach(function(x){ t+=typeTon(x); }); }); return t;
+  }
+  /* كمية النوع مخزّنة بالطن (والإدخال والعرض بالكيلوغرام) */
+  function typeTon(t){ var w=Number(t && t.totalTon)||0; return w>=500000 ? w/1000 : w; }
+  /* تاجر السيارة: سيارات سُجّلت قبل تحديد التاجر تُنسب إليه إن كان للباخرة تاجر واحد. "_" = بلا تاجر */
+  function merOf(e){
+    var ms=merchantsOf(D().ships[e.shipId]);
+    if(e.merchant && ms.some(function(m){ return m.id===e.merchant; })) return e.merchant;
+    return (!e.merchant && ms.length===1) ? ms[0].id : "_";
+  }
+  function merName(e){
+    if(e.merchantName) return e.merchantName;
+    var s=D().ships[e.shipId], id=merOf(e), m=merchantsOf(s).filter(function(x){ return x.id===id; })[0];
+    return m ? m.name : (!merchantsOf(s).length && s && s.company) || "—";
+  }
+  /* التجار بأنواعهم: ما حدّده المدير + كل نوع مسجّل فعلاً في السيارات (extra) */
+  function effMerchants(s, list){
+    var ms=merchantsOf(s), out=ms.map(function(m){
+      return { id:m.id, name:m.name, types:(m.types||[]).map(function(t,i){ return { name:t.name, ton:typeTon(t), i:i }; }) }; });
+    list.forEach(function(e){
+      var id=merOf(e), m=out.filter(function(x){ return x.id===id; })[0], t=typeOf(e);
+      if(!m){ m={ id:"_", name:ms.length ? "سيارات بلا تاجر محدد" : ((s && s.company) || ""), types:[], virt:true }; out.push(m); }
+      if(!m.types.some(function(x){ return normName(x.name)===normName(t); })) m.types.push({ name:t, ton:0, extra:true });
+    });
+    return out;
   }
   /* المُفرَّغ بالكيلو لتاجر ونوع (حتى تاريخ، أو ضمن تواريخ محددة) */
   function kgFor(list, mid, tname, upto, dates){
     var nt = tname==null ? null : normName(tname), sum=0;
     list.forEach(function(e){
       if(!e.closed) return;
-      if(mid!=null && e.merchant!==mid) return;
+      if(mid!=null && merOf(e)!==mid) return;
       if(nt!==null && normName(typeOf(e))!==nt) return;
       var d=eWhDate(e);
       if(upto && d>upto) return;
@@ -951,9 +978,9 @@ var XLSX_MINI = (function(){
   function byCreatedDesc(a,b){ return (b.createdAt||0)-(a.createdAt||0); }
 
   /* ---- تفضيلات الجهاز (الباخرة المختارة، الموظف، الدوام، أنواع الشحنة) ---- */
-  var prefs = { merchantId:"", shipId:"", staff:"", shift:"صباحي", sess:{}, workDate:"", workStamp:"", cargos:[], hidden:[], view:"cargo" };
+  var prefs = { merchantId:"", shipId:"", staff:"", shift:"صباحي", sess:{}, workDate:"", workStamp:"", view:"cargo" };
   function loadPrefs(){
-    var d = { merchantId:"", shipId:"", staff:"", shift:"صباحي", sess:{}, workDate:"", workStamp:"", cargos:[], hidden:[], view:"cargo" };
+    var d = { merchantId:"", shipId:"", staff:"", shift:"صباحي", sess:{}, workDate:"", workStamp:"", view:"cargo" };
     try{
       var v = JSON.parse(localStorage.getItem("port_prefs_v4_"+uid) || "null");
       if(v && typeof v==="object") Object.keys(d).forEach(function(k){ if(v[k]!==undefined) d[k]=v[k]; });
@@ -1593,64 +1620,25 @@ var XLSX_MINI = (function(){
     renderCargoSelect();
   }
   $("i_merchant").addEventListener("change", function(){ prefs.merchantId=$("i_merchant").value; savePrefs(); flag("merchant",""); renderCargoSelect(""); });
-  /* أنواع التاجر المختار كما عرّفها المدير: null = إدخال حر */
-  function definedTypes(){
-    var ms=shipMerchants(); if(!ms.length) return null;
-    var m=ms.filter(function(x){ return x.id===prefs.merchantId; })[0]; if(!m) return [];
-    var names=(m.types||[]).map(function(t){ return String(t.name||"").trim(); }).filter(Boolean);
-    return names.length ? names : null;
-  }
-
-  /* ---- قائمة أنواع الشحنة (الرصيف) ---- */
-  function cargoList(){
-    var seen={}, out=[], hid=prefs.hidden||[];
-    function add(c){ c=String(c||"").trim(); if(!c || seen[c] || hid.indexOf(c)>-1) return; seen[c]=1; out.push(c); }
-    (prefs.cargos||[]).forEach(add);
-    entriesOfShip().sort(byCreatedDesc).forEach(function(e){ add(e.cargo); });
+  /* ---- أنواع الشحنة: يحدّدها المدير، والرصيف يختار فقط ---- */
+  function cargoTypes(){
+    var ms=shipMerchants(), m=null, out=[];
+    function add(c){ c=String(c||"").trim(); if(c && !out.some(function(x){ return normName(x)===normName(c); })) out.push(c); }
+    if(ms.length){ m=ms.filter(function(x){ return x.id===prefs.merchantId; })[0]; if(!m) return null; (m.types||[]).forEach(function(t){ add(t.name); }); }
+    /* باخرة قديمة لم تُحدَّد أنواعها بعد: نعرض الأنواع المسجّلة في سياراتها */
+    if(!out.length){ var es=entriesOfShip().sort(byCreatedAsc); es.forEach(function(e){ if(m && merOf(e)===m.id) add(e.cargo); }); if(!out.length) es.forEach(function(e){ add(e.cargo); }); }
     return out;
   }
-  function cargoValue(){ var v=$("i_cargo_sel").value; return v==="__new" ? $("i_cargo").value.trim() : v; }
-  function cargoFocusEl(){ return $("i_cargo_sel").value==="__new" ? $("i_cargo") : $("i_cargo_sel"); }
-  function syncCargoNew(){
-    var v=$("i_cargo_sel").value, isNew = v==="__new";
-    $("i_cargo").style.display = isNew ? "" : "none";
-    $("cargoDel").style.display = (!isNew && v && !definedTypes()) ? "" : "none";
-  }
+  function cargoValue(){ return $("i_cargo_sel").value; }
   function renderCargoSelect(keep){
-    var defined=definedTypes(), list=defined || cargoList(), cur = keep===undefined ? $("i_cargo_sel").value : keep;
-    var ph = (defined && !defined.length) ? 'اختر الزبون أو التاجر أولاً…' : 'اختر نوع الشحنة…';
-    $("i_cargo_sel").innerHTML = '<option value="">'+ph+'</option>' +
-      list.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("") +
-      (defined ? '' : '<option value="__new">＋ إضافة نوع جديد…</option>');
-    var okv = cur && ((!defined && cur==="__new") || list.indexOf(cur)>-1);
-    $("i_cargo_sel").value = okv ? cur : (defined ? "" : (list.length ? "" : "__new"));
-    syncCargoNew();
+    var list=cargoTypes(), sel=$("i_cargo_sel"), cur = keep===undefined ? sel.value : keep, ed=editId && findEntry(editId);
+    var ph = list===null ? 'اختر الزبون أو التاجر أولاً…' : list.length ? 'اختر نوع الشحنة…' : prefs.shipId ? 'لم يحدّد المدير أنواع الشحنة بعد' : 'اختر الباخرة أولاً…';
+    list=list||[];
+    if(ed && ed.cargo && list.indexOf(ed.cargo)<0) list=list.concat([ed.cargo]);
+    sel.innerHTML='<option value="">'+ph+'</option>'+list.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
+    sel.value = list.indexOf(cur)>-1 ? cur : "";
   }
-  function setCargo(v){
-    var defined=definedTypes();
-    if(defined){ renderCargoSelect(defined.indexOf(v)>-1 ? v : ""); $("i_cargo").value=""; }
-    else if(cargoList().indexOf(v)>-1){ renderCargoSelect(v); $("i_cargo").value=""; }
-    else { renderCargoSelect("__new"); $("i_cargo").value = v||""; }
-  }
-  function rememberCargo(v){
-    v=String(v||"").trim(); if(!v) return;
-    prefs.cargos = (prefs.cargos||[]).filter(function(c){ return c!==v; }); prefs.cargos.unshift(v);
-    if(prefs.cargos.length>40) prefs.cargos.length=40;
-    prefs.hidden = (prefs.hidden||[]).filter(function(c){ return c!==v; });
-    savePrefs();
-  }
-  $("i_cargo_sel").addEventListener("change", function(){
-    syncCargoNew(); flag("cargo","");
-    if($("i_cargo_sel").value==="__new"){ try{ $("i_cargo").focus(); }catch(e){} }
-  });
-  $("cargoDel").addEventListener("click", function(){
-    var v=$("i_cargo_sel").value; if(!v || v==="__new") return;
-    ask("حذف نوع الشحنة","سيُحذف النوع \u201C"+v+"\u201D من قائمتك فقط. السيارات المسجّلة لا تتأثر.", function(){
-      prefs.cargos=(prefs.cargos||[]).filter(function(c){ return c!==v; });
-      prefs.hidden=prefs.hidden||[]; if(prefs.hidden.indexOf(v)<0) prefs.hidden.push(v);
-      savePrefs(); renderCargoSelect(""); toast("تم حذف النوع من القائمة.");
-    });
-  });
+  $("i_cargo_sel").addEventListener("change", function(){ flag("cargo",""); });
 
   /* ---- رقم الإيصال المتسلسل: التالي لآخر سيارة فُتحت في هذه الفترة ---- */
   var receiptTouched=false, justMade=null;
@@ -1693,7 +1681,7 @@ var XLSX_MINI = (function(){
   function clearForm(){
     ["i_plate","i_receipt"].forEach(function(k){ $(k).value=""; });
     ["plate","cargo","receipt","arrive"].forEach(function(k){ flag(k,""); });
-    $("i_cargo").value=""; renderCargoSelect("");
+    renderCargoSelect("");
     $("i_arrive").value = nowHM();
     $("plateSug").innerHTML=""; receiptTouched=false; $("receiptHint").style.display="none"; suggestReceipt();
     try{ $("i_plate").focus(); }catch(e){}
@@ -1703,7 +1691,7 @@ var XLSX_MINI = (function(){
     editId=e.id;
     $("i_plate").value=e.plate||""; $("plateSug").innerHTML="";
     if(e.merchant && shipMerchants().some(function(m){ return m.id===e.merchant; })){ prefs.merchantId=e.merchant; $("i_merchant").value=e.merchant; }
-    setCargo(e.cargo); $("i_receipt").value=e.receipt||""; $("receiptHint").style.display="none"; $("plateSug").innerHTML="";
+    renderCargoSelect(e.cargo); $("i_receipt").value=e.receipt||""; $("receiptHint").style.display="none"; $("plateSug").innerHTML="";
     $("i_arrive").value=e.dockTime||nowHM();
     $("saveBtn").textContent="حفظ التعديل"; $("cancelEditBtn").style.display=""; $("editBadge").style.display="";
     try{ $("i_plate").scrollIntoView({behavior:"smooth", block:"center"}); }catch(x){}
@@ -1718,7 +1706,7 @@ var XLSX_MINI = (function(){
     if(!prefs.shipId){ flag("ship","اختر الباخرة أولاً."); ok=false; first=first||$("i_shipSel"); } else flag("ship","");
     if(staffName().length<1){ flag("staff","اختر الموظف."); ok=false; first=first||$("i_staff"); } else flag("staff","");
     var plate=toLatin($("i_plate").value).trim(); if(plate.length<2){ flag("plate","أدخل رقم السيارة."); ok=false; first=first||$("i_plate"); } else flag("plate","");
-    var cargo=cargoValue(); if(cargo.length<2){ flag("cargo","اختر نوع الشحنة أو أضف نوعاً جديداً."); ok=false; first=first||cargoFocusEl(); } else flag("cargo","");
+    var cargo=cargoValue(); if(cargo.length<2){ flag("cargo", (cargoTypes()||[1]).length ? "اختر نوع الشحنة." : "لم يحدّد المدير أنواع هذه الباخرة بعد."); ok=false; first=first||$("i_cargo_sel"); } else flag("cargo","");
     var receipt=toLatin($("i_receipt").value).trim(); if(receipt.length<1){ flag("receipt","أدخل رقم الإيصال."); ok=false; first=first||$("i_receipt"); } else flag("receipt","");
     var merchant=null;
     if(shipMerchants().length){
@@ -1739,7 +1727,6 @@ var XLSX_MINI = (function(){
       if(!cur || cur.closed){ toast("لا يمكن تعديل سيارة مغلقة."); endEdit(); clearForm(); return; }
       var eid=editId;
       var save=function(){
-      rememberCargo(cargo);
       cloud.write([["set","entries/"+eid,{ plate:plate, cargo:cargo, receipt:receipt, merchant:merchant?merchant.id:"", merchantName:merchant?merchant.name:"", dockTime:t, ts:Date.now() }]]);
       toast("تم حفظ تعديل السيارة."); endEdit(); clearForm();
       };
@@ -1747,7 +1734,6 @@ var XLSX_MINI = (function(){
       return;
     }
     function create(){
-      rememberCargo(cargo);
       var id=newId("e"), now=Date.now();
       justMade={ id:id, shipId:prefs.shipId, date:workDate(), plate:plate, receipt:receipt, dockStaff:staffName(), dockShift:prefs.shift, createdAt:now };
       cloud.write([["set","entries/"+id,{ id:id, shipId:prefs.shipId, date:workDate(), plate:plate, cargo:cargo, receipt:receipt, driver:"", merchant:merchant?merchant.id:"", merchantName:merchant?merchant.name:"", dockTime:t,
@@ -2163,16 +2149,16 @@ var XLSX_MINI = (function(){
   /* تقرير الباخرة كاملاً للمدير — بلا أي معلومة عن الموظفين */
   /* عمود «ملاحظات الرصيف» يظهر فقط لسيارات قديمة سُجّلت لها ملاحظة قبل نقل الملاحظات إلى الفترة */
   function hasNotes(list){ return list.some(function(e){ return !!e.dockNotes; }); }
-  function carHead(list){ return ["م","التاريخ","رقم السيارة","رقم الإيصال","التاجر","نوع الشحنة","اسم السائق","وقت الرصيف","وقت المستودع","الحالة"].concat(hasNotes(list)?["ملاحظات الرصيف"]:[],["الوزن (كجم)","الوزن (طن)"]); }
-  function carW(list){ return [8,16,18,16,22,22,24,16,18,14].concat(hasNotes(list)?[34]:[],[18,16]); }
+  function carHead(list){ return ["م","التاريخ","رقم السيارة","رقم الإيصال","التاجر","نوع الشحنة","اسم السائق","وقت الرصيف","وقت المستودع","الحالة"].concat(hasNotes(list)?["ملاحظات الرصيف"]:[],["الوزن (كجم)"]); }
+  function carW(list){ return [8,16,18,16,22,22,24,16,18,14].concat(hasNotes(list)?[34]:[],[18]); }
   function carRows(b, list){
     var C=function(v,s){ return {v:v,s:s}; }, tk=0, hn=hasNotes(list), N=carW(list).length;
     list.forEach(function(e,i){
       var w=e.closed ? (Number(e.whWeight)||0) : 0; tk+=w;
-      b.row([i+1, dmy(e.date), e.plate, e.receipt||"—", e.merchantName||"—", e.cargo, e.driver||"—", e.dockTime||"", e.closed?(e.whTime||""):"—", e.closed?"مغلق":"مفتوح"].concat(hn?[e.dockNotes||""]:[], [e.closed?C(w,5):"—", e.closed?C(w/1000,6):"—"]));
+      b.row([i+1, dmy(e.date), e.plate, e.receipt||"—", merName(e), e.cargo, e.driver||"—", e.dockTime||"", e.closed?(e.whTime||""):"—", e.closed?"مغلق":"مفتوح"].concat(hn?[e.dockNotes||""]:[], [e.closed?C(w,5):"—"]));
     });
     var tot=[]; for(var i2=0;i2<N;i2++) tot.push(C("",4));
-    tot[2]=C("الإجمالي",4); tot[5]=C("عدد السيارات: "+list.length,4); tot[N-2]=C(tk,4); tot[N-1]=C(tk/1000,7);
+    tot[2]=C("الإجمالي",4); tot[5]=C("عدد السيارات: "+list.length,4); tot[N-1]=C(tk,4);
     tot.ht=30; b.row(tot);
     return tk;
   }
@@ -2186,17 +2172,18 @@ var XLSX_MINI = (function(){
     b.kv("القسم", sec); b.kv("التاريخ", dmy(p.date)); b.kv("فترة الدوام", p.shift||"—");
     b.kv("عدد السيارات", C(es.length,5)); b.kv("الوزن المُفرَّغ (كجم)", C(kgOf(es),5)); b.blank();
     if(es.length){
-      b.head(["م","التاجر","النوع","عدد السيارات","الوزن (كجم)","الوزن (طن)"]);
+      b.head(["م","التاجر","النوع","عدد السيارات","الوزن (كجم)"]);
       var m={}, order=[];
-      es.forEach(function(e){ var k=(e.merchantName||"—")+"|"+typeOf(e); if(!m[k]){ m[k]={ a:e.merchantName||"—", t:typeOf(e), n:0, kg:0 }; order.push(k); } m[k].n++; m[k].kg+=kgOf([e]); });
-      order.sort().forEach(function(k,i){ var g=m[k]; b.row([i+1, g.a, g.t, C(g.n,5), C(g.kg,5), C(g.kg/1000,6)]); });
+      es.forEach(function(e){ var k=merName(e)+"|"+typeOf(e); if(!m[k]){ m[k]={ a:merName(e), t:typeOf(e), n:0, kg:0 }; order.push(k); } m[k].n++; m[k].kg+=kgOf([e]); });
+      order.sort().forEach(function(k,i){ var g=m[k]; b.row([i+1, g.a, g.t, C(g.n,5), C(g.kg,5)]); });
       b.blank(); b.head(carHead(es)); carRows(b, es);
     }
     return { name:fileName(["فترة",sec,p.shift||"دوام",p.date,ship.name||"باخرة"]), u8:XLSX_MINI.build([ b.sheet("تقرير الفترة") ]) };
   }
   function shipWorkbook(ship, entries){
     var C=function(v,s){ return {v:v,s:s}; };
-    var es=entries.slice().sort(byCreatedAsc), used={}, sheets=[], ms=merchantsOf(ship);
+    var es=entries.slice().sort(byCreatedAsc), used={}, sheets=[], ms=effMerchants(ship, es), QH=["الكمية الكلية (كجم)","الكمية المفرغة (كجم)","المتبقي (كجم)"];
+    function kgT(t){ return Math.round(t*1000); }
     var closedList=es.filter(function(e){ return e.closed; });
     var kg=closedList.reduce(function(a,e){ return a+(Number(e.whWeight)||0); },0);
     var shipTon=shipTotalTon(ship), unlTon=kg/1000, remTon=shipTon-unlTon;
@@ -2216,35 +2203,35 @@ var XLSX_MINI = (function(){
     s1.kv("إجمالي السيارات", C(es.length,5)); s1.kv("سيارات المستودع 🟢", C(closedList.length,5)); s1.kv("سيارات الرصيف 🟡", C(es.length-closedList.length,5));
     s1.blank();
     if(ms.length){
-      s1.head(["التاجر","النوع","الكمية الكلية (طن)","الكمية المفرغة (طن)","المتبقي (طن)","عدد السيارات"]);
-      var tT=0, tU=0, tN=0;
-      ms.forEach(function(m){ (m.types||[]).forEach(function(t){
-        var tot=Number(t.totalTon)||0, u=kgFor(es,m.id,t.name,"")/1000,
-            n=es.filter(function(e){ return e.merchant===m.id && normName(typeOf(e))===normName(t.name); }).length;
-        tT+=tot; tU+=u; tN+=n; s1.row([m.name, t.name, C(tot,6), C(u,6), C(tot-u,6), C(n,5)]);
+      s1.head(["التاجر","النوع"].concat(QH,["عدد السيارات"]));
+      var tT=0, tU=0, tR=0, tN=0;
+      ms.forEach(function(m){ m.types.forEach(function(t){
+        var tot=kgT(t.ton), u=kgFor(es,m.id,t.name,""),
+            n=es.filter(function(e){ return merOf(e)===m.id && normName(typeOf(e))===normName(t.name); }).length;
+        tT+=tot; tU+=u; if(tot) tR+=tot-u; tN+=n; s1.row([m.name||"—", t.name, tot?C(tot,5):"—", C(u,5), tot?C(tot-u,5):"—", C(n,5)]);
       }); });
-      s1.row([C("الإجمالي",4), C("",4), C(tT,7), C(tU,7), C(tT-tU,7), C(tN,4)]);
+      s1.row([C("الإجمالي",4), C("",4), C(tT||"—",4), C(tU,4), C(tT?tR:"—",4), C(tN,4)]);
       s1.blank();
     }
-    s1.head(["النوع","عدد السيارات","مستودع","رصيف","الوزن (كجم)","الوزن (طن)"]);
-    group(typeOf).sort(function(a,b){ return b.kg-a.kg; }).forEach(function(g){ s1.row([g.k, C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5), C(g.kg/1000,6)]); });
+    s1.head(["النوع","عدد السيارات","مستودع","رصيف","الوزن (كجم)"]);
+    group(typeOf).sort(function(a,b){ return b.kg-a.kg; }).forEach(function(g){ s1.row([g.k, C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5)]); });
     s1.blank();
-    s1.head(["التاريخ","عدد السيارات","مستودع","رصيف","الوزن (كجم)","الوزن (طن)"]);
-    group(function(e){ return e.date||""; }).sort(function(a,b){ return a.k<b.k?-1:a.k>b.k?1:0; }).forEach(function(g){ s1.row([dmy(g.k)||"—", C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5), C(g.kg/1000,6)]); });
+    s1.head(["التاريخ","عدد السيارات","مستودع","رصيف","الوزن (كجم)"]);
+    group(function(e){ return e.date||""; }).sort(function(a,b){ return a.k<b.k?-1:a.k>b.k?1:0; }).forEach(function(g){ s1.row([dmy(g.k)||"—", C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5)]); });
     sheets.push(s1.sheet(safeSheet("ملخص الباخرة",used)));
 
     /* ورقة لكل تاجر: حسبته الخاصة بالتفريغ + سياراته */
-    ms.forEach(function(m){
-      var mc=es.filter(function(e){ return e.merchant===m.id; });
+    (merchantsOf(ship).length ? ms : []).forEach(function(m){
+      var mc=es.filter(function(e){ return merOf(e)===m.id; });
       var b=XB(carW(mc));
-      b.title("الزبون أو التاجر: "+m.name+" — "+(ship.name||"")); b.blank();
+      b.title((m.virt ? "" : "الزبون أو التاجر: ")+m.name+" — "+(ship.name||"")); b.blank();
       b.kv("اسم الباخرة", ship.name||"—"); b.kv("الزبون أو التاجر", m.name); b.blank();
-      b.head(["النوع","الكمية الكلية (طن)","الكمية المفرغة (طن)","المتبقي (طن)"]);
-      var a=0, u2=0;
-      (m.types||[]).forEach(function(t){ var tot=Number(t.totalTon)||0, u=kgFor(es,m.id,t.name,"")/1000; a+=tot; u2+=u; b.row([t.name, C(tot,6), C(u,6), C(tot-u,6)]); });
-      b.row([C("الإجمالي",4), C(a,7), C(u2,7), C(a-u2,7)]);
+      b.head(["النوع"].concat(QH));
+      var a=0, u2=0, r2=0;
+      m.types.forEach(function(t){ var tot=kgT(t.ton), u=kgFor(es,m.id,t.name,""); a+=tot; u2+=u; if(tot) r2+=tot-u; b.row([t.name, tot?C(tot,5):"—", C(u,5), tot?C(tot-u,5):"—"]); });
+      b.row([C("الإجمالي",4), C(a||"—",4), C(u2,4), C(a?r2:"—",4)]);
       b.blank(); b.head(carHead(mc)); carRows(b, mc);
-      sheets.push(b.sheet(safeSheet("تاجر "+m.name,used)));
+      sheets.push(b.sheet(safeSheet(m.virt ? m.name : "تاجر "+m.name,used)));
     });
 
     function entriesSheet(title, list, nm){
@@ -2265,23 +2252,23 @@ var XLSX_MINI = (function(){
     var es=list.filter(function(e){ return e.date===day || (e.closed && eWhDate(e)===day); }).sort(byCreatedAsc);
     var openedN=list.filter(function(e){ return e.date===day; }).length;
     var closedDay=list.filter(function(e){ return e.closed && eWhDate(e)===day; }), kgDay=kgOf(closedDay);
-    var s1=XB([26,22,18,18,22,22]);
+    var s1=XB([26,22,18,18,22]);
     s1.title("تقرير يوم "+dmy(day)+" — "+(ship.name||"")); s1.blank();
     s1.kv("اسم الباخرة", ship.name||"—"); s1.kv("الزبون أو التاجر", merchantNames(ship)); s1.kv("التاريخ", dmy(day));
     s1.kv("سيارات الرصيف في هذا اليوم", C(openedN,5)); s1.kv("سيارات المستودع (أُغلقت في هذا اليوم)", C(closedDay.length,5));
-    s1.kv("الوزن المُفرَّغ في هذا اليوم (كجم)", C(kgDay,5)); s1.kv("الوزن المُفرَّغ في هذا اليوم (طن)", C(kgDay/1000,6));
+    s1.kv("الوزن المُفرَّغ في هذا اليوم (كجم)", C(kgDay,5));
     s1.blank();
-    s1.head(["التاجر","النوع","سيارات الرصيف","سيارات المستودع","الوزن (كجم)","الوزن (طن)"]);
+    s1.head(["التاجر","النوع","سيارات الرصيف","سيارات المستودع","الوزن (كجم)"]);
     var m={}, order=[];
     list.forEach(function(e){
       var o=e.date===day, c=e.closed && eWhDate(e)===day; if(!o && !c) return;
-      var k=(e.merchantName||"—")+"|"+typeOf(e);
-      if(!m[k]){ m[k]={ mer:e.merchantName||"—", t:typeOf(e), o:0, c:0, kg:0 }; order.push(k); }
+      var k=merName(e)+"|"+typeOf(e);
+      if(!m[k]){ m[k]={ mer:merName(e), t:typeOf(e), o:0, c:0, kg:0 }; order.push(k); }
       if(o) m[k].o++; if(c){ m[k].c++; m[k].kg+=Number(e.whWeight)||0; }
     });
     var to=0, tc=0, tk=0;
-    order.sort().forEach(function(k){ var g=m[k]; to+=g.o; tc+=g.c; tk+=g.kg; s1.row([g.mer, g.t, C(g.o,5), C(g.c,5), C(g.kg,5), C(g.kg/1000,6)]); });
-    s1.row([C("الإجمالي",4), C("",4), C(to,4), C(tc,4), C(tk,4), C(tk/1000,7)]);
+    order.sort().forEach(function(k){ var g=m[k]; to+=g.o; tc+=g.c; tk+=g.kg; s1.row([g.mer, g.t, C(g.o,5), C(g.c,5), C(g.kg,5)]); });
+    s1.row([C("الإجمالي",4), C("",4), C(to,4), C(tc,4), C(tk,4)]);
     var used={}, sheets=[ s1.sheet(safeSheet("ملخص اليوم",used)) ];
     var b=XB(carW(es));
     b.title("سيارات يوم "+dmy(day)+" — "+(ship.name||"")); b.blank();
@@ -2322,7 +2309,6 @@ var XLSX_MINI = (function(){
   function maxDate(dates){ return dates.length ? dates.slice().sort().pop() : ""; }
   function kgOf(list){ return list.reduce(function(a,e){ return a+(e.closed ? (Number(e.whWeight)||0) : 0); },0); }
   function fmtKg(t){ return Math.round(Number(t||0)*1000).toLocaleString("en-US"); }
-  function fmtTon(x){ return Number(x||0).toLocaleString("en-US",{ maximumFractionDigits:3 }); }
   function findAdEntry(id){
     var ids=Object.keys(D().entries);
     for(var i=0;i<ids.length;i++){ var e=D().entries[ids[i]][id]; if(e) return e; }
@@ -2379,10 +2365,10 @@ var XLSX_MINI = (function(){
   /* ----- جداول السيارات ----- */
   /* sh: أعداد وأوزان حسب التاريخ والنوع — بلا رقم سيارة أو سائق أو إيصال أو توقيت */
   function roSumTable(list, mode){
-    var m={}, order=[], wh=mode==="wh", mc=list.some(function(e){ return !!e.merchantName; }), T={n:0,c:0,kg:0};
+    var m={}, order=[], wh=mode==="wh", mc=list.some(function(e){ return merName(e)!=="—"; }), T={n:0,c:0,kg:0};
     list.forEach(function(e){
-      var d=wh?eWhDate(e):(e.date||""), k=[d,e.merchantName||"",typeOf(e)].join("|");
-      if(!m[k]){ m[k]={ d:d, a:e.merchantName||"—", t:typeOf(e), n:0, c:0, kg:0 }; order.push(k); }
+      var d=wh?eWhDate(e):(e.date||""), k=[d,merName(e),typeOf(e)].join("|");
+      if(!m[k]){ m[k]={ d:d, a:merName(e), t:typeOf(e), n:0, c:0, kg:0 }; order.push(k); }
       var g=m[k], w=kgOf([e]); g.n++; T.n++; g.kg+=w; T.kg+=w; if(e.closed){ g.c++; T.c++; }
     });
     function cells(g){ return '<td class="mono">'+num(g.kg)+'</td><td class="mono">'+num(g.n)+'</td>'+(wh?'':'<td class="mono">'+num(g.c)+'</td><td class="mono">'+num(g.n-g.c)+'</td>'); }
@@ -2504,8 +2490,8 @@ var XLSX_MINI = (function(){
       h+='<div class="adsub">المُفرَّغ حتى هذا التاريخ — حسب النوع (بالكيلوغرام)</div><div class="cargo-box">'+
         (to.length ? to.map(function(t){ return '<div class="cargo-row"><span class="nm">'+esc(t)+'</span><span class="wt mono">'+fmtKg(tm[t]/1000)+'</span></div>'; }).join("") : '<div class="cargo-row"><span class="nm">لا بيانات</span></div>')+'</div>';
     }
-    merchantsOf(s).forEach(function(m){
-      h+='<div class="adsub">الزبون أو التاجر: '+esc(m.name)+'</div><div class="cargo-box"><div class="tblwrap"><table class="rt">'+merchantTable(s,m,list,dates,false)+'</table></div></div>';
+    effMerchants(s, list).forEach(function(m){
+      h+='<div class="adsub">'+merTitle(m)+'</div><div class="cargo-box"><div class="tblwrap"><table class="rt">'+merchantTable(s,m,list,dates,false)+'</table></div></div>';
     });
     var gs=groupByType(day);
     h+='<div class="adsub">السيارات حسب النوع</div><div class="cargo-box"><div class="tblwrap"><table class="rt"><tr><th>النوع</th><th>السيارات</th><th>🟢 مستودع</th><th>🟡 رصيف</th><th>الوزن (كجم)</th></tr>'+
@@ -2684,38 +2670,34 @@ var XLSX_MINI = (function(){
   }
   /* جدول التاجر: الصفوف أنواع الحمولة، الكمية الكلية والمفرغة والمتبقي */
   function merchantTable(s, m, list, dates, editable){
-    var mx=maxDate(dates), hasD=!!dates.length && !editable, types=m.types||[], tT=0, tU=0, tP=0;
-    var rows=types.map(function(t,i){
-      var total=Number(t.totalTon)||0, unl=kgFor(list,m.id,t.name,mx)/1000, per=hasD ? kgFor(list,m.id,t.name,"",dates)/1000 : 0;
-      tT+=total; tU+=unl; tP+=per;
-      var c1 = editable ? '<input class="tin" data-m="'+esc(m.id)+'" data-i="'+i+'" data-f="name" value="'+esc(t.name)+'">' : esc(t.name);
-      var c2 = editable ? '<input class="tin mono ltr" data-m="'+esc(m.id)+'" data-i="'+i+'" data-f="total" inputmode="decimal" placeholder="0" value="'+esc(total||"")+'">' : fmtTon(total);
-      return '<tr><td>'+c1+'</td><td class="mono">'+c2+'</td><td class="mono">'+fmtTon(unl)+'</td>'+
-        '<td class="mono" style="color:'+(total-unl<0?'var(--alert)':'#1F6E58')+'">'+fmtTon(total-unl)+'</td>'+
-        (hasD ? '<td class="mono">'+fmtTon(per)+'</td>' : '')+
-        (editable ? '<td class="racts"><button class="del" data-typedel="'+esc(m.id)+'|'+i+'" aria-label="حذف النوع">✕</button></td>' : '')+'</tr>';
+    var mx=maxDate(dates), hasD=!!dates.length && !editable, tT=0, tU=0, tR=0, tP=0;
+    var rows=m.types.map(function(t){
+      var total=Math.round(t.ton*1000), unl=kgFor(list,m.id,t.name,mx), per=hasD ? kgFor(list,m.id,t.name,"",dates) : 0, rem=total-unl;
+      tT+=total; tU+=unl; tP+=per; if(total) tR+=rem;
+      var at='data-m="'+esc(m.id)+'" '+(t.extra ? 'data-x="'+esc(t.name)+'"' : 'data-i="'+t.i+'"');
+      var c1 = editable && !t.extra ? '<input class="tin" '+at+' data-f="name" aria-label="اسم النوع" value="'+esc(t.name)+'">' : esc(t.name);
+      var c2 = editable ? '<input class="tin mono ltr" '+at+' data-f="total" aria-label="الكمية الكلية بالكيلوغرام" inputmode="decimal" placeholder="0" value="'+(total||"")+'">' : (total ? num(total) : "—");
+      return '<tr><td>'+c1+'</td><td class="mono">'+c2+'</td><td class="mono">'+num(unl)+'</td>'+
+        '<td class="mono" style="color:'+(total && rem<0?'var(--alert)':'#1F6E58')+'">'+(total ? num(rem) : "—")+'</td>'+
+        (hasD ? '<td class="mono">'+num(per)+'</td>' : '')+
+        (editable ? '<td class="racts">'+(t.extra ? '' : '<button class="del" data-typedel="'+esc(m.id)+'|'+t.i+'" aria-label="حذف النوع">✕</button>')+'</td>' : '')+'</tr>';
     }).join("");
-    var head='<tr><th>النوع</th><th>الكمية الكلية (طن)</th><th>الكمية المفرغة (طن)</th><th>المتبقي (طن)</th>'+(hasD?'<th>المفرغ في الفترة (طن)</th>':'')+(editable?'<th></th>':'')+'</tr>';
-    var tot='<tr style="font-weight:700;background:#FFF9EC"><td>الإجمالي</td><td class="mono">'+fmtTon(tT)+'</td><td class="mono">'+fmtTon(tU)+'</td><td class="mono">'+fmtTon(tT-tU)+'</td>'+(hasD?'<td class="mono">'+fmtTon(tP)+'</td>':'')+(editable?'<td></td>':'')+'</tr>';
-    return head+(types.length ? rows+tot : '<tr><td colspan="'+(editable?5:(hasD?5:4))+'">لا أنواع معرّفة لهذا التاجر بعد</td></tr>');
+    var head='<tr><th>النوع</th><th>الكمية الكلية (كجم)</th><th>المفرغة (كجم)</th><th>المتبقي (كجم)</th>'+(hasD?'<th>المفرغ في الفترة (كجم)</th>':'')+(editable?'<th></th>':'')+'</tr>';
+    var tot='<tr style="font-weight:700;background:#FFF9EC"><td>الإجمالي</td><td class="mono">'+(tT?num(tT):"—")+'</td><td class="mono">'+num(tU)+'</td><td class="mono">'+(tT?num(tR):"—")+'</td>'+(hasD?'<td class="mono">'+num(tP)+'</td>':'')+(editable?'<td></td>':'')+'</tr>';
+    return head+(rows ? rows+tot : '<tr><td colspan="'+(editable||hasD?5:4)+'">لا أنواع معرّفة لهذا التاجر بعد</td></tr>');
   }
-  function unmatchedKg(s, list, mx){
-    var tot=kgFor(list,null,null,mx), matched=0;
-    merchantsOf(s).forEach(function(m){ (m.types||[]).forEach(function(t){ matched+=kgFor(list,m.id,t.name,mx); }); });
-    return tot-matched;
-  }
+  function merTitle(m){ return m.virt && m.id==="_" && !m.name ? 'الأنواع المسجّلة' : (m.name==="سيارات بلا تاجر محدد" ? '' : 'الزبون أو التاجر: ')+esc(m.name); }
   function adTypesTab(s, list){
-    var ms=merchantsOf(s);
-    if(!ms.length) return '<div class="empty"><b>لا يوجد زبون أو تاجر</b>'+(ro()?'':'<p>أضفه من «تعديل بيانات الباخرة» ثم عرّف أنواعه هنا.</p>')+'</div>';
-    var h=ro() ? '' : '<div class="adsub">يُدخل المدير الكمية الكلية بالطن لكل نوع، وتُحسب الكمية المفرغة من السيارات المغلقة</div>';
+    var ms=effMerchants(s, list);
+    if(!ms.length) return '<div class="empty"><b>لا توجد أنواع بعد</b>'+(ro()?'':'<p>أضف التاجر وأنواعه من «تعديل بيانات الباخرة».</p>')+'</div>';
+    var h=ro() ? '' : '<div class="adsub">'+(merchantsOf(s).length ? 'اكتب الكمية الكلية لكل نوع بالكيلوغرام، وتُحسب المفرغة من السيارات المغلقة' : 'لتحديد وزن كل نوع اضغط «تعديل بيانات الباخرة»، وستجد الأنواع المسجّلة جاهزة هناك')+'</div>';
     ms.forEach(function(m){
-      h+='<div class="cargo-box"><h3>الزبون أو التاجر: '+esc(m.name)+'</h3><div class="tblwrap"><table class="rt">'+merchantTable(s,m,list,[],!ro())+'</table></div>'+
-        (ro() ? '' : '<div class="adinfo"><div><label for="tn_'+esc(m.id)+'">اسم النوع</label><input id="tn_'+esc(m.id)+'" type="text" placeholder="صويا، ذرة…"></div>'+
-        '<div><label for="tq_'+esc(m.id)+'">الكمية الكلية (طن)</label><input id="tq_'+esc(m.id)+'" class="mono ltr" inputmode="decimal" placeholder="0"></div>'+
+      var ed=!ro() && !m.virt;
+      h+='<div class="cargo-box"><h3>'+merTitle(m)+'</h3><div class="tblwrap"><table class="rt">'+merchantTable(s,m,list,[],ed)+'</table></div>'+
+        (!ed ? '' : '<div class="adinfo"><div><label for="tn_'+esc(m.id)+'">اسم النوع</label><input id="tn_'+esc(m.id)+'" type="text" placeholder="صويا، ذرة…"></div>'+
+        '<div><label for="tq_'+esc(m.id)+'">الكمية الكلية (كجم)</label><input id="tq_'+esc(m.id)+'" class="mono ltr" inputmode="decimal" placeholder="0"></div>'+
         '<button class="btn-dark" data-typeadd="'+esc(m.id)+'">＋ إضافة نوع</button></div>')+'</div>';
     });
-    var un=unmatchedKg(s,list,"");
-    if(un>0) h+='<div class="adsub" style="color:var(--alert)">سيارات مُفرَّغة غير مطابقة لتاجر أو نوع معرّف: '+fmtTon(un/1000)+' طن</div>';
     return h;
   }
 
@@ -2748,7 +2730,7 @@ var XLSX_MINI = (function(){
         (ro() ? '' : cell('بدء الدوام', esc(p.start||"لم يُسجَّل"), p.start?'':'no')+cell('انتهاء الدوام', esc(p.end||"لم يُسجَّل"), p.end?'':'no'))+
         cell('السيارات', num(p.list.length))+cell('الوزن (كجم)', num(kgOf(p.list)))+'</div>'+
         (p.notes ? '<div class="pnote"><small>ملاحظات الفترة</small>'+esc(p.notes)+'</div>' : '')+
-        (ro() ? '' : '<div class="pact"><button class="exbtn" data-experiod="'+esc(p.key)+'">📥 Excel</button></div>')+'</div>';
+        (ro() || p.sec!=="rs" ? '' : '<div class="pact"><button class="exbtn" data-experiod="'+esc(p.key)+'">📥 Excel</button></div>')+'</div>';
     }).join("");
   }
 
@@ -2855,36 +2837,84 @@ var XLSX_MINI = (function(){
   var shipEditId = "", shMerch = [];
   function renderShMerch(){
     $("sh_merchants").innerHTML = shMerch.map(function(m,i){
-      return '<div class="mrow"><input class="sh-m" data-i="'+i+'" type="text" placeholder="الزبون أو التاجر" value="'+esc(m.name||"")+'">'+
-        (shMerch.length>1 ? '<button type="button" class="seldel" data-mrm="'+i+'" aria-label="حذف">✕</button>' : '')+'</div>';
+      return '<div class="shm"><div class="mrow"><input class="sh-m" data-i="'+i+'" type="text" aria-label="الزبون أو التاجر" placeholder="الزبون أو التاجر" value="'+esc(m.name||"")+'">'+
+        (shMerch.length>1 ? '<button type="button" class="seldel" data-mrm="'+i+'" aria-label="حذف التاجر">✕</button>' : '')+'</div>'+
+        '<div class="shth"><span>النوع</span><span>الوزن (كجم)</span></div>'+
+        m.types.map(function(t,j){
+          return '<div class="shty" data-i="'+i+'" data-j="'+j+'"><input class="sh-tn" type="text" aria-label="اسم النوع" placeholder="صويا، ذرة…" value="'+esc(t.name||"")+'">'+
+            '<input class="sh-tw mono ltr" type="text" inputmode="decimal" aria-label="وزن النوع بالكيلوغرام" placeholder="0" value="'+esc(t.kg||"")+'">'+
+            '<button type="button" class="seldel" data-trm="'+i+'|'+j+'" aria-label="حذف النوع">✕</button></div>'; }).join("")+
+        '<button type="button" class="shadd" data-tadd="'+i+'">＋ إضافة نوع</button></div>';
     }).join("");
+    shSum();
   }
-  function syncShMerch(){ document.querySelectorAll("#sh_merchants .sh-m").forEach(function(el){ shMerch[+el.dataset.i].name=el.value; }); }
-  $("sh_addm").addEventListener("click", function(){ syncShMerch(); shMerch.push({ id:newId("m"), name:"", types:[] }); renderShMerch(); });
+  function kgIn(v){ return toLatin(v).replace(/[,\u066C\s]/g,"").trim(); }
+  function syncShMerch(){
+    document.querySelectorAll("#sh_merchants .sh-m").forEach(function(el){ shMerch[+el.dataset.i].name=el.value; });
+    document.querySelectorAll("#sh_merchants .shty").forEach(function(el){
+      var t=shMerch[+el.dataset.i].types[+el.dataset.j]; t.name=el.querySelector(".sh-tn").value; t.kg=el.querySelector(".sh-tw").value; });
+  }
+  /* مجموع أوزان الأنواع مقابل وزن الباخرة */
+  function shSum(){
+    var t=0, w=Number(kgIn($("sh_weight").value))||0;
+    shMerch.forEach(function(m){ m.types.forEach(function(x){ t+=Number(kgIn(x.kg))||0; }); });
+    $("sh_sum").textContent = t ? "مجموع الأنواع: "+num(t)+" كجم"+(w && Math.round(w)!==Math.round(t) ? " — يختلف عن وزن الباخرة" : "") : "";
+  }
+  $("sh_addm").addEventListener("click", function(){ syncShMerch(); shMerch.push({ id:newId("m"), name:"", types:[{ name:"", kg:"" }] }); renderShMerch(); });
   $("sh_merchants").addEventListener("click", function(ev){
-    var b=ev.target.closest("button"); if(!b || b.dataset.mrm===undefined) return;
-    syncShMerch(); shMerch.splice(+b.dataset.mrm,1); renderShMerch();
+    var b=ev.target.closest("button"); if(!b) return; var d=b.dataset;
+    syncShMerch();
+    if(d.mrm!==undefined) shMerch.splice(+d.mrm,1);
+    else if(d.trm!==undefined){ var p=d.trm.split("|"); shMerch[+p[0]].types.splice(+p[1],1); }
+    else if(d.tadd!==undefined) shMerch[+d.tadd].types.push({ name:"", kg:"" });
+    else return;
+    renderShMerch();
+    if(d.tadd!==undefined){ var ns=$("sh_merchants").querySelectorAll('.shty[data-i="'+d.tadd+'"] .sh-tn'); ns[ns.length-1].focus(); }
+  });
+  $("sh_merchants").addEventListener("input", function(ev){
+    var t=ev.target; if(t.classList.contains("sh-tw")){ var v=toLatin(t.value); if(v!==t.value) t.value=v; }
+    syncShMerch(); shSum();
   });
   function openShipModal(s){
     shipEditId = s ? s.id : "";
     $("shTitle").textContent = s ? "تعديل بيانات الباخرة" : "باخرة جديدة";
     $("shYes").textContent = s ? "حفظ" : "إنشاء";
     $("sh_name").value = s ? s.name||"" : "";
-    shMerch = clone(merchantsOf(s));
-    if(!shMerch.length) shMerch=[{ id:newId("m"), name:(s && s.company) ? s.company : "", types:[] }];
-    renderShMerch();
+    var eff = s ? effMerchants(s, shipEntries(s.id)) : [];
+    shMerch = merchantsOf(s).map(function(m){ return { id:m.id, name:m.name }; });
+    if(!shMerch.length) shMerch=[{ id:newId("m"), name:(s && s.company) ? s.company : "", src:"_" }];
+    shMerch.forEach(function(m){
+      var x=eff.filter(function(y){ return y.id===(m.src||m.id); })[0], ts=x ? x.types : [], def=ts.filter(function(t){ return !t.extra; });
+      /* لم تُحدَّد أنواع بعد: نعبّئ الأنواع المسجّلة في السيارات ليضع المدير أوزانها */
+      m.types=(def.length ? def : ts).map(function(t){ return { name:t.name, kg:t.ton ? String(Math.round(t.ton*1000)) : "" }; });
+      if(!m.types.length) m.types=[{ name:"", kg:"" }];
+    });
     $("sh_weight").value = s && Number(s.weightTon)>0 ? Math.round((Number(s.weightTon)>=500000 ? Number(s.weightTon)/1000 : Number(s.weightTon))*1000) : "";
+    renderShMerch();
     $("sh_date").value = s ? s.date||todayISO() : todayISO();
     $("shipModal").classList.add("on");
   }
-  $("sh_weight").addEventListener("input", function(){ var v=toLatin($("sh_weight").value); if(v!==$("sh_weight").value) $("sh_weight").value=v; });
+  $("sh_weight").addEventListener("input", function(){ var v=toLatin($("sh_weight").value); if(v!==$("sh_weight").value) $("sh_weight").value=v; shSum(); });
   $("shNo").addEventListener("click", function(){ $("shipModal").classList.remove("on"); });
   $("shYes").addEventListener("click", function(){
     syncShMerch();
-    var name=$("sh_name").value.trim(), w=toLatin($("sh_weight").value).replace(/,/g,"").trim(), dt=$("sh_date").value||todayISO();
-    var ms=shMerch.map(function(m){ return { id:m.id, name:String(m.name||"").trim(), types:m.types||[] }; }).filter(function(m){ return m.name.length>0; });
+    var name=$("sh_name").value.trim(), w=kgIn($("sh_weight").value), dt=$("sh_date").value||todayISO();
+    var err="", ms=shMerch.map(function(m){
+      var ts=[], nm=String(m.name||"").trim();
+      m.types.forEach(function(t){
+        var tn=String(t.name||"").trim(), k=kgIn(t.kg);
+        if(!tn){ if(k) err=err||"اكتب اسم النوع بجانب وزنه."; return; }
+        if(k!=="" && (isNaN(+k) || +k<0)) err=err||"أدخل وزن النوع «"+tn+"» بالكيلوغرام بشكل صحيح.";
+        if(ts.some(function(x){ return normName(x.name)===normName(tn); })) err=err||"النوع «"+tn+"» مكرر عند التاجر نفسه.";
+        ts.push({ name:tn, totalTon:k==="" ? 0 : Number(k)/1000 });
+      });
+      if(!nm && ts.length) err=err||"أدخل اسم الزبون أو التاجر.";
+      if(nm && !ts.length && !shipEditId) err=err||"أضف نوعاً واحداً على الأقل للتاجر «"+nm+"».";
+      return { id:m.id, name:nm, types:ts };
+    }).filter(function(m){ return m.name.length>0; });
     if(name.length<2){ toast("أدخل اسم الباخرة."); return; }
     if(!ms.length){ toast("أدخل اسم الزبون أو التاجر."); return; }
+    if(err){ toast(err); return; }
     if(w!=="" && (isNaN(+w) || +w<0)){ toast("أدخل وزن الباخرة بالكيلوغرام بشكل صحيح."); return; }
     if(!cloud.ok || !cloud.signedFor("ad")){ toast("غير متصل بالخادم."); return; }
     var weight = w==="" ? "" : Number(w)/1000, now=Date.now(), comp=ms.map(function(m){ return m.name; }).join("، ");
@@ -2892,7 +2922,7 @@ var XLSX_MINI = (function(){
     else {
       var id=newId("s");
       cloud.write([["set","ships/"+id,{ id:id, name:name, merchants:ms, company:comp, weightTon:weight, date:dt, status:"active", createdAt:now, ts:now }]]);
-      toast("تم فتح الباخرة. عرّف أنواع كل تاجر من تبويب «الأنواع».");
+      toast("تم فتح الباخرة بأنواعها.");
     }
     $("shipModal").classList.remove("on");
   });
@@ -2927,10 +2957,11 @@ var XLSX_MINI = (function(){
     var tt=ev.target;
     if(tt.classList && tt.classList.contains("tin")){
       var sI=shipById(adShip); if(!sI) return;
-      var msI=clone(merchantsOf(sI)), mI=msI.filter(function(x){ return x.id===tt.dataset.m; })[0], rI=mI && (mI.types||[])[+tt.dataset.i];
+      var msI=clone(merchantsOf(sI)), mI=msI.filter(function(x){ return x.id===tt.dataset.m; })[0], rI=mI && tt.dataset.x===undefined && (mI.types||[])[+tt.dataset.i];
+      if(mI && tt.dataset.x!==undefined){ rI={ name:tt.dataset.x, totalTon:0 }; (mI.types=mI.types||[]).push(rI); }
       if(!rI) return;
       if(tt.dataset.f==="name"){ var nv=tt.value.trim(); if(!nv){ toast("اسم النوع مطلوب."); renderAdmin(); return; } rI.name=nv; }
-      else { var v=toLatin(tt.value).replace(/,/g,"").trim(), nn=v===""?0:Number(v); if(isNaN(nn)||nn<0){ toast("أدخل كمية صحيحة بالطن."); renderAdmin(); return; } rI.totalTon=nn; }
+      else { var v=toLatin(tt.value).replace(/,/g,"").trim(), nn=v===""?0:Number(v); if(isNaN(nn)||nn<0){ toast("أدخل كمية صحيحة بالكيلوغرام."); renderAdmin(); return; } rI.totalTon=nn/1000; }
       saveMerchants(sI.id, msI); toast("تم الحفظ."); return;
     }
     var t=ev.target; if(!t.dataset) return;
@@ -2954,11 +2985,11 @@ var XLSX_MINI = (function(){
       var sa=shipById(adShip); if(!sa) return;
       var nm2=($("tn_"+d.typeadd).value||"").trim(), q2=toLatin($("tq_"+d.typeadd).value).replace(/,/g,"").trim();
       if(nm2.length<1){ toast("أدخل اسم النوع."); return; }
-      if(q2!=="" && (isNaN(+q2) || +q2<0)){ toast("أدخل الكمية الكلية بالطن بشكل صحيح."); return; }
+      if(q2!=="" && (isNaN(+q2) || +q2<0)){ toast("أدخل الكمية الكلية بالكيلوغرام بشكل صحيح."); return; }
       var ms2=clone(merchantsOf(sa)), mm=ms2.filter(function(x){ return x.id===d.typeadd; })[0]; if(!mm) return;
       mm.types=mm.types||[];
       if(mm.types.some(function(t){ return normName(t.name)===normName(nm2); })){ toast("هذا النوع موجود لهذا التاجر."); return; }
-      mm.types.push({ name:nm2, totalTon: q2==="" ? 0 : Number(q2) });
+      mm.types.push({ name:nm2, totalTon: q2==="" ? 0 : Number(q2)/1000 });
       saveMerchants(sa.id, ms2); toast("تمت إضافة النوع."); return;
     }
     if(d.typedel){
@@ -2996,7 +3027,7 @@ var XLSX_MINI = (function(){
     }
     if(d.experiod){
       var s4=shipById(adShip), pp=s4 && shipPeriods(s4, shipEntries(s4.id)).filter(function(x){ return x.key===d.experiod; })[0];
-      if(pp) saveAndShareMany([ periodWorkbook(s4, pp) ]);
+      if(pp && pp.sec==="rs") saveAndShareMany([ periodWorkbook(s4, pp) ]);
       return;
     }
     if(d.exship){ var s3=shipById(adShip); if(s3) exportShip(s3); return; }
@@ -3010,7 +3041,7 @@ var XLSX_MINI = (function(){
       $("ed_plate").value=e.plate||""; $("ed_cargo").value=e.cargo||""; $("ed_receipt").value=e.receipt||""; $("ed_driver").value=e.driver||"";
       $("ed_dtime").value=e.dockTime||""; $("ed_date").value=e.date||""; $("ed_dnotes").value=e.dockNotes||""; $("ed_wrap_n").style.display = e.dockNotes ? "" : "none";
       $("ed_state").value=e.closed?"closed":"open"; $("ed_wtime").value=e.whTime||""; $("ed_weight").value=e.closed?e.whWeight:"";
-      var tl={}; Object.keys(D().entries).forEach(function(k){ Object.keys(D().entries[k]).forEach(function(i){ tl[typeOf(D().entries[k][i])]=1; }); });
+      var tl={}; msE.forEach(function(m){ (m.types||[]).forEach(function(t){ tl[t.name]=1; }); }); Object.keys(D().entries).forEach(function(k){ Object.keys(D().entries[k]).forEach(function(i){ tl[typeOf(D().entries[k][i])]=1; }); });
       $("ed_types").innerHTML=Object.keys(tl).map(function(c){ return '<option value="'+esc(c)+'">'; }).join("");
       edToggle(); $("edModal").classList.add("on"); return;
     }
