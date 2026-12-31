@@ -280,9 +280,49 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
 .doorbtn[data-st="leave"] #person{opacity:0;transform:translateX(26px);transition:transform .6s linear,opacity .6s}
 @keyframes rattle{0%,100%{transform:translateX(0)}15%{transform:translateX(-2.5px)}30%{transform:translateX(2.5px)}45%{transform:translateX(-2.5px)}60%{transform:translateX(2px)}75%{transform:translateX(-1.5px)}}
 @media (prefers-reduced-motion:reduce){.doorbtn *{transition:none!important;animation:none!important}}
+.viewbar.six{flex-wrap:wrap}.viewbar.six button{flex:1 1 30%}
+.period{margin-bottom:14px}
+.pwho{padding:10px 15px 0;font-size:13.5px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 15px}
+.pgrid>div{background:#F7F3EA;border-radius:9px;padding:8px 11px}
+.pgrid small,.pnote small{display:block;font-size:11.5px;color:var(--ink-soft);margin-bottom:2px}
+.pgrid b{font-size:16px;color:var(--hull)}.pgrid b.no{font-size:13px;color:var(--ink-soft);font-weight:600}
+.pnote{margin:0 15px 10px;padding:9px 12px;background:#FFF9EC;border:1px solid #F0E2C4;border-radius:9px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.pact{padding:0 15px 12px}.pact .exbtn{margin:0;padding:11px}
+.psug{display:flex;flex-wrap:wrap;gap:7px}.psug:not(:empty){margin-top:8px}
+.psug button{padding:10px 15px;border:1.5px solid #E3C98B;background:#FFF9EC;border-radius:9px;font-size:15px;font-weight:700;color:var(--hull);cursor:pointer}
+.ed-grid .full{grid-column:1/-1}
+.shm{border:1px solid #E3DCCD;border-radius:11px;padding:10px;margin-bottom:10px;background:#FCFAF5}
+.shth,.shty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:7px}
+.shth{font-size:12px;color:var(--ink-soft);margin:8px 2px 4px}
+.shty{margin-bottom:7px}.shty input{min-width:0;width:100%}.shty .seldel{width:40px;padding:0}
+.shadd{width:100%;padding:10px;border:1.5px dashed #CFC5B0;background:none;border-radius:9px;color:var(--ink-soft);font-weight:600;font-size:13.5px;cursor:pointer}
+.tycard{background:#fff;border:1px solid #E3DCCD;border-radius:14px;overflow:hidden;margin:14px 0 18px;box-shadow:0 1px 2px rgba(14,27,42,.05)}
+.tytop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 18px 14px;border-bottom:1px solid #ECE6DA}
+.tytop small{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:2px}
+.tytop h4{margin:0;font-family:inherit;font-size:18px;font-weight:700;color:var(--hull);line-height:1.4;overflow-wrap:anywhere}
+.tyunit{flex:none;font-size:12px;color:var(--ink-soft)}
+.tyrow{padding:16px 18px}.tyrow+.tyrow,.tyrow+.tyform,.tyform+.tyrow{border-top:1px solid #ECE6DA}
+.tyhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;margin-bottom:8px}
+.tyhead strong{font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.tyedit{flex:none;border:1px solid #DDD5C6;background:#fff;border-radius:8px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:600;color:var(--hull);cursor:pointer}
+.tybar{height:8px;border-radius:8px;background:#ECE6DA;overflow:hidden}.tybar i{display:block;height:100%;border-radius:8px;background:var(--sea)}.tybar.over i{background:var(--alert)}
+.typct{font-size:12.5px;color:var(--ink-soft);margin:6px 0 12px}.typct b{color:var(--ink)}
+.tynums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tynums>div{padding:0 12px;border-inline-start:1px solid #ECE6DA;min-width:0}.tynums>div:first-child{padding-inline-start:0;border:none}.tynums>div:last-child{padding-inline-end:0}
+.tynums small{display:block;font-size:12px;color:var(--ink-soft);margin-bottom:3px}
+.tynums b{display:inline-block;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:clamp(13px,3.9vw,18px);font-weight:700;color:var(--hull);white-space:nowrap}.tynums .rem b{color:#1F6E58}.tynums .neg b{color:var(--alert)}
+.tytotal{padding:14px 18px 16px;background:#FAF7F0;border-top:1px solid #ECE6DA}.tytotal strong{display:block;font-size:14px;margin-bottom:9px}
+.tynone{padding:22px 18px;text-align:center;color:var(--ink-soft);font-size:14px}
+.tyadd{display:block;width:100%;border:none;border-top:1px solid #ECE6DA;background:#fff;padding:15px;font-family:inherit;font-size:14px;font-weight:700;color:var(--sea);cursor:pointer}
+.tyform{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px;background:#FAF7F0;border-top:1px solid #ECE6DA}
+.tyf{min-width:0}.tyf label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
+.tyf input{width:100%;padding:11px 12px;border:1px solid #D5CCBA;border-radius:9px;background:#fff;font-family:inherit;font-size:16px;outline:none}
+.tyf input:focus-visible{border-color:var(--hull);box-shadow:0 0 0 3px rgba(14,27,42,.08)}.tyf input[readonly]{background:#F1ECE1;color:var(--ink-soft)}
+.tyacts{grid-column:1/-1;display:flex;align-items:center;gap:8px}.tyacts .btn-sea,.tyacts .btn-ghost{padding:11px 22px;font-size:14px;border-radius:9px;font-family:inherit}
+.tydel{margin-inline-start:auto;border:none;background:none;color:var(--alert);font-family:inherit;font-size:13.5px;font-weight:600;padding:11px 4px;cursor:pointer}
+.tyedit:focus-visible,.tyadd:focus-visible,.tydel:focus-visible{outline:2px solid var(--hull);outline-offset:-2px}
 .fhint{font-size:11.5px;color:var(--ink-soft);margin:6px 2px 0}
-.xlbtn{flex:none;border:none;background:var(--sea);color:#fff;border-radius:8px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.xlbtn:active{filter:brightness(.9)}
 .cargo-row.rem{background:#EAF5F1}
 .ed-grid{display:grid;gap:10px;margin-bottom:16px}
 .ed-grid label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-bottom:4px}
@@ -343,6 +383,8 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
 .dprow input{width:18px;height:18px;accent-color:var(--hull)}
 .adinfo select{width:100%;padding:10px 12px;border:1.5px solid #DDD5C6;border-radius:9px;background:#FBF9F5;font-family:inherit;font-size:14px}
 .adinfo .btn-dark{width:100%;padding:12px;border-radius:11px}
+.exrow{display:flex;gap:8px}.exrow .exbtn{flex:1;padding:12px 6px}
+.mrow{display:flex;gap:8px;margin-bottom:8px}.mrow input{flex:1}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .wtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1.5px solid #E0D8C7;border-top:5px solid #F4A81D;border-radius:12px;background:#fff;cursor:pointer;font-family:inherit}
 .wtile.closed{border-top-color:#2F9E7E}
@@ -548,8 +590,10 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
         </div>
         <div class="f"><label for="i_start">وقت بدء الدوام<button class="now" data-now="i_start">الآن</button></label>
           <input id="i_start" type="time"><div class="msg"></div></div>
-        <div class="f" style="margin-bottom:0"><label for="i_end">وقت انتهاء الدوام<button class="now" data-now="i_end">الآن</button></label>
+        <div class="f"><label for="i_end">وقت انتهاء الدوام<button class="now" data-now="i_end">الآن</button></label>
           <input id="i_end" type="time"><p class="fhint">يسجّله الموظف بعد انتهاء دوامه.</p></div>
+        <div class="f" style="margin-bottom:0"><label for="i_snotes">ملاحظات الفترة (اختياري)</label>
+          <textarea id="i_snotes" rows="3" placeholder="ملاحظات عن هذه الفترة كلها…"></textarea></div>
       </div>
     </section>
 
@@ -558,17 +602,15 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
       <div class="block-head"><div class="n">٣</div><h2>فتح سيارة جديدة</h2><span class="pin edit-badge" id="editBadge" style="display:none">وضع التعديل</span></div>
       <div class="block-body">
         <div class="f" id="f_plate"><label for="i_plate">رقم السيارة</label>
-          <input id="i_plate" type="tel" inputmode="numeric" pattern="[0-9]*" class="mono ltr" placeholder="0000"><div class="msg"></div></div>
+          <input id="i_plate" type="tel" inputmode="numeric" pattern="[0-9]*" class="mono ltr" placeholder="0000" autocomplete="off"><div class="psug" id="plateSug"></div><div class="msg"></div></div>
+        <div class="f" id="f_merchant" style="display:none"><label for="i_merchant">الزبون أو التاجر</label>
+          <select id="i_merchant"></select><div class="msg"></div></div>
         <div class="f" id="f_cargo"><label for="i_cargo_sel">نوع الشحنة</label>
-          <div class="selrow"><select id="i_cargo_sel"></select>
-            <button type="button" class="seldel" id="cargoDel" aria-label="حذف النوع المحدد من القائمة" style="display:none">✕</button></div>
-          <input id="i_cargo" type="text" placeholder="اكتب النوع الجديد: صويا، ذرة…" style="display:none;margin-top:8px"><div class="msg"></div></div>
+          <div class="selrow"><select id="i_cargo_sel"></select></div><div class="msg"></div></div>
         <div class="f" id="f_receipt"><label for="i_receipt">رقم الإيصال</label>
-          <input id="i_receipt" type="tel" inputmode="numeric" pattern="[0-9]*" class="mono ltr" placeholder="0000"><div class="msg"></div></div>
+          <input id="i_receipt" type="tel" inputmode="numeric" pattern="[0-9]*" class="mono ltr" placeholder="0000"><p class="fhint" id="receiptHint" style="display:none">رقم مقترح — طابِقه مع الدفتر، ويمكنك تعديله.</p><div class="msg"></div></div>
         <div class="f" id="f_arrive"><label for="i_arrive">وقت الوصول إلى الرصيف<button class="now" data-now="i_arrive">الآن</button></label>
           <input id="i_arrive" type="time" class="mono"><div class="msg"></div></div>
-        <div class="f" id="f_dnotes"><label for="i_dnotes">ملاحظات (اختياري)</label>
-          <textarea id="i_dnotes" rows="3" placeholder="أي ملاحظة عن هذه الشاحنة…"></textarea></div>
         <div class="actions">
           <button class="btn-dark" id="saveBtn">فتح السيارة</button>
           <button class="btn-ghost" id="clearBtn">تفريغ</button>
@@ -624,7 +666,7 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
     <div class="wrap topbar-row">
       <div style="display:flex;align-items:center;gap:12px">
         <button class="menu-btn" id="adMenuBtn" aria-label="القائمة الجانبية">☰</button>
-        <div><h1>لوحة المدير</h1><div class="sub">المستخدم: Admin</div></div>
+        <div><h1 id="adTitle">لوحة المدير</h1><div class="sub" id="adSub">المستخدم: Admin</div></div>
       </div>
       <div class="tb-right"><button class="sync off" id="syncBadgeAd" type="button">غير متزامن</button>
       <button class="logout" id="adLogout">خروج</button></div>
@@ -639,8 +681,6 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
       <button data-sec="wh" class="sub">المستودع</button>
       <div class="glb">التقارير</div>
       <button data-sec="staff" class="sub">الموظفون</button>
-      <div class="glb">الإدارة</div>
-      <button data-sec="staffmgr" class="sub">إدارة الموظفين</button>
     </aside>
     <main class="admain">
       <div class="adbar"><div id="adDateBox" class="dpwrap"></div><select id="adStaff" aria-label="الموظف"></select><button class="adref" id="adRefresh">تحديث</button></div>
@@ -655,12 +695,13 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
     <h3>تعديل السيارة</h3>
     <div class="ed-grid">
       <div><label for="ed_plate">رقم السيارة</label><input id="ed_plate" type="tel" inputmode="numeric" class="mono ltr"></div>
+      <div id="ed_wrap_m"><label for="ed_merchant">الزبون أو التاجر</label><select id="ed_merchant"></select></div>
       <div><label for="ed_cargo">نوع الشحنة</label><input id="ed_cargo" type="text" list="ed_types"><datalist id="ed_types"></datalist></div>
       <div><label for="ed_receipt">رقم الإيصال</label><input id="ed_receipt" type="tel" inputmode="numeric" class="mono ltr"></div>
       <div><label for="ed_driver">اسم السائق</label><input id="ed_driver" type="text"></div>
       <div><label for="ed_dtime">وقت الرصيف</label><input id="ed_dtime" type="time"></div>
       <div><label for="ed_date">تاريخ السيارة</label><input id="ed_date" type="date"></div>
-      <div><label for="ed_dnotes">ملاحظات الرصيف</label><input id="ed_dnotes" type="text"></div>
+      <div id="ed_wrap_n"><label for="ed_dnotes">ملاحظات الرصيف</label><input id="ed_dnotes" type="text"></div>
       <div><label for="ed_state">حالة السيارة</label><select id="ed_state"><option value="open">🟡 مفتوحة</option><option value="closed">🟢 مغلقة</option></select></div>
       <div class="ed-wh"><label for="ed_wtime">وقت المستودع</label><input id="ed_wtime" type="time"></div>
       <div class="ed-wh"><label for="ed_weight">الوزن (كجم)</label><input id="ed_weight" type="text" inputmode="decimal" class="mono ltr"></div>
@@ -675,8 +716,8 @@ table.rt .racts .del{background:#F8E3E3;color:var(--alert)}
     <h3 id="shTitle">باخرة جديدة</h3>
     <div class="ed-grid">
       <div><label for="sh_name">اسم الباخرة</label><input id="sh_name" type="text" placeholder="اسم الباخرة"></div>
-      <div><label for="sh_company">الشركة</label><input id="sh_company" type="text" placeholder="الشركة المالكة أو الوكيل"></div>
-      <div><label for="sh_weight">وزن الباخرة الإجمالي (بالطن)</label><input id="sh_weight" type="text" inputmode="decimal" class="mono ltr" placeholder="0"></div>
+      <div class="full"><label>الزبون أو التاجر، وأنواع حمولته</label><div id="sh_merchants"></div><button type="button" class="btn-ghost" id="sh_addm" style="width:100%;margin-top:2px">＋ إضافة تاجر آخر</button></div>
+      <div><label for="sh_weight">وزن الباخرة الإجمالي (بالكيلوغرام)</label><input id="sh_weight" type="text" inputmode="decimal" class="mono ltr" placeholder="يُجمع من الأنواع إن تُرك فارغاً"><p class="fhint" id="sh_sum"></p></div>
       <div><label for="sh_date">تاريخ الوصول</label><input id="sh_date" type="date"></div>
     </div>
     <div class="modal-acts"><button class="btn-ghost" id="shNo">إلغاء</button><button class="btn-dark" id="shYes">إنشاء</button></div>
@@ -734,6 +775,7 @@ This typically indicates that your device does not have a healthy Internet conne
 )`}copy(e,t){let n=new r;return n.comparator=this.comparator,n.keyedMap=e,n.sortedSet=t,n}};var yl=class{constructor(){this.qc=new Ne(W.comparator)}track(e){let t=e.doc.key,n=this.qc.get(t);n?e.type!==0&&n.type===3?this.qc=this.qc.insert(t,e):e.type===3&&n.type!==1?this.qc=this.qc.insert(t,{type:n.type,doc:e.doc}):e.type===2&&n.type===2?this.qc=this.qc.insert(t,{type:2,doc:e.doc}):e.type===2&&n.type===0?this.qc=this.qc.insert(t,{type:0,doc:e.doc}):e.type===1&&n.type===0?this.qc=this.qc.remove(t):e.type===1&&n.type===2?this.qc=this.qc.insert(t,{type:1,doc:n.doc}):e.type===0&&n.type===1?this.qc=this.qc.insert(t,{type:2,doc:e.doc}):X(63341,{Nt:e,Kc:n}):this.qc=this.qc.insert(t,e)}Wc(){let e=[];return this.qc.inorderTraversal(((t,n)=>{e.push(n)})),e}},Qi=class r{constructor(e,t,n,s,i,a,o,c,l){this.query=e,this.docs=t,this.oldDocs=n,this.docChanges=s,this.mutatedKeys=i,this.fromCache=a,this.syncStateChanged=o,this.excludesMetadataChanges=c,this.hasCachedResults=l}static fromInitialDocuments(e,t,n,s,i){let a=[];return t.forEach((o=>{a.push({type:0,doc:o})})),new r(e,t,Lo.emptySet(t),a,n,s,!0,!1,i)}get hasPendingWrites(){return!this.mutatedKeys.isEmpty()}isEqual(e){if(!(this.fromCache===e.fromCache&&this.hasCachedResults===e.hasCachedResults&&this.syncStateChanged===e.syncStateChanged&&this.mutatedKeys.isEqual(e.mutatedKeys)&&Fl(this.query,e.query)&&this.docs.isEqual(e.docs)&&this.oldDocs.isEqual(e.oldDocs)))return!1;let t=this.docChanges,n=e.docChanges;if(t.length!==n.length)return!1;for(let s=0;s<t.length;s++)if(t[s].type!==n[s].type||!t[s].doc.isEqual(n[s].doc))return!1;return!0}};var Mp=class{constructor(){this.Gc=void 0,this.jc=[]}zc(){return this.jc.some((e=>e.Hc()))}},Gp=class{constructor(){this.queries=Y_(),this.onlineState="Unknown",this.Jc=new Set}terminate(){(function(t,n){let s=ee(t),i=s.queries;s.queries=Y_(),i.forEach(((a,o)=>{for(let c of o.jc)c.onError(n)}))})(this,new H(L.ABORTED,"Firestore shutting down"))}};function Y_(){return new Xt((r=>Rw(r)),Fl)}async function lv(r,e){let t=ee(r),n=3,s=e.query,i=t.queries.get(s);i?!i.zc()&&e.Hc()&&(n=2):(i=new Mp,n=e.Hc()?0:1);try{switch(n){case 0:i.Gc=await t.onListen(s,!0);break;case 1:i.Gc=await t.onListen(s,!1);break;case 2:await t.onFirstRemoteStoreListen(s)}}catch(a){let o=PC(a,`Initialization of query '${ke(e.query)?An(e.query):Xa(e.query)}' failed`);return void e.onError(o)}t.queries.set(s,i),i.jc.push(e),e.Yc(t.onlineState),i.Gc&&e.Zc(i.Gc)&&NC(t)}async function Bv(r,e){let t=ee(r),n=e.query,s=3,i=t.queries.get(n);if(i){let a=i.jc.indexOf(e);a>=0&&(i.jc.splice(a,1),i.jc.length===0?s=e.Hc()?0:1:!i.zc()&&e.Hc()&&(s=2))}switch(s){case 0:return t.queries.delete(n),t.onUnlisten(n,!0);case 1:return t.queries.delete(n),t.onUnlisten(n,!1);case 2:return t.onLastRemoteStoreUnlisten(n);default:return}}function hv(r,e){let t=ee(r),n=!1;for(let s of e){let i=s.query,a=t.queries.get(i);if(a){for(let o of a.jc)o.Zc(s)&&(n=!0);a.Gc=s}}n&&NC(t)}function fv(r,e,t){let n=ee(r),s=n.queries.get(e);if(s)for(let i of s.jc)i.onError(t);n.queries.delete(e)}function NC(r){r.Jc.forEach((e=>{e.next()}))}var Up;(function(r){r.Default="default",r.Cache="cache"})(Up||(Up={}));var Hp=class{constructor(e,t,n){this.query=e,this.Xc=t,this.el=!1,this.tl=null,this.onlineState="Unknown",this.options=n||{}}Zc(e){if(!this.options.includeMetadataChanges){let n=[];for(let s of e.docChanges)s.type!==3&&n.push(s);e=new Qi(e.query,e.docs,e.oldDocs,n,e.mutatedKeys,e.fromCache,e.syncStateChanged,!0,e.hasCachedResults)}let t=!1;return this.el?this.nl(e)&&(this.Xc.next(e),t=!0):this.rl(e,this.onlineState)&&(this.il(e),t=!0),this.tl=e,t}onError(e){this.Xc.error(e)}Yc(e){this.onlineState=e;let t=!1;return this.tl&&!this.el&&this.rl(this.tl,e)&&(this.il(this.tl),t=!0),t}rl(e,t){if(!e.fromCache||!this.Hc())return!0;let n=t!=="Offline";return(!this.options.waitForSyncWhenOnline||!n)&&(!e.docs.isEmpty()||e.hasCachedResults||t==="Offline")}nl(e){if(e.docChanges.length>0)return!0;let t=this.tl&&this.tl.hasPendingWrites!==e.hasPendingWrites;return!(!e.syncStateChanged&&!t)&&this.options.includeMetadataChanges===!0}il(e){e=Qi.fromInitialDocuments(e.query,e.docs,e.mutatedKeys,e.fromCache,e.hasCachedResults),this.el=!0,this.Xc.next(e)}Hc(){return this.options.source!==Up.Cache}};var wl=class{constructor(e){this.key=e}},Il=class{constructor(e){this.key=e}},qp=class{constructor(e,t){this.query=e,this.hl=t,this.Tl=null,this.hasCachedResults=!1,this.current=!1,this.Pl=le(),this.mutatedKeys=le(),this.Il=ke(e)?Bp(e):aC(e),this.Rl=new Lo(this.Il)}get Al(){return this.hl}Vl(e,t){let n=t?t.dl:new yl,s=t?t.Rl:this.Rl,i=t?t.mutatedKeys:this.mutatedKeys,a=s,o=!1,[c,l]=this.fl(this.query,s);e.inorderTraversal(((f,p)=>{let g=s.get(f),_=Ww(this.query,p)?p:null,b=!!g&&this.mutatedKeys.has(g.key),O=!!_&&(_.hasLocalMutations||this.mutatedKeys.has(_.key)&&_.hasCommittedMutations),q=!1;g&&_?g.data.isEqual(_.data)?b!==O&&(n.track({type:3,doc:_}),q=!0):this.ml(g,_)||(n.track({type:2,doc:_}),q=!0,(c&&this.Il(_,c)>0||l&&this.Il(_,l)<0)&&(o=!0)):!g&&_?(n.track({type:0,doc:_}),q=!0):g&&!_&&(n.track({type:1,doc:g}),q=!0,(c||l)&&(o=!0)),q&&(_?(a=a.add(_),i=O?i.add(f):i.delete(f)):(a=a.delete(f),i=i.delete(f)))}));let B=this.pl(this.query);if(B)if(ke(this.query)){let f=[];a.forEach((_=>f.push(_)));let p=zw(this.query,f),g=new Lo(Bp(this.query));for(let _ of p)g=g.add(_);a.forEach((_=>{g.has(_.key)||(i=i.delete(_.key),n.track({type:1,doc:_}))})),a=g}else{let f=this.gl(this.query);for(;a.size>B;){let p=f==="F"?a.last():a.first();a=a.delete(p.key),i=i.delete(p.key),n.track({type:1,doc:p})}}return{Rl:a,dl:n,Za:o,mutatedKeys:i}}pl(e){var t;return ke(e)?(t=kh(e))==null?void 0:t.limit:e.limit||void 0}gl(e){if(ke(e)){let t=kh(e);return t&&t.limit<0?"L":"F"}return e.limitType}fl(e,t){var n;if(ke(e)){let s=(n=kh(e))==null?void 0:n.limit;return[t.size===s?t.last():null,null]}return[e.limitType==="F"&&t.size===this.pl(this.query)?t.last():null,e.limitType==="L"&&t.size===this.pl(this.query)?t.first():null]}ml(e,t){return e.hasLocalMutations&&t.hasCommittedMutations&&!t.hasLocalMutations}applyChanges(e,t,n,s){let i=this.Rl;this.Rl=e.Rl,this.mutatedKeys=e.mutatedKeys;let a=e.dl.Wc();a.sort(((B,f)=>(function(g,_){let b=O=>{switch(O){case 0:return 1;case 2:case 3:return 2;case 1:return 0;default:return X(20277,{Nt:O})}};return b(g)-b(_)})(B.type,f.type)||this.Il(B.doc,f.doc))),this.yl(n),s=s!=null?s:!1;let o=t&&!s?this.wl():[],c=this.Pl.size===0&&this.current&&!s?1:0,l=c!==this.Tl;return this.Tl=c,a.length!==0||l?{snapshot:new Qi(this.query,e.Rl,i,a,e.mutatedKeys,c===0,l,!1,!!n&&n.resumeToken.approximateByteSize()>0),bl:o}:{bl:o}}Yc(e){return this.current&&e==="Offline"?(this.current=!1,this.applyChanges({Rl:this.Rl,dl:new yl,mutatedKeys:this.mutatedKeys,Za:!1},!1)):{bl:[]}}Sl(e){return!this.hl.has(e)&&!!this.Rl.has(e)&&!this.Rl.get(e).hasLocalMutations}yl(e){e&&(e.addedDocuments.forEach((t=>this.hl=this.hl.add(t))),e.modifiedDocuments.forEach((t=>{})),e.removedDocuments.forEach((t=>this.hl=this.hl.delete(t))),this.current=e.current)}wl(){if(!this.current)return[];let e=this.Pl;this.Pl=le(),this.Rl.forEach((n=>{this.Sl(n.key)&&(this.Pl=this.Pl.add(n.key))}));let t=[];return e.forEach((n=>{this.Pl.has(n)||t.push(new Il(n))})),this.Pl.forEach((n=>{e.has(n)||t.push(new wl(n))})),t}xl(e){this.hl=e.uu,this.Pl=le();let t=this.Vl(e.documents);return this.applyChanges(t,!0)}vl(){return Qi.fromInitialDocuments(this.query,this.Rl,this.mutatedKeys,this.Tl===0,this.hasCachedResults)}},ea="SyncEngine",jp=class{constructor(e,t,n){this.query=e,this.targetId=t,this.view=n}},Kp=class{constructor(e){this.key=e,this.Dl=!1}},Jp=class{constructor(e,t,n,s,i,a){this.localStore=e,this.remoteStore=t,this.eventManager=n,this.sharedClientState=s,this.currentUser=i,this.maxConcurrentLimboResolutions=a,this.Cl={},this.Fl=new Xt((o=>Rw(o)),Fl),this.Ol=new Map,this.Ml=new Set,this.Nl=new Ne(W.comparator),this.Bl=new Map,this.Ll=new Oo,this.$l={},this.Ul=new Map,this.kl=Cr.G_(),this.onlineState="Unknown",this.Ql=void 0}get isPrimaryClient(){return this.Ql===!0}};async function dv(r,e,t=!0){let n=ql(r),s,i=n.Fl.get(e);return i?(n.sharedClientState.addLocalQueryTarget(i.targetId),s=i.view.vl()):s=await BI(n,e,t,!0),s}async function pv(r,e){let t=ql(r);await BI(t,e,!0,!1)}async function BI(r,e,t,n){let s=await Cl(r.localStore,ke(e)?e:Ot(e)),i=s.targetId,a=r.sharedClientState.addLocalQueryTarget(i,t),o;return n&&(o=await OC(r,e,i,a==="current",s.resumeToken)),r.isPrimaryClient&&t&&Hl(r.remoteStore,s),o}async function OC(r,e,t,n,s){r.ql=(f,p,g)=>(async function(b,O,q,K){let Z=O.view.Vl(q);Z.Za&&(Z=await vp(b.localStore,O.query,!1).then((({documents:T})=>O.view.Vl(T,Z))));let ce=K&&K.targetChanges.get(O.targetId),oe=K&&K.targetMismatches.get(O.targetId)!=null,ue=O.view.applyChanges(Z,b.isPrimaryClient,ce,oe);return zp(b,O.targetId,ue.bl),ue.snapshot})(r,f,p,g);let i=await vp(r.localStore,e,!0),a=new qp(e,i.uu),o=a.Vl(i.documents),c=fo.createSynthesizedTargetChangeForCurrentChange(t,n&&r.onlineState!=="Offline",s),l=a.applyChanges(o,r.isPrimaryClient,c);zp(r,t,l.bl);let B=new jp(e,t,a);return r.Fl.set(e,B),r.Ol.has(t)?r.Ol.get(t).push(e):r.Ol.set(t,[e]),l.snapshot}async function Cv(r,e,t){let n=ee(r),s=n.Fl.get(e),i=n.Ol.get(s.targetId);if(i.length>1)return n.Ol.set(s.targetId,i.filter((a=>!Fl(a,e)))),void n.Fl.delete(e);n.isPrimaryClient?(n.sharedClientState.removeLocalQueryTarget(s.targetId),n.sharedClientState.isActiveQueryTarget(s.targetId)||await zi(n.localStore,s.targetId,!1).then((()=>{n.sharedClientState.clearQueryState(s.targetId),t&&Wi(n.remoteStore,s.targetId),$i(n,s.targetId)})).catch(Ir)):($i(n,s.targetId),await zi(n.localStore,s.targetId,!0))}async function gv(r,e){let t=ee(r),n=t.Fl.get(e),s=t.Ol.get(n.targetId);t.isPrimaryClient&&s.length===1&&(t.sharedClientState.removeLocalQueryTarget(n.targetId),Wi(t.remoteStore,n.targetId))}async function mv(r,e,t){let n=kC(r);try{let s=await(function(a,o){let c=ee(a),l=ve.now(),B=o.reduce(((g,_)=>g.add(_.key)),le()),f,p;return c.persistence.runTransaction("Locally write mutations","readwrite",(g=>{let _=We(),b=le();return c.iu.getEntries(g,B).next((O=>{_=O,_.forEach(((q,K)=>{K.isValidDocument()||(b=b.add(q))}))})).next((()=>c.localDocuments.getOverlayedDocuments(g,_))).next((O=>{f=O;let q=[];for(let K of o){let Z=wA(K,f.get(K.key).overlayedDocument);Z!=null&&q.push(new Yt(K.key,Z,vy(Z.value.mapValue),It.exists(!0)))}return c.mutationQueue.addMutationBatch(g,l,q,o)})).next((O=>{p=O;let q=O.applyToLocalDocumentSet(f,b);return c.documentOverlayCache.saveOverlays(g,O.batchId,q)}))})).then((()=>({batchId:p.batchId,changes:Ky(f)})))})(n.localStore,e);n.sharedClientState.addPendingMutation(s.batchId),(function(a,o,c){let l=a.$l[a.currentUser.toKey()];l||(l=new Ne(ae)),l=l.insert(o,c),a.$l[a.currentUser.toKey()]=l})(n,s.batchId,t),await Tr(n,s.changes),await Xi(n.remoteStore)}catch(s){let i=PC(s,"Failed to persist write");t.reject(i)}}async function hI(r,e){let t=ee(r);try{let n=await Yb(t.localStore,e);e.targetChanges.forEach(((s,i)=>{let a=t.Bl.get(i);a&&(j(s.addedDocuments.size+s.modifiedDocuments.size+s.removedDocuments.size<=1,22616),s.addedDocuments.size>0?a.Dl=!0:s.modifiedDocuments.size>0?j(a.Dl,14607):s.removedDocuments.size>0&&(j(a.Dl,42227),a.Dl=!1))})),await Tr(t,n,e)}catch(n){await Ir(n)}}function X_(r,e,t){let n=ee(r);if(n.isPrimaryClient&&t===0||!n.isPrimaryClient&&t===1){let s=[];n.Fl.forEach(((i,a)=>{let o=a.view.Yc(e);o.snapshot&&s.push(o.snapshot)})),(function(a,o){let c=ee(a);c.onlineState=o;let l=!1;c.queries.forEach(((B,f)=>{for(let p of f.jc)p.Yc(o)&&(l=!0)})),l&&NC(c)})(n.eventManager,e),s.length&&n.Cl.gr(s),n.onlineState=e,n.isPrimaryClient&&n.sharedClientState.setOnlineState(e)}}async function Ev(r,e,t){let n=ee(r);n.sharedClientState.updateQueryState(e,"rejected",t);let s=n.Bl.get(e),i=s&&s.key;if(i){let a=new Ne(W.comparator);a=a.insert(i,at.newNoDocument(i,re.min()));let o=le().add(i),c=new Si(re.min(),new Map,new Ne(ae),a,We(),o);await hI(n,c),n.Nl=n.Nl.remove(i),n.Bl.delete(e),LC(n)}else await zi(n.localStore,e,!1).then((()=>$i(n,e,t))).catch(Ir)}async function _v(r,e){let t=ee(r),n=e.batch.batchId;try{let s=await $b(t.localStore,e);FC(t,n,null),xC(t,n),t.sharedClientState.updateMutationState(n,"acknowledged"),await Tr(t,s)}catch(s){await Ir(s)}}async function yv(r,e,t){let n=ee(r);try{let s=await(function(a,o){let c=ee(a);return c.persistence.runTransaction("Reject batch","readwrite-primary",(l=>{let B;return c.mutationQueue.lookupMutationBatch(l,o).next((f=>(j(f!==null,37113),B=f.keys(),c.mutationQueue.removeMutationBatch(l,f)))).next((()=>c.mutationQueue.performConsistencyCheck(l))).next((()=>c.documentOverlayCache.removeOverlaysForBatchId(l,B,o))).next((()=>c.localDocuments.recalculateAndSaveOverlaysForDocumentKeys(l,B))).next((()=>c.localDocuments.getDocuments(l,B)))}))})(n.localStore,e);FC(n,e,t),xC(n,e),n.sharedClientState.updateMutationState(e,"rejected",t),await Tr(n,s)}catch(s){await Ir(s)}}function xC(r,e){(r.Ul.get(e)||[]).forEach((t=>{t.resolve()})),r.Ul.delete(e)}function FC(r,e,t){let n=ee(r),s=n.$l[n.currentUser.toKey()];if(s){let i=s.get(e);i&&(t?i.reject(t):i.resolve(),s=s.remove(e)),n.$l[n.currentUser.toKey()]=s}}function $i(r,e,t=null){r.sharedClientState.removeLocalQueryTarget(e);for(let n of r.Ol.get(e))r.Fl.delete(n),t&&r.Cl.Kl(n,t);r.Ol.delete(e),r.isPrimaryClient&&r.Ll.fo(e).forEach((n=>{r.Ll.containsKey(n)||fI(r,n)}))}function fI(r,e){r.Ml.delete(e.path.canonicalString());let t=r.Nl.get(e);t!==null&&(Wi(r.remoteStore,t),r.Nl=r.Nl.remove(e),r.Bl.delete(t),LC(r))}function zp(r,e,t){for(let n of t)n instanceof wl?(r.Ll.addReference(n.key,e),wv(r,n)):n instanceof Il?(G(ea,"Document no longer in limbo: "+n.key),r.Ll.removeReference(n.key,e),r.Ll.containsKey(n.key)||fI(r,n.key)):X(19791,{Wl:n})}function wv(r,e){let t=e.key,n=t.path.canonicalString();r.Nl.get(t)||r.Ml.has(n)||(G(ea,"New document in limbo: "+t),r.Ml.add(n),LC(r))}function LC(r){for(;r.Ml.size>0&&r.Nl.size<r.maxConcurrentLimboResolutions;){let e=r.Ml.values().next().value;r.Ml.delete(e);let t=new W(pe.fromString(e)),n=r.kl.next();r.Bl.set(n,new Kp(t)),r.Nl=r.Nl.insert(t,n),Hl(r.remoteStore,new xs(Ot(Jo(t.path)),n,"TargetPurposeLimboResolution",lt.Br))}}async function Tr(r,e,t){let n=ee(r),s=[],i=[],a=[];n.Fl.isEmpty()||(n.Fl.forEach(((o,c)=>{a.push(n.ql(c,e,t).then((l=>{var B;if((l||t)&&n.isPrimaryClient){let f=l?!l.fromCache:(B=t==null?void 0:t.targetChanges.get(c.targetId))==null?void 0:B.current;n.sharedClientState.updateQueryState(c.targetId,f?"current":"not-current")}if(l){s.push(l);let f=Tp.ka(c.targetId,l);i.push(f)}})))})),await Promise.all(a),n.Cl.gr(s),await(async function(c,l){let B=ee(c);try{await B.persistence.runTransaction("notifyLocalViewChanges","readwrite",(f=>P.forEach(l,(p=>P.forEach(p.$a,(g=>B.persistence.referenceDelegate.addReference(f,p.targetId,g))).next((()=>P.forEach(p.Ua,(g=>B.persistence.referenceDelegate.removeReference(f,p.targetId,g)))))))))}catch(f){if(!Dr(f))throw f;G(bC,"Failed to update sequence numbers: "+f)}for(let f of l){let p=f.targetId;if(!f.fromCache){let g=B.tu.get(p),_=g.snapshotVersion,b=g.withLastLimboFreeSnapshotVersion(_);B.tu=B.tu.insert(p,b)}}})(n.localStore,i))}async function Iv(r,e){let t=ee(r);if(!t.currentUser.isEqual(e)){G(ea,"User change. New user:",e.toKey());let n=await Xw(t.localStore,e);t.currentUser=e,(function(i,a){i.Ul.forEach((o=>{o.forEach((c=>{c.reject(new H(L.CANCELLED,a))}))})),i.Ul.clear()})(t,"'waitForPendingWrites' promise is rejected due to a user change."),t.sharedClientState.handleUserChange(e,n.removedBatchIds,n.addedBatchIds),await Tr(t,n._u)}}function Dv(r,e){let t=ee(r),n=t.Bl.get(e);if(n&&n.Dl)return le().add(n.key);{let s=le(),i=t.Ol.get(e);if(!i)return s;for(let a of i!=null?i:[]){let o=t.Fl.get(a);s=s.unionWith(o.view.Al)}return s}}async function Tv(r,e){let t=ee(r),n=await vp(t.localStore,e.query,!0),s=e.view.xl(n);return t.isPrimaryClient&&zp(t,e.targetId,s.bl),s}async function Av(r,e){let t=ee(r);return Rp(t.localStore,e).then((n=>Tr(t,n)))}async function bv(r,e,t,n){let s=ee(r),i=await(function(o,c){let l=ee(o),B=ee(l.mutationQueue);return l.persistence.runTransaction("Lookup mutation documents","readonly",(f=>B.ns(f,c).next((p=>p?l.localDocuments.getDocuments(f,p):P.resolve(null)))))})(s.localStore,e);i!==null?(t==="pending"?await Xi(s.remoteStore):t==="acknowledged"||t==="rejected"?(FC(s,e,n||null),xC(s,e),(function(o,c){ee(ee(o).mutationQueue).us(c)})(s.localStore,e)):X(6720,"Unknown batchState",{Gl:t}),await Tr(s,i)):G(ea,"Cannot apply mutation batch with id: "+e)}async function vv(r,e){let t=ee(r);if(ql(t),kC(t),e===!0&&t.Ql!==!0){let n=t.sharedClientState.getAllActiveQueryTargets(),s=await Z_(t,n.toArray());t.Ql=!0,await Op(t.remoteStore,!0);for(let i of s)Hl(t.remoteStore,i)}else if(e===!1&&t.Ql!==!1){let n=[],s=Promise.resolve();t.Ol.forEach(((i,a)=>{t.sharedClientState.isLocalQueryTarget(a)?n.push(a):s=s.then((()=>($i(t,a),zi(t.localStore,a,!0)))),Wi(t.remoteStore,a)})),await s,await Z_(t,n),(function(a){let o=ee(a);o.Bl.forEach(((c,l)=>{Wi(o.remoteStore,l)})),o.Ll.mo(),o.Bl=new Map,o.Nl=new Ne(W.comparator)})(t),t.Ql=!1,await Op(t.remoteStore,!1)}}async function Z_(r,e,t){let n=ee(r),s=[],i=[];for(let a of e){let o,c=n.Ol.get(a);if(c&&c.length!==0){o=await Cl(n.localStore,ke(c[0])?c[0]:Ot(c[0]));for(let l of c){let B=n.Fl.get(l),f=await Tv(n,B);f.snapshot&&i.push(f.snapshot)}}else{let l=await eI(n.localStore,a);o=await Cl(n.localStore,l),await OC(n,dI(l),a,!1,o.resumeToken)}s.push(o)}return n.Cl.gr(i),s}function dI(r){return _n(r)?r:Hy(r.path,r.collectionGroup,r.orderBy,r.filters,r.limit,"F",r.startAt,r.endAt)}function Rv(r){return(function(t){return ee(ee(t).persistence).Ba()})(ee(r).localStore)}async function Sv(r,e,t,n){let s=ee(r);if(s.Ql)return void G(ea,"Ignoring unexpected query state notification.");let i=s.Ol.get(e);if(i&&i.length>0)switch(t){case"current":case"not-current":{let a;if(ke(i[0]))switch(Tn(i[0])){case"collection_group":case"collection":a=await Rp(s.localStore,Dw(i[0]));break;case"documents":a=await(function(l,B){let f=ee(l),p=le(...Yc(B).map((g=>W.fromPath(g))));return f.persistence.runTransaction("Get documents for pipeline","readonly",(g=>f.iu.getEntries(g,p))).then((g=>g))})(s.localStore,i[0]);break;default:Gt(""),a=$r()}else a=await Rp(s.localStore,(function(l){return l.collectionGroup||(l.path.length%2==1?l.path.lastSegment():l.path.get(l.path.length-2))})(i[0]));let o=Si.createSynthesizedRemoteEventForCurrentChange(e,t==="current",De.EMPTY_BYTE_STRING);await Tr(s,a,o);break}case"rejected":await zi(s.localStore,e,!0),$i(s,e,n);break;default:X(64155,t)}}async function Pv(r,e,t){let n=ql(r);if(n.Ql){for(let s of e){if(n.Ol.has(s)&&n.sharedClientState.isActiveQueryTarget(s)){G(ea,"Adding an already active target "+s);continue}let i=await eI(n.localStore,s),a=await Cl(n.localStore,i);await OC(n,dI(i),a.targetId,!1,a.resumeToken),Hl(n.remoteStore,a)}for(let s of t)n.Ol.has(s)&&await zi(n.localStore,s,!1).then((()=>{Wi(n.remoteStore,s),$i(n,s)})).catch(Ir)}}function ql(r){let e=ee(r);return e.remoteStore.remoteSyncer.applyRemoteEvent=hI.bind(null,e),e.remoteStore.remoteSyncer.getRemoteKeysForTarget=Dv.bind(null,e),e.remoteStore.remoteSyncer.rejectListen=Ev.bind(null,e),e.Cl.gr=hv.bind(null,e.eventManager),e.Cl.Kl=fv.bind(null,e.eventManager),e}function kC(r){let e=ee(r);return e.remoteStore.remoteSyncer.applySuccessfulWrite=_v.bind(null,e),e.remoteStore.remoteSyncer.rejectFailedWrite=yv.bind(null,e),e}var mr=class{constructor(){this.kind="memory",this.synchronizeTabs=!1}async initialize(e){this.serializer=xl(e.databaseInfo.databaseId),this.sharedClientState=this.jl(e),this.persistence=this.zl(e),await this.persistence.start(),this.localStore=this.Hl(e),this.gcScheduler=this.Jl(e,this.localStore),this.indexBackfillerScheduler=this.Yl(e,this.localStore)}Jl(e,t){return null}Yl(e,t){return null}Hl(e){return Yw(this.persistence,new pl,e.initialUser,this.serializer)}zl(e){return new xo(fl.Ho,this.serializer)}jl(e){return new _l}async terminate(){var e,t;(e=this.gcScheduler)==null||e.stop(),(t=this.indexBackfillerScheduler)==null||t.stop(),this.sharedClientState.shutdown(),await this.persistence.shutdown()}};mr.provider={build:()=>new mr};var Dl=class extends mr{constructor(e){super(),this.cacheSizeBytes=e}Jl(e,t){j(this.persistence.referenceDelegate instanceof dl,46915);let n=this.persistence.referenceDelegate.garbageCollector;return new Gc(n,e.asyncQueue,t)}zl(e){let t=this.cacheSizeBytes!==void 0?wt.withCacheSize(this.cacheSizeBytes):wt.DEFAULT;return new xo((n=>dl.Ho(n,t)),this.serializer)}},ko=class extends mr{constructor(e,t,n){super(),this.Zl=e,this.cacheSizeBytes=t,this.forceOwnership=n,this.kind="persistent",this.synchronizeTabs=!1}async initialize(e){await super.initialize(e),await this.Zl.initialize(this,e),await kC(this.Zl.syncEngine),await Xi(this.Zl.remoteStore),await this.persistence.fa((()=>(this.gcScheduler&&!this.gcScheduler.started&&this.gcScheduler.start(),this.indexBackfillerScheduler&&!this.indexBackfillerScheduler.started&&this.indexBackfillerScheduler.start(),Promise.resolve())))}Hl(e){return Yw(this.persistence,new pl,e.initialUser,this.serializer)}Jl(e,t){let n=this.persistence.referenceDelegate.garbageCollector;return new Gc(n,e.asyncQueue,t)}Yl(e,t){let n=new kp(t,this.persistence);return new Lp(e.asyncQueue,n)}zl(e){let t=$w(e.databaseInfo.databaseId,e.databaseInfo.persistenceKey),n=this.cacheSizeBytes!==void 0?wt.withCacheSize(this.cacheSizeBytes):wt.DEFAULT;return new Dp(this.synchronizeTabs,t,e.clientId,n,e.asyncQueue,lI(),dc(),this.serializer,this.sharedClientState,!!this.forceOwnership)}jl(e){return new _l}},Tl=class extends ko{constructor(e,t){super(e,t,!1),this.Zl=e,this.cacheSizeBytes=t,this.synchronizeTabs=!0}async initialize(e){await super.initialize(e);let t=this.Zl.syncEngine;this.sharedClientState instanceof io&&(this.sharedClientState.syncEngine={Lc:bv.bind(null,t),$c:Sv.bind(null,t),Uc:Pv.bind(null,t),Ba:Rv.bind(null,t),Bc:Av.bind(null,t)},await this.sharedClientState.start()),await this.persistence.fa((async n=>{await vv(this.Zl.syncEngine,n),this.gcScheduler&&(n&&!this.gcScheduler.started?this.gcScheduler.start():n||this.gcScheduler.stop()),this.indexBackfillerScheduler&&(n&&!this.indexBackfillerScheduler.started?this.indexBackfillerScheduler.start():n||this.indexBackfillerScheduler.stop())}))}jl(e){let t=lI();if(!io.cn(t))throw new H(L.UNIMPLEMENTED,"IndexedDB persistence is only available on platforms that support LocalStorage.");let n=$w(e.databaseInfo.databaseId,e.databaseInfo.persistenceKey);return new io(t,e.asyncQueue,n,e.clientId,e.initialUser)}},Er=class{async initialize(e,t){this.localStore||(this.localStore=e.localStore,this.sharedClientState=e.sharedClientState,this.datastore=this.createDatastore(t),this.remoteStore=this.createRemoteStore(t),this.eventManager=this.createEventManager(t),this.syncEngine=this.createSyncEngine(t,!e.synchronizeTabs),this.sharedClientState.onlineStateHandler=n=>X_(this.syncEngine,n,1),this.remoteStore.remoteSyncer.handleCredentialChange=Iv.bind(null,this.syncEngine),await Op(this.remoteStore,this.syncEngine.isPrimaryClient))}createEventManager(e){return(function(){return new Gp})()}createDatastore(e){let t=xl(e.databaseInfo.databaseId),n=zA(e.databaseInfo);return WA(e.authCredentials,e.appCheckCredentials,n,t)}createRemoteStore(e){return(function(n,s,i,a,o){return new Pp(n,s,i,a,o)})(this.localStore,this.datastore,e.asyncQueue,(t=>X_(this.syncEngine,t,0)),(function(){return xc.cn()?new xc:new _f})())}createSyncEngine(e,t){return(function(s,i,a,o,c,l,B){let f=new Jp(s,i,a,o,c,l);return B&&(f.Ql=!0),f})(this.localStore,this.remoteStore,this.eventManager,this.sharedClientState,e.initialUser,e.maxConcurrentLimboResolutions,t)}async terminate(){var e,t;await(async function(s){let i=ee(s);G(fn,"RemoteStore shutting down."),i.xu.add(5),await Qo(i),i.Du.shutdown(),i.Cu.set("Unknown")})(this.remoteStore),(e=this.datastore)==null||e.terminate(),(t=this.eventManager)==null||t.terminate()}};Er.provider={build:()=>new Er};var _r="FirestoreClient",Wp=class{constructor(e,t,n,s,i){this.authCredentials=e,this.appCheckCredentials=t,this.asyncQueue=n,this._databaseInfo=s,this.user=et.UNAUTHENTICATED,this.clientId=Ci.newId(),this.authCredentialListener=()=>Promise.resolve(),this.appCheckCredentialListener=()=>Promise.resolve(),this._uninitializedComponentsProvider=i,this.authCredentials.start(n,(async a=>{G(_r,"Received user=",a.uid),await this.authCredentialListener(a),this.user=a})),this.appCheckCredentials.start(n,(a=>(G(_r,"Received new app check token=",a),this.appCheckCredentialListener(a,this.user))))}get configuration(){return{asyncQueue:this.asyncQueue,databaseInfo:this._databaseInfo,clientId:this.clientId,authCredentials:this.authCredentials,appCheckCredentials:this.appCheckCredentials,initialUser:this.user,maxConcurrentLimboResolutions:100}}setCredentialChangeListener(e){this.authCredentialListener=e}setAppCheckTokenChangeListener(e){this.appCheckCredentialListener=e}terminate(){this.asyncQueue.enterRestrictedMode();let e=new Bn;return this.asyncQueue.enqueueAndForgetEvenWhileRestricted((async()=>{try{this._onlineComponents&&await this._onlineComponents.terminate(),this._offlineComponents&&await this._offlineComponents.terminate(),this.authCredentials.shutdown(),this.appCheckCredentials.shutdown(),e.resolve()}catch(t){let n=PC(t,"Failed to shutdown persistence");e.reject(n)}})),e.promise}};async function Hh(r,e){r.asyncQueue.verifyOperationInProgress(),G(_r,"Initializing OfflineComponentProvider");let t=r.configuration;await e.initialize(t);let n=t.initialUser;r.setCredentialChangeListener((async s=>{n.isEqual(s)||(await Xw(e.localStore,s),n=s)})),e.persistence.setDatabaseDeletedListener((()=>r.terminate())),r._offlineComponents=e}async function ey(r,e){r.asyncQueue.verifyOperationInProgress();let t=await Nv(r);G(_r,"Initializing OnlineComponentProvider"),await e.initialize(t,r.configuration),r.setCredentialChangeListener((n=>W_(e.remoteStore,n))),r.setAppCheckTokenChangeListener(((n,s)=>W_(e.remoteStore,s))),r._onlineComponents=e}async function Nv(r){if(!r._offlineComponents)if(r._uninitializedComponentsProvider){G(_r,"Using user provided OfflineComponentProvider");try{await Hh(r,r._uninitializedComponentsProvider._offline)}catch(e){let t=e;if(!(function(s){return s.name==="FirebaseError"?s.code===L.FAILED_PRECONDITION||s.code===L.UNIMPLEMENTED:!(typeof DOMException!="undefined"&&s instanceof DOMException)||s.code===22||s.code===20||s.code===11})(t))throw t;Gt("Error using user provided cache. Falling back to memory cache: "+t),await Hh(r,new mr)}}else G(_r,"Using default OfflineComponentProvider"),await Hh(r,new Dl(void 0));return r._offlineComponents}async function pI(r){return r._onlineComponents||(r._uninitializedComponentsProvider?(G(_r,"Using user provided OnlineComponentProvider"),await ey(r,r._uninitializedComponentsProvider._online)):(G(_r,"Using default OnlineComponentProvider"),await ey(r,new Er))),r._onlineComponents}function Ov(r){return pI(r).then((e=>e.syncEngine))}async function ty(r){let e=await pI(r),t=e.eventManager;return t.onListen=dv.bind(null,e.syncEngine),t.onUnlisten=Cv.bind(null,e.syncEngine),t.onFirstRemoteStoreListen=pv.bind(null,e.syncEngine),t.onLastRemoteStoreUnlisten=gv.bind(null,e.syncEngine),t}function CI(r,e,t,n){let s=new xp(n),i=new Hp(e,s,t);return r.asyncQueue.enqueueAndForget((async()=>lv(await ty(r),i))),()=>{s.Bu(),r.asyncQueue.enqueueAndForget((async()=>Bv(await ty(r),i)))}}function gI(r,e){let t=new Bn;return r.asyncQueue.enqueueAndForget((async()=>mv(await Ov(r),e,t))),t.promise}var VC=class{constructor(e,t,n,s,i){this._firestore=e,this._userDataWriter=t,this._key=n,this._document=s,this._converter=i}get id(){return this._key.path.lastSegment()}get ref(){return new rt(this._firestore,this._converter,this._key)}exists(){return this._document!==null}data(){if(this._document){if(this._converter){let e=new xv(this._firestore,this._userDataWriter,this._key,this._document,null);return this._converter.fromFirestore(e)}return this._userDataWriter.convertValue(this._document.data.value)}}_fieldsProto(){var e,t;return(t=(e=this._document)==null?void 0:e.data.clone().value.mapValue.fields)!=null?t:void 0}get(e){if(this._document){let t=this._document.data.field(Nn("DocumentSnapshot.get",e));if(t!==null)return this._userDataWriter.convertValue(t)}}},xv=class extends VC{data(){return super.data()}};var Al=class{convertValue(e,t="none"){switch(Ke(e)){case 0:return null;case 2:return e.booleanValue;case 3:if("mapValue"in e){if(rr(e))return this.convertToInt32Value(e.mapValue);if(Ht(e))return this.convertToDecimal128Value(e.mapValue)}return Pe(e.integerValue||e.doubleValue);case 4:return this.convertTimestamp(e.timestampValue);case 6:return this.convertServerTimestamp(e,t);case 7:return e.stringValue;case 8:return"bytesValue"in e?this.convertBytes($t(e.bytesValue)):this.convertToBytesWithSubtype(e.mapValue);case 9:return this.convertReference(e.referenceValue);case 11:return this.convertGeoPoint(e.geoPointValue);case 13:return this.convertArray(e.arrayValue,t);case 15:return this.convertObject(e.mapValue,t);case 14:return this.convertVectorValue(e.mapValue);case 12:return this.convertToRegexValue(e.mapValue);case 10:return this.convertToBsonObjectId(e.mapValue);case 5:return this.convertToBsonTimestamp(e.mapValue);case 16:return bs.instance();case 1:return vs.instance();default:throw X(62114,{value:e})}}convertObject(e,t){return this.convertObjectMap(e.fields,t)}convertObjectMap(e,t="none"){let n={};return yr(e,((s,i)=>{n[s]=this.convertValue(i,t)})),n}convertVectorValue(e){var n,s,i;let t=(i=(s=(n=e.fields)==null?void 0:n[Cs].arrayValue)==null?void 0:s.values)==null?void 0:i.map((a=>Pe(a.doubleValue)));return new xt(t)}convertToBsonObjectId(e){var n,s,i;let t=(i=(s=(n=e.fields)==null?void 0:n[gs])==null?void 0:s.stringValue)!=null?i:"";return new Pi(t)}convertToBytesWithSubtype(e){var o;let t=(o=e.fields)==null?void 0:o[Ii],n=t==null?void 0:t.bytesValue;if(!n)throw new Error("Received incorrect bytesValue for Bytes with subtype");let s=$t(n).toUint8Array();if(s.length===0)throw new Error("Received empty bytesValue for Bytes with subtype");let i=s[0],a=s.slice(1);return new ln(De.fromUint8Array(a),i)}convertToBsonTimestamp(e){var i,a,o,c,l,B,f;let t=(i=e.fields)==null?void 0:i[wn],n=Number((c=(o=(a=t==null?void 0:t.mapValue)==null?void 0:a.fields)==null?void 0:o[oo])==null?void 0:c.integerValue),s=Number((f=(B=(l=t==null?void 0:t.mapValue)==null?void 0:l.fields)==null?void 0:B[uo])==null?void 0:f.integerValue);return new Ni(n,s)}convertToRegexValue(e){var s,i,a,o,c,l,B,f,p,g,_,b;let t=(l=(c=(o=(a=(i=(s=e.fields)==null?void 0:s[sn])==null?void 0:i.mapValue)==null?void 0:a.fields)==null?void 0:o[yi])==null?void 0:c.stringValue)!=null?l:"",n=(b=(_=(g=(p=(f=(B=e.fields)==null?void 0:B[sn])==null?void 0:f.mapValue)==null?void 0:p.fields)==null?void 0:g[wi])==null?void 0:_.stringValue)!=null?b:"";return new ki(t,n)}convertToInt32Value(e){var n,s;let t=Number((s=(n=e.fields)==null?void 0:n[wr])==null?void 0:s.integerValue);return new Fi(t)}convertToDecimal128Value(e){var n,s,i;let t=(i=(s=(n=e.fields)==null?void 0:n[vn])==null?void 0:s.stringValue)!=null?i:"";return new Oi(t)}convertGeoPoint(e){return new In(Pe(e.latitude),Pe(e.longitude))}convertArray(e,t){return(e.values||[]).map((n=>this.convertValue(n,t)))}convertServerTimestamp(e,t){switch(t){case"previous":let n=qo(e);return n==null?null:this.convertValue(n,t);case"estimate":return this.convertTimestamp(Ei(e));default:return null}}convertTimestamp(e){let t=bn(e);return new ve(t.seconds,t.nanos)}convertDocumentKey(e,t){let n=pe.fromString(e);j(rw(n),9688,{name:e});let s=new nr(n.get(1),n.get(3)),i=new W(n.popFirst(5));return s.isEqual(t)||Ge(`A document reference to ${i} refers to a different database (${s.projectId}/${s.database}), which is not supported. It will be treated as a reference in the current database (${t.projectId}/${t.database}) instead.`),i}};function mI(r,e,t){let n;return n=r?t&&(t.merge||t.mergeFields)?r.toFirestore(e,t):r.toFirestore(e):e,n}var ny="AsyncQueue",bl=class{constructor(e=Promise.resolve()){this._E=[],this.oE=!1,this.aE=[],this.uE=null,this.cE=!1,this.lE=!1,this.EE=[],this._r=new Lc(this,"async_queue_retry"),this.hE=()=>{let n=dc();n&&G(ny,"Visibility state changed to "+n.visibilityState),this._r.Xn()},this.TE=e;let t=dc();t&&typeof t.addEventListener=="function"&&t.addEventListener("visibilitychange",this.hE)}get isShuttingDown(){return this.oE}enqueueAndForget(e){this.enqueue(e)}enqueueAndForgetEvenWhileRestricted(e){this.PE(),this.IE(e)}enterRestrictedMode(e){if(!this.oE){this.oE=!0,this.lE=e||!1;let t=dc();t&&typeof t.removeEventListener=="function"&&t.removeEventListener("visibilitychange",this.hE)}}enqueue(e){if(this.PE(),this.oE)return new Promise((()=>{}));let t=new Bn;return this.IE((()=>this.oE&&this.lE?Promise.resolve():(e().then(t.resolve,t.reject),t.promise))).then((()=>t.promise))}enqueueRetryable(e){this.enqueueAndForget((()=>(this._E.push(e),this.RE())))}async RE(){if(this._E.length!==0){try{await this._E[0](),this._E.shift(),this._r.reset()}catch(e){if(!Dr(e))throw e;G(ny,"Operation failed with retryable error: "+e)}this._E.length>0&&this._r.Yn((()=>this.RE()))}}IE(e){let t=this.TE.then((()=>(this.cE=!0,e().catch((n=>{throw this.uE=n,this.cE=!1,Ge("INTERNAL UNHANDLED ERROR: ",ry(n)),n})).then((n=>(this.cE=!1,n))))));return this.TE=t,t}enqueueAfterDelay(e,t,n){this.PE(),this.EE.indexOf(e)>-1&&(t=0);let s=Fp.createAndSchedule(this,e,t,n,(i=>this.AE(i)));return this.aE.push(s),s}PE(){this.uE&&X(47125,{VE:ry(this.uE)})}verifyOperationInProgress(){}async dE(){let e;do e=this.TE,await e;while(e!==this.TE)}fE(e){for(let t of this.aE)if(t.timerId===e)return!0;return!1}mE(e){return this.dE().then((()=>{this.aE.sort(((t,n)=>t.targetTimeMs-n.targetTimeMs));for(let t of this.aE)if(t.skipDelay(),e!=="all"&&t.timerId===e)break;return this.dE()}))}pE(e){this.EE.push(e)}AE(e){let t=this.aE.indexOf(e);this.aE.splice(t,1)}};function ry(r){let e=r.message||"";return r.stack&&(e=r.stack.includes(r.message)?r.stack:r.message+`
 `+r.stack),e}var ks=class extends BC{constructor(e,t,n,s){super(e,t,n,s),this.type="firestore",this._queue=new bl,this._persistenceKey=(s==null?void 0:s.name)||"[DEFAULT]"}async _terminate(){if(this._firestoreClient){let e=this._firestoreClient.terminate();this._queue=new bl(e),this._firestoreClient=void 0,await e}}};function MC(r,e,t){t||(t=mc);let n=mu(r,"firestore");if(n.isInitialized(t)){let s=n.getImmediate({identifier:t}),i=n.getOptions(t);if(pn(i,e))return s;throw new H(L.FAILED_PRECONDITION,"initializeFirestore() has already been called with different options. To avoid this error, call initializeFirestore() with the same options as when it was originally called, or call getFirestore() to return the already initialized instance.")}if(e.cacheSizeBytes!==void 0&&e.localCache!==void 0)throw new H(L.INVALID_ARGUMENT,"cache and cacheSizeBytes cannot be specified at the same time as cacheSizeBytes willbe deprecated. Instead, specify the cache size in the cache object");if(e.cacheSizeBytes!==void 0&&e.cacheSizeBytes!==-1&&e.cacheSizeBytes<Bw)throw new H(L.INVALID_ARGUMENT,"cacheSizeBytes must be at least 1048576");return e.host&&Ks(e.host)&&IB(e.host),n.initialize({options:e,instanceIdentifier:t})}function jl(r){if(r._terminated)throw new H(L.FAILED_PRECONDITION,"The client has already been terminated.");return r._firestoreClient||Fv(r),r._firestoreClient}function Fv(r){var n,s,i,a;let e=r._freezeSettings(),t=$A(r._databaseId,((n=r._app)==null?void 0:n.options.appId)||"",r._persistenceKey,(s=r._app)==null?void 0:s.options.apiKey,e);r._componentsProvider||(i=e.localCache)!=null&&i._offlineComponentProvider&&((a=e.localCache)!=null&&a._onlineComponentProvider)&&(r._componentsProvider={_offline:e.localCache._offlineComponentProvider,_online:e.localCache._onlineComponentProvider}),r._firestoreClient=new Wp(r._authCredentials,r._appCheckCredentials,r._queue,t,r._componentsProvider&&(function(c){let l=c==null?void 0:c._online.build();return{_offline:c==null?void 0:c._offline.build(l),_online:l}})(r._componentsProvider))}var Vo=class extends Al{constructor(e){super(),this.firestore=e}convertBytes(e){return new ln(e)}convertReference(e){let t=this.convertDocumentKey(e,this.firestore._databaseId);return new rt(this.firestore,null,t)}};var Zn=class{constructor(e,t){this.hasPendingWrites=e,this.fromCache=t}isEqual(e){return this.hasPendingWrites===e.hasPendingWrites&&this.fromCache===e.fromCache}},tr=class r extends VC{constructor(e,t,n,s,i,a){super(e,t,n,s,a),this._firestore=e,this._firestoreImpl=e,this.metadata=i}exists(){return super.exists()}data(e={}){if(this._document){if(this._converter){let t=new hs(this._firestore,this._userDataWriter,this._key,this._document,this.metadata,null);return this._converter.fromFirestore(t,e)}return this._userDataWriter.convertValue(this._document.data.value,e.serverTimestamps)}}get(e,t={}){if(this._document){let n=this._document.data.field(Nn("DocumentSnapshot.get",e));if(n!==null)return this._userDataWriter.convertValue(n,t.serverTimestamps)}}toJSON(){if(this.metadata.hasPendingWrites)throw new H(L.FAILED_PRECONDITION,"DocumentSnapshot.toJSON() attempted to serialize a document with pending writes. Await waitForPendingWrites() before invoking toJSON().");let e=this._document,t={};return t.type=r._jsonSchemaVersion,t.bundle="",t.bundleSource="DocumentSnapshot",t.bundleName=this._key.toString(),!e||!e.isValidDocument()||!e.isFoundDocument()?t:(this._userDataWriter.convertObjectMap(e.data.value.mapValue.fields,"previous"),t.bundle=(this._firestore,this.ref.path,"NOT SUPPORTED"),t)}};tr._jsonSchemaVersion="firestore/documentSnapshot/1.0",tr._jsonSchema={type:Ue("string",tr._jsonSchemaVersion),bundleSource:Ue("string","DocumentSnapshot"),bundleName:Ue("string"),bundle:Ue("string")};var hs=class extends tr{data(e={}){return super.data(e)}},fs=class r{constructor(e,t,n,s){this._firestore=e,this._userDataWriter=t,this._snapshot=s,this.metadata=new Zn(s.hasPendingWrites,s.fromCache),this.query=n}get docs(){let e=[];return this.forEach((t=>e.push(t))),e}get size(){return this._snapshot.docs.size}get empty(){return this.size===0}forEach(e,t){this._snapshot.docs.forEach((n=>{e.call(t,new hs(this._firestore,this._userDataWriter,n.key,n,new Zn(this._snapshot.mutatedKeys.has(n.key),this._snapshot.fromCache),this.query.converter))}))}docChanges(e={}){let t=!!e.includeMetadataChanges;if(t&&this._snapshot.excludesMetadataChanges)throw new H(L.INVALID_ARGUMENT,"To include metadata changes with your document changes, you must also pass { includeMetadataChanges:true } to onSnapshot().");return this._cachedChanges&&this._cachedChangesIncludeMetadataChanges===t||(this._cachedChanges=(function(s,i){if(s._snapshot.oldDocs.isEmpty()){let a=0;return s._snapshot.docChanges.map((o=>{ke(s._snapshot.query)?Bp(s._snapshot.query):aC(s.query._query);let c=new hs(s._firestore,s._userDataWriter,o.doc.key,o.doc,new Zn(s._snapshot.mutatedKeys.has(o.doc.key),s._snapshot.fromCache),s.query.converter);return o.doc,{type:"added",doc:c,oldIndex:-1,newIndex:a++}}))}{let a=s._snapshot.oldDocs;return s._snapshot.docChanges.filter((o=>i||o.type!==3)).map((o=>{let c=new hs(s._firestore,s._userDataWriter,o.doc.key,o.doc,new Zn(s._snapshot.mutatedKeys.has(o.doc.key),s._snapshot.fromCache),s.query.converter),l=-1,B=-1;return o.type!==0&&(l=a.indexOf(o.doc.key),a=a.delete(o.doc.key)),o.type!==1&&(a=a.add(o.doc),B=a.indexOf(o.doc.key)),{type:Lv(o.type),doc:c,oldIndex:l,newIndex:B}}))}})(this,t),this._cachedChangesIncludeMetadataChanges=t),this._cachedChanges}toJSON(){if(this.metadata.hasPendingWrites)throw new H(L.FAILED_PRECONDITION,"QuerySnapshot.toJSON() attempted to serialize a document with pending writes. Await waitForPendingWrites() before invoking toJSON().");let e={};e.type=r._jsonSchemaVersion,e.bundleSource="QuerySnapshot",e.bundleName=Ci.newId(),this._firestore._databaseId.database,this._firestore._databaseId.projectId;let t=[],n=[],s=[];return this.docs.forEach((i=>{i._document!==null&&(t.push(i._document),n.push(this._userDataWriter.convertObjectMap(i._document.data.value.mapValue.fields,"previous")),s.push(i.ref.path))})),e.bundle=(this._firestore,this.query._query,e.bundleName,"NOT SUPPORTED"),e}};function Lv(r){switch(r){case 0:return"added";case 2:case 3:return"modified";case 1:return"removed";default:return X(61501,{type:r})}}fs._jsonSchemaVersion="firestore/querySnapshot/1.0",fs._jsonSchema={type:Ue("string",fs._jsonSchemaVersion),bundleSource:Ue("string","QuerySnapshot"),bundleName:Ue("string"),bundle:Ue("string")};function kv(r){if(r.limitType==="L"&&r.explicitOrderBy.length===0)throw new H(L.UNIMPLEMENTED,"limitToLast() queries require specifying at least one orderBy() clause")}var $o=class{},UC=class extends $o{};function DI(r,e,...t){let n=[];e instanceof $o&&n.push(e),n=n.concat(t),(function(i){let a=i.filter((c=>c instanceof HC)).length,o=i.filter((c=>c instanceof Kl)).length;if(a>1||a>0&&o>0)throw new H(L.INVALID_ARGUMENT,"InvalidQuery. When using composite filters, you cannot use more than one filter at the top level. Consider nesting the multiple filters within an `and(...)` statement. For example: change `query(query, where(...), or(...))` to `query(query, and(where(...), or(...)))`.")})(n);for(let s of n)r=s._apply(r);return r}var Kl=class r extends UC{constructor(e,t,n){super(),this._field=e,this._op=t,this._value=n,this.type="where"}static _create(e,t,n){return new r(e,t,n)}_apply(e){let t=this._parse(e);return AI(e._query,t),new Rs(e.firestore,e.converter,Nl(e._query,t))}_parse(e){let t=dC(e.firestore);return(function(i,a,o,c,l,B,f){let p;if((function(b,O){if(typeof b=="number"&&isNaN(b)&&O!=="=="&&O!=="!="&&O!=="array-contains")throw new Error("Invalid query. You can only perform '==' and '!=' comparisons on NaN.");if(b===null&&O!=="=="&&O!=="!="&&O!=="array-contains")throw new Error("Invalid query. You can only perform '==' and '!=' comparisons on Null.")})(f,B),l.isKeyField()){if(B==="array-contains"||B==="array-contains-any")throw new H(L.INVALID_ARGUMENT,`Invalid Query. You can't perform '${B}' queries on documentId().`);if(B==="in"||B==="not-in"){_I(f,B);let _=[];for(let b of f)_.push(EI(c,i,b));p={arrayValue:{values:_}}}else p=EI(c,i,f)}else B!=="in"&&B!=="not-in"&&B!=="array-contains-any"||_I(f,B),p=gw(o,a,f,B==="in"||B==="not-in");return de.create(l,B,p)})(e._query,"where",t,e.firestore._databaseId,this._field,this._op,this._value)}};function TI(r,e,t){let n=e,s=Nn("where",r);return Kl._create(s,n,t)}var HC=class r extends $o{constructor(e,t){super(),this.type=e,this._queryConstraints=t}static _create(e,t){return new r(e,t)}_parse(e){let t=this._queryConstraints.map((n=>n._parse(e))).filter((n=>n.getFilters().length>0));return t.length===1?t[0]:ye.create(t,this._getOperator())}_apply(e){let t=this._parse(e);return t.getFilters().length===0?e:((function(s,i){let a=s,o=i.getFlattenedFilters();for(let c of o)AI(a,c),a=Nl(a,c)})(e._query,t),new Rs(e.firestore,e.converter,Nl(e._query,t)))}_getQueryConstraints(){return this._queryConstraints}_getOperator(){return this.type==="and"?"and":"or"}};function EI(r,e,t){if(typeof(t=Le(t))=="string"){if(t==="")throw new H(L.INVALID_ARGUMENT,"Invalid query. When querying with documentId(), you must provide a valid document ID, but it was an empty string.");if(!iC(e)&&t.indexOf("/")!==-1)throw new H(L.INVALID_ARGUMENT,`Invalid query. When querying a collection by documentId(), you must provide a plain document ID, but '${t}' contains a '/' character.`);let n=e.path.child(pe.fromString(t));if(!W.isDocumentKey(n))throw new H(L.INVALID_ARGUMENT,`Invalid query. When querying a collection group by documentId(), the value provided must result in a valid document path, but '${n}' is not because it has an odd number of segments (${n.length}).`);return ms(r,new W(n))}if(t instanceof rt)return ms(r,t._key);throw new H(L.INVALID_ARGUMENT,`Invalid query. When querying with documentId(), you must provide a valid string or a DocumentReference, but it was: ${Go(t)}.`)}function _I(r,e){if(!Array.isArray(r)||r.length===0)throw new H(L.INVALID_ARGUMENT,`Invalid Query. A non-empty array is required for '${e.toString()}' filters.`)}function AI(r,e){let t=(function(s,i){for(let a of s)for(let o of a.getFlattenedFilters())if(i.indexOf(o.op)>=0)return o.op;return null})(r.filters,(function(s){switch(s){case"!=":return["!=","not-in"];case"array-contains-any":case"in":return["not-in"];case"not-in":return["array-contains-any","in","not-in","!="];default:return[]}})(e.op));if(t!==null)throw t===e.op?new H(L.INVALID_ARGUMENT,`Invalid query. You cannot use more than one '${e.op.toString()}' filter.`):new H(L.INVALID_ARGUMENT,`Invalid query. You cannot use '${e.op.toString()}' filters with '${t.toString()}' filters.`)}function yI(r){return(function(t,n){if(typeof t!="object"||t===null)return!1;let s=t;for(let i of n)if(i in s&&typeof s[i]=="function")return!0;return!1})(r,["next","error","complete"])}var qC=class{constructor(e){let t;this.kind="persistent",e!=null&&e.tabManager?(e.tabManager._initialize(e),t=e.tabManager):(t=Vv(void 0),t._initialize(e)),this._onlineComponentProvider=t._onlineComponentProvider,this._offlineComponentProvider=t._offlineComponentProvider}toJSON(){return{kind:this.kind}}};function bI(r){return new qC(r)}var jC=class{constructor(e){this.forceOwnership=e,this.kind="persistentSingleTab"}toJSON(){return{kind:this.kind}}_initialize(e){this._onlineComponentProvider=Er.provider,this._offlineComponentProvider={build:t=>new ko(t,e==null?void 0:e.cacheSizeBytes,this.forceOwnership)}}},KC=class{constructor(){this.kind="PersistentMultipleTab"}toJSON(){return{kind:this.kind}}_initialize(e){this._onlineComponentProvider=Er.provider,this._offlineComponentProvider={build:t=>new Tl(t,e==null?void 0:e.cacheSizeBytes)}}};function Vv(r){return new jC(r==null?void 0:r.forceOwnership)}function vI(){return new KC}var JC=class{constructor(e,t){this._firestore=e,this._commitHandler=t,this._mutations=[],this._committed=!1,this._dataReader=dC(e)}set(e,t,n){this._verifyNotCommitted();let s=GC(e,this._firestore),i=mI(s.converter,t,n),a=dw(this._dataReader,"WriteBatch.set",s._key,i,s.converter!==null,n);return this._mutations.push(a.toMutation(s._key,It.none())),this}update(e,t,n,...s){this._verifyNotCommitted();let i=GC(e,this._firestore),a;return a=typeof(t=Le(t))=="string"||t instanceof As?Cw(this._dataReader,"WriteBatch.update",i._key,t,n,s):pw(this._dataReader,"WriteBatch.update",i._key,t),this._mutations.push(a.toMutation(i._key,It.exists(!0))),this}delete(e){this._verifyNotCommitted();let t=GC(e,this._firestore);return this._mutations=this._mutations.concat(new ws(t._key,It.none())),this}commit(){return this._verifyNotCommitted(),this._committed=!0,this._mutations.length>0?this._commitHandler(this._mutations):Promise.resolve()}_verifyNotCommitted(){if(this._committed)throw new H(L.FAILED_PRECONDITION,"A write batch can no longer be used after commit() has been called.")}};function GC(r,e){if((r=Le(r)).firestore!==e)throw new H(L.INVALID_ARGUMENT,"Provided document reference is from a different Firestore instance.");return r}function RI(r,...e){var l,B,f;r=Le(r);let t={includeMetadataChanges:!1,source:"default"},n=0;typeof e[n]!="object"||yI(e[n])||(t=e[n++]);let s={includeMetadataChanges:t.includeMetadataChanges,source:t.source};if(yI(e[n])){let p=e[n];e[n]=(l=p.next)==null?void 0:l.bind(p),e[n+1]=(B=p.error)==null?void 0:B.bind(p),e[n+2]=(f=p.complete)==null?void 0:f.bind(p)}let i,a,o;if(r instanceof rt)a=Uo(r.firestore,ks),o=Jo(r._key.path),i={next:p=>{e[n]&&e[n](Gv(a,r,p))},error:e[n+1],complete:e[n+2]};else{let p=Uo(r,Rs);a=Uo(p.firestore,ks),o=p._query;let g=new Vo(a);i={next:_=>{e[n]&&e[n](new fs(a,g,p,_))},error:e[n+1],complete:e[n+2]},kv(r._query)}let c=jl(a);return CI(c,o,s,i)}function Mv(r,e){let t=jl(r);return gI(t,e)}function Gv(r,e,t){let n=t.docs.get(e._key),s=new Vo(r);return new tr(r,s,e._key,n,new Zn(t.hasPendingWrites,t.fromCache),e.converter)}function SI(r){return r=Uo(r,ks),jl(r),new JC(r,(e=>Mv(r,e)))}var wI="@firebase/firestore",II="4.19.1";(function(e,t=!0){sy(Js),qn(new Ft("firestore",((n,{instanceIdentifier:s,options:i})=>{let a=n.getProvider("app").getImmediate(),o=new ks(new Pc(n.getProvider("auth-internal")),new Oc(a,n.getProvider("app-check-internal")),py(a,s),a);return i={useFetchStreams:t,...i},o._setSettings(i),o}),"PUBLIC").setMultipleInstances(!0)),jt(wI,II,e),jt(wI,II,"esm2020")})();window.FB={initializeApp:_m,initializeAuth:lh,indexedDBLocalPersistence:ph,browserLocalPersistence:dh,signInWithEmailAndPassword:Bh,signOut:fh,onAuthStateChanged:hh,initializeFirestore:MC,persistentLocalCache:bI,persistentMultipleTabManager:vI,doc:fC,collection:hC,onSnapshot:RI,writeBatch:SI,query:DI,where:TI};})();
 </script>
+
 
 <script>
 /* ===== مولّد ملفات إكسل (xlsx) بعدة أوراق — بدون مكتبات خارجية ===== */
@@ -882,16 +924,17 @@ var XLSX_MINI = (function(){
 })();
 (function(){
   "use strict";
-  var USERS = { "ad":1, "ms":1, "rs":1 };
-  var NAMES = { ad:"Admin — المدير", ms:"Ms — المستودع", rs:"Rs — الرصيف" };
+  var USERS = { "ad":1, "ms":1, "rs":1, "sh":1 };
+  var NAMES = { ad:"Admin — المدير", ms:"Ms — المستودع", rs:"Rs — الرصيف", sh:"Sh — عرض فقط" };
   var user = "", uid = "";
   function isDock(){ return uid === "rs"; }
+  function ro(){ return uid === "sh"; }                 /* sh: لوحة المدير للقراءة فقط */
+  function isPanel(){ return uid === "ad" || uid === "sh"; }
 
   var $ = function(id){ return document.getElementById(id); };
   var pad = function(n){ return String(n).padStart(2,"0"); };
   var num = function(n){ return Number(n||0).toLocaleString("en-US"); };
   function cars(n){ n=Number(n)||0; if(n===1) return "سيارة واحدة"; if(n===2) return "سيارتان"; return num(n)+(n>=3&&n<=10?" سيارات":" سيارة"); }
-  function tons(kg){ return (Number(kg||0)/1000).toLocaleString("en-US",{maximumFractionDigits:3}); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
   function nowHM(){ var d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); }
@@ -905,6 +948,52 @@ var XLSX_MINI = (function(){
   }
   function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
   function newId(p){ return (p||"")+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function merchantsOf(s){ return (s && Array.isArray(s.merchants)) ? s.merchants : []; }
+  function merchantNames(s){ var m=merchantsOf(s); return m.length ? m.map(function(x){ return x.name; }).join("، ") : ((s && s.company) || "—"); }
+  function shipTotalTon(s){
+    var w=Number(s && s.weightTon)||0; if(w>=500000) w=w/1000;   /* لا توجد باخرة بهذا الحجم بالطن: أُدخل بالكيلوغرام */
+    if(w>0) return w;
+    var t=0; merchantsOf(s).forEach(function(m){ (m.types||[]).forEach(function(x){ t+=typeTon(x); }); }); return t;
+  }
+  /* كمية النوع مخزّنة بالطن (والإدخال والعرض بالكيلوغرام) */
+  function typeTon(t){ var w=Number(t && t.totalTon)||0; return w>=500000 ? w/1000 : w; }
+  /* تاجر السيارة: سيارات سُجّلت قبل تحديد التاجر تُنسب إليه إن كان للباخرة تاجر واحد. "_" = بلا تاجر */
+  function merOf(e){
+    var ms=merchantsOf(D().ships[e.shipId]);
+    if(e.merchant && ms.some(function(m){ return m.id===e.merchant; })) return e.merchant;
+    return (!e.merchant && ms.length===1) ? ms[0].id : "_";
+  }
+  function merName(e){
+    if(e.merchantName) return e.merchantName;
+    var s=D().ships[e.shipId], id=merOf(e), m=merchantsOf(s).filter(function(x){ return x.id===id; })[0];
+    return m ? m.name : (!merchantsOf(s).length && s && s.company) || "—";
+  }
+  /* التجار بأنواعهم: ما حدّده المدير + كل نوع مسجّل فعلاً في السيارات (extra) */
+  function effMerchants(s, list){
+    var ms=merchantsOf(s), out=ms.map(function(m){
+      return { id:m.id, name:m.name, types:(m.types||[]).map(function(t,i){ return { name:t.name, ton:typeTon(t), i:i }; }) }; });
+    list.forEach(function(e){
+      var id=merOf(e), m=out.filter(function(x){ return x.id===id; })[0], t=typeOf(e);
+      if(!m){ m={ id:"_", name:ms.length ? "سيارات بلا تاجر محدد" : ((s && s.company) || ""), types:[], virt:true }; out.push(m); }
+      if(!m.types.some(function(x){ return normName(x.name)===normName(t); })) m.types.push({ name:t, ton:0, extra:true });
+    });
+    return out;
+  }
+  /* المُفرَّغ بالكيلو لتاجر ونوع (حتى تاريخ، أو ضمن تواريخ محددة) */
+  function kgFor(list, mid, tname, upto, dates){
+    var nt = tname==null ? null : normName(tname), sum=0;
+    list.forEach(function(e){
+      if(!e.closed) return;
+      if(mid!=null && merOf(e)!==mid) return;
+      if(nt!==null && normName(typeOf(e))!==nt) return;
+      var d=eWhDate(e);
+      if(upto && d>upto) return;
+      if(dates && dates.length && dates.indexOf(d)<0) return;
+      sum+=Number(e.whWeight)||0;
+    });
+    return sum;
+  }
   function typeOf(e){ return (e.cargo||"بدون نوع").trim() || "بدون نوع"; }
   function normName(s){ return String(s||"").replace(/\s+/g," ").trim().toLowerCase(); }
   function slug(s){ return normName(s).replace(/[\/\s.#$\[\]]+/g,"-"); }
@@ -912,9 +1001,9 @@ var XLSX_MINI = (function(){
   function byCreatedDesc(a,b){ return (b.createdAt||0)-(a.createdAt||0); }
 
   /* ---- تفضيلات الجهاز (الباخرة المختارة، الموظف، الدوام، أنواع الشحنة) ---- */
-  var prefs = { shipId:"", staff:"", shift:"صباحي", start:"", end:"", shiftDate:"", workDate:"", workStamp:"", cargos:[], hidden:[], view:"cargo" };
+  var prefs = { merchantId:"", shipId:"", staff:"", shift:"صباحي", sess:{}, workDate:"", workStamp:"", view:"cargo" };
   function loadPrefs(){
-    var d = { shipId:"", staff:"", shift:"صباحي", start:"", end:"", shiftDate:"", workDate:"", workStamp:"", cargos:[], hidden:[], view:"cargo" };
+    var d = { merchantId:"", shipId:"", staff:"", shift:"صباحي", sess:{}, workDate:"", workStamp:"", view:"cargo" };
     try{
       var v = JSON.parse(localStorage.getItem("port_prefs_v4_"+uid) || "null");
       if(v && typeof v==="object") Object.keys(d).forEach(function(k){ if(v[k]!==undefined) d[k]=v[k]; });
@@ -1141,9 +1230,12 @@ var XLSX_MINI = (function(){
     user = NAMES[u] || u;
     $("login").classList.remove("active");
     try { window.scrollTo(0,0); } catch(err){}
-    if(u==="ad"){
+    if(isPanel()){
+      $("adTitle").textContent = ro() ? "لوحة العرض" : "لوحة المدير";
+      $("adSub").textContent = ro() ? "Sh — عرض فقط" : "المستخدم: Admin";
+      document.querySelectorAll("[data-adonly]").forEach(function(el){ el.style.display = ro() ? "none" : ""; });
       $("admin").classList.add("active");
-      adSec = "ships"; adShip = ""; adDates = []; adStaff = "all"; adStatus = "all"; shDates = [];
+      tyForm=""; adSec = "ships"; adShip = ""; adDates = []; adStaff = "all"; adStatus = "all"; shDates = [];
       renderAdmin(); startSync();
       return;
     }
@@ -1188,7 +1280,7 @@ var XLSX_MINI = (function(){
   var cloud = (function(){
     var FB=window.FB, ok=false, app=null, auth=null, db=null, fbUser=null, authReady=false;
     var lst={}, data={ ships:{}, entries:{}, shifts:{}, drivers:{}, staff:{} };
-    var pending=0, lastErr="", statusCbs=[], authCbs=[], dataCbs=[], dt=null;
+    var shiftKey="", pending=0, lastErr="", statusCbs=[], authCbs=[], dataCbs=[], dt=null;
     function fireStatus(){ statusCbs.forEach(function(f){ try{ f(); }catch(e){} }); }
     function fireData(){ clearTimeout(dt); dt=setTimeout(function(){ dataCbs.forEach(function(f){ try{ f(); }catch(e){} }); },30); }
     function setErr(e){ lastErr = e ? ((e.code?e.code+": ":"")+(e.message||e)) : ""; fireStatus(); }
@@ -1227,9 +1319,14 @@ var XLSX_MINI = (function(){
         if(snap.metadata && snap.metadata.fromCache===false) f.srv=true;
         f.pend = !!(snap.metadata && snap.metadata.hasPendingWrites);
         var m={}; snap.docs.forEach(function(d){ var x=d.data(); if(!x.id) x.id=d.id; m[d.id]=x; });
-        if(key==="ships") data.ships=m; else if(key==="shifts") data.shifts=m; else if(key==="drivers") data.drivers=m; else if(key==="staff") data.staff=m; else data.entries[key.slice(8)]=m;
+        if(key==="ships") data.ships=m; else if(key.indexOf("shifts")===0) data.shifts=m; else if(key==="drivers") data.drivers=m; else if(key==="staff") data.staff=m; else data.entries[key.slice(8)]=m;
         lastErr=""; fireData(); fireStatus();
-      }, function(e){ setErr(e); });
+      }, function(e){
+        /* قراءة سجل الفترة تكميلية: إن لم تسمح بها القواعد المنشورة نعتمد المحفوظ على الجهاز */
+        if(key.indexOf("shifts:")===0){ delete lst[key]; shiftKey="denied"; fireStatus(); return; }
+        if(key==="shifts" && ro()){ delete lst[key]; fireStatus(); return; }
+        setErr(e);
+      });
     }
     function unlisten(key){
       var f=lst[key]; if(!f) return;
@@ -1238,16 +1335,23 @@ var XLSX_MINI = (function(){
       if(key.indexOf("entries:")===0) delete data.entries[key.slice(8)];
       fireStatus();
     }
-    function unwatchAll(){ Object.keys(lst).forEach(unlisten); data.ships={}; data.shifts={}; data.entries={}; data.drivers={}; data.staff={}; fireStatus(); }
+    function unwatchAll(){ shiftKey=""; Object.keys(lst).forEach(unlisten); data.ships={}; data.shifts={}; data.entries={}; data.drivers={}; data.staff={}; fireStatus(); }
     function watchShips(){ if(db) listen("ships", FB.collection(db,"ships")); }
     function watchShifts(){ if(db) listen("shifts", FB.collection(db,"shifts")); }
+    /* الرصيف/المستودع: سجلات قسمه في تاريخ العمل المختار فقط */
+    function watchMyShifts(sec, d){
+      var k="shifts:"+sec+":"+d; if(!db || shiftKey===k || shiftKey==="denied") return;
+      if(shiftKey) unlisten(shiftKey);
+      data.shifts={}; shiftKey=k;
+      listen(k, FB.query(FB.collection(db,"shifts"), FB.where("section","==",sec), FB.where("date","==",d)));
+    }
     function watchStaff(){ if(db) listen("staff", FB.collection(db,"staff")); }
     function watchDrivers(){ if(db) listen("drivers", FB.collection(db,"drivers")); }
     function watchEntries(id){ if(db && id) listen("entries:"+id, FB.query(FB.collection(db,"entries"), FB.where("shipId","==",id))); }
     function unwatchEntries(id){ unlisten("entries:"+id); }
     /* ops: ["set", "col/id", data, merge?]  أو  ["del", "col/id"] */
     function write(ops){
-      if(!ok || !db || !ops.length) return false;
+      if(!ok || !db || !ops.length || ro()) return false;
       for(var i=0;i<ops.length;i+=400){
         (function(chunk){
           var b=FB.writeBatch(db);
@@ -1281,7 +1385,7 @@ var XLSX_MINI = (function(){
     }
     return {
       get ok(){ return ok; }, signedFor:signedFor, signIn:signIn, signOut:function(){ try{ if(ok&&auth) FB.signOut(auth); }catch(e){} },
-      watchShips:watchShips, watchShifts:watchShifts, watchDrivers:watchDrivers, watchStaff:watchStaff, watchEntries:watchEntries, unwatchEntries:unwatchEntries, unwatchAll:unwatchAll,
+      watchShips:watchShips, watchShifts:watchShifts, watchMyShifts:watchMyShifts, watchDrivers:watchDrivers, watchStaff:watchStaff, watchEntries:watchEntries, unwatchEntries:unwatchEntries, unwatchAll:unwatchAll,
       watched:function(id){ return !!lst["entries:"+id]; }, ready:function(k){ return !!(lst[k] && lst[k].got); },
       data:function(){ return data; }, write:write, flush:flush, status:status, lastErr:function(){ return lastErr; },
       onAuth:function(f){ authCbs.push(f); if(authReady) setTimeout(function(){ f(fbUser); },0); },
@@ -1292,7 +1396,7 @@ var XLSX_MINI = (function(){
   /* ----- ربط السحابة بالتطبيق ----- */
   var watchedShip = "";
   function ensureEntriesWatch(){
-    if(!uid || uid==="ad" || !cloud.ok || !cloud.signedFor(uid)) return;
+    if(!uid || isPanel() || !cloud.ok || !cloud.signedFor(uid)) return;
     var id = prefs.shipId || "";
     if(id===watchedShip) return;
     if(watchedShip) cloud.unwatchEntries(watchedShip);
@@ -1302,13 +1406,13 @@ var XLSX_MINI = (function(){
   function startSync(){
     updateBadge();
     if(!uid || !cloud.ok || !cloud.signedFor(uid)) return;
-    cloud.watchShips(); cloud.watchStaff();
-    if(uid==="ad") cloud.watchShifts(); else { ensureEntriesWatch(); if(uid==="ms") cloud.watchDrivers(); }
+    cloud.watchShips(); if(!ro()) cloud.watchStaff();
+    if(isPanel()) cloud.watchShifts(); else { ensureEntriesWatch(); cloud.watchMyShifts(uid, workDate()); cloud.watchDrivers(); }
   }
   function stopSync(){ cloud.unwatchAll(); watchedShip=""; }
   function onCloudData(){
     if(!uid) return;
-    if(uid==="ad") adOnData(); else userOnData();
+    if(isPanel()) adOnData(); else userOnData();
     updateBadge();
   }
   var BADGE = { ok:["☁ متزامن","ok"], syncing:["⟳ جارٍ المزامنة","syncing"], offline:["⚠ دون اتصال — محفوظ محلياً","bad"],
@@ -1376,7 +1480,7 @@ var XLSX_MINI = (function(){
   function staffName(){ return (prefs.staff||"").trim(); }
 
   function resetUserState(){
-    editId=""; whDraft={}; whOpen=""; pendingWh=false; stFilter="all"; pick=""; listScope="session"; clearTimeout(shiftT); try{ setSearchBy("plate"); setScope("session"); }catch(e){}
+    editId=""; whDraft={}; whOpen=""; whEdit=""; pendingWh=false; stFilter="all"; pick=""; listScope="session"; clearTimeout(shiftT); try{ setSearchBy("plate"); setScope("session"); }catch(e){}
     ["i_search","i_filter"].forEach(function(id){ if($(id)) $(id).value=""; });
     if($("stSel")) $("stSel").value="all";
     try{ endEdit(); }catch(e){}
@@ -1401,31 +1505,37 @@ var XLSX_MINI = (function(){
       if(prefs.shipId && cloud.ready("ships")){ prefs.shipId=""; savePrefs(); ensureEntriesWatch(); }
     }
     var s=curShip();
-    $("shipInfo").innerHTML = s ? 'الشركة: <b>'+esc(s.company||"—")+'</b> · الوصول: <b>'+esc(dmy(s.date)||"—")+'</b>'+
-      (s.weightTon ? ' · وزن الباخرة: <b>'+esc(num(s.weightTon))+' طن</b>' : '')+(s.status==="done" ? ' · <b style="color:#C63B3B">مغلقة</b>' : '') : '';
+    refreshMerchantSel();
+    $("shipInfo").innerHTML = s ? 'التاجر: <b>'+esc(merchantNames(s))+'</b> · الوصول: <b>'+esc(dmy(s.date)||"—")+'</b>'+
+      (shipTotalTon(s) ? ' · وزن الباخرة: <b>'+esc(fmtKg(shipTotalTon(s)))+' كجم</b>' : '')+(s.status==="done" ? ' · <b style="color:#C63B3B">مغلقة</b>' : '') : '';
+  }
+  /* أُدخلت أوقات الفترة قبل اختيار الباخرة: اربطها بها لتظهر عند المدير */
+  function linkShipToSession(){
+    var key=sessKey(), r=(D().shifts||{})[key], v=sessVals(key), f=v.start?"start":v.end?"end":v.notes?"notes":"";
+    if(!prefs.shipId || !f || key==="_draft") return;
+    if(r && r.ships && Object.keys(r.ships).length) return;
+    touchShift(f, v[f]);
   }
   $("i_shipSel").addEventListener("change", function(){
-    prefs.shipId=$("i_shipSel").value; savePrefs(); flag("ship",""); whDraft={}; endEdit();
+    prefs.shipId=$("i_shipSel").value; savePrefs(); flag("ship",""); whDraft={}; whOpen=whEdit=""; endEdit(); linkShipToSession();
     ensureEntriesWatch(); refreshShipSel(); renderAll();
   });
 
   /* ---- الموظف والدوام ---- */
   function loadUserForm(){
     var d=todayISO();
-    if(prefs.shiftDate!==d){ prefs.shiftDate=d; prefs.start=nowHM(); prefs.end=""; savePrefs(); }
     if(prefs.workStamp!==d){ prefs.workStamp=d; prefs.workDate=d; savePrefs(); }
     $("i_wdate").value = prefs.workDate || d;
     refreshStaffSel();
-    $("i_start").value = prefs.start || nowHM();
-    $("i_end").value = prefs.end || "";
     document.querySelectorAll('input[name="shift"]').forEach(function(r){ r.checked = (r.value===prefs.shift); });
+    fillSession();
     view = prefs.view || "cargo"; stFilter="all"; pick=""; listScope="session"; setScope("session");
     $("viewbar").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.view===view); });
     editId=""; whDraft={};
     clearForm(); refreshShipSel(); renderCargoSelect(""); renderAll();
   }
   function workDate(){ return $("i_wdate").value || todayISO(); }
-  $("i_wdate").addEventListener("change", function(){ prefs.workDate=$("i_wdate").value||todayISO(); prefs.workStamp=todayISO(); savePrefs(); scheduleShift(); renderAll(); });
+  $("i_wdate").addEventListener("change", function(){ prefs.workDate=$("i_wdate").value||todayISO(); prefs.workStamp=todayISO(); savePrefs(); sessionChanged(); });
   function staffList(){
     var m=D().staff||{}, out=[];
     Object.keys(m).forEach(function(k){ if(m[k].section===uid) out.push(m[k]); });
@@ -1452,25 +1562,65 @@ var XLSX_MINI = (function(){
   document.querySelectorAll("#scopeSeg button").forEach(function(b){
     b.addEventListener("click", function(){ setScope(b.dataset.scope); renderAll(); });
   });
-  function scheduleShift(){ clearTimeout(shiftT); shiftT=setTimeout(upsertShift,700); }
-  function upsertShift(){
-    if(!uid || uid==="ad" || !cloud.ok || !cloud.signedFor(uid)) return;
-    var staff=staffName(); if(staff.length<2) return;
-    var d=workDate(), sx={ "صباحي":"m", "مسائي":"n", "إضافي":"x" }, key=uid+"_"+slug(staff)+"_"+d+"_"+(sx[prefs.shift]||"m");
-    cloud.write([["set","shifts/"+key,{ id:key, section:uid, staff:staff, shift:prefs.shift, date:d, start:prefs.start||"", end:prefs.end||"", ts:Date.now() }]]);
+  /* ---- بيانات الفترة (بدء، انتهاء، ملاحظات): سجل مستقل لكل موظف + تاريخ + دوام ---- */
+  var SFIELDS={ start:"i_start", end:"i_end", notes:"i_snotes" }, shiftPend=null;
+  function sessKey(){
+    var staff=staffName(), sx={ "صباحي":"m", "مسائي":"n", "إضافي":"x" };
+    return staff ? uid+"_"+slug(staff)+"_"+workDate()+"_"+(sx[prefs.shift]||"m") : "_draft";
   }
-  function flushShift(){ clearTimeout(shiftT); upsertShift(); }
-  $("i_staff").addEventListener("change", function(){ prefs.staff=$("i_staff").value; savePrefs(); flag("staff",""); scheduleShift(); renderAll(); });
+  function sessVals(key){
+    var l=(prefs.sess||{})[key], r=(D().shifts||{})[key], o={}, p=(shiftPend && shiftPend.key===key) ? shiftPend.f : {};
+    var src = (r && !(l && (l.ts||0)>(r.ts||0))) ? r : (l||{});
+    Object.keys(SFIELDS).forEach(function(k){ o[k] = p[k]!==undefined ? p[k] : (src[k]||""); });
+    return o;
+  }
+  function fillSession(){
+    var v=sessVals(sessKey());
+    Object.keys(SFIELDS).forEach(function(k){ var el=$(SFIELDS[k]); if(document.activeElement!==el && el.value!==v[k]) el.value=v[k]; });
+  }
+  function touchShift(field, value){
+    var key=sessKey(), v=sessVals(key), now=Date.now(); v[field]=value; v.ts=now;
+    prefs.sess=prefs.sess||{}; prefs.sess[key]=v;
+    var ks=Object.keys(prefs.sess); if(ks.length>30) ks.sort(function(a,b){ return (prefs.sess[a].ts||0)-(prefs.sess[b].ts||0); }).slice(0,ks.length-30).forEach(function(k){ delete prefs.sess[k]; });
+    savePrefs();
+    if(key==="_draft") return;                                      /* تُنقل إلى الفترة عند اختيار الموظف */
+    if(!shiftPend || shiftPend.key!==key){ flushShift(); shiftPend={ key:key, u:uid, f:{}, base:{ id:key, section:uid, staff:staffName(), shift:prefs.shift, date:workDate() } }; }
+    shiftPend.f[field]=value; shiftPend.f.ts=now;
+    if(prefs.shipId){ shiftPend.base.ships={}; shiftPend.base.ships[prefs.shipId]=true; }
+    clearTimeout(shiftT); shiftT=setTimeout(flushShift,700);
+  }
+  function flushShift(){
+    clearTimeout(shiftT);
+    var p=shiftPend; if(!p || p.u!==uid || !cloud.ok || !cloud.signedFor(uid)) return;
+    shiftPend=null;
+    var doc={}; [p.base,p.f].forEach(function(o){ Object.keys(o).forEach(function(k){ doc[k]=o[k]; }); });
+    cloud.write([["set","shifts/"+p.key,doc]]);
+  }
+  /* تغيّر الموظف أو التاريخ أو الدوام: احفظ الفترة السابقة ثم اعرض بيانات الفترة المختارة */
+  function sessionChanged(){
+    flushShift();
+    if(uid && !isPanel() && cloud.ok && cloud.signedFor(uid)) cloud.watchMyShifts(uid, workDate());
+    var key=sessKey(), dr=(prefs.sess||{})._draft;
+    if(key!=="_draft" && dr){
+      var cur=sessVals(key); delete prefs.sess._draft; savePrefs();
+      Object.keys(SFIELDS).forEach(function(k){ if(dr[k] && !cur[k]) touchShift(k, dr[k]); });
+      flushShift();
+    }
+    fillSession(); renderAll();
+  }
+  $("i_staff").addEventListener("change", function(){ prefs.staff=$("i_staff").value; savePrefs(); flag("staff",""); sessionChanged(); });
   document.querySelectorAll('input[name="shift"]').forEach(function(r){
-    r.addEventListener("change", function(){ if(r.checked){ prefs.shift=r.value; savePrefs(); scheduleShift(); renderAll(); } });
+    r.addEventListener("change", function(){ if(r.checked){ prefs.shift=r.value; savePrefs(); sessionChanged(); } });
   });
-  $("i_start").addEventListener("change", function(){ prefs.start=$("i_start").value; savePrefs(); scheduleShift(); });
-  $("i_end").addEventListener("change", function(){ prefs.end=$("i_end").value; savePrefs(); scheduleShift(); });
+  $("i_start").addEventListener("change", function(){ touchShift("start",$("i_start").value); });
+  $("i_end").addEventListener("change", function(){ touchShift("end",$("i_end").value); });
+  $("i_snotes").addEventListener("input", function(){ touchShift("notes",$("i_snotes").value); });
+  $("i_snotes").addEventListener("blur", function(){ flushShift(); });
   document.querySelectorAll(".now").forEach(function(b){
     b.addEventListener("click", function(ev){
       ev.preventDefault(); $(b.dataset.now).value = nowHM();
-      if(b.dataset.now==="i_start"){ prefs.start=nowHM(); savePrefs(); scheduleShift(); }
-      if(b.dataset.now==="i_end"){ prefs.end=nowHM(); savePrefs(); scheduleShift(); }
+      if(b.dataset.now==="i_start")touchShift("start",$("i_start").value);
+      if(b.dataset.now==="i_end")touchShift("end",$("i_end").value);
     });
   });
   ["i_plate","i_receipt","i_search","i_filter"].forEach(function(id){
@@ -1481,66 +1631,91 @@ var XLSX_MINI = (function(){
     });
   });
 
-  /* ---- قائمة أنواع الشحنة (الرصيف) ---- */
-  function cargoList(){
-    var seen={}, out=[], hid=prefs.hidden||[];
-    function add(c){ c=String(c||"").trim(); if(!c || seen[c] || hid.indexOf(c)>-1) return; seen[c]=1; out.push(c); }
-    (prefs.cargos||[]).forEach(add);
-    entriesOfShip().sort(byCreatedDesc).forEach(function(e){ add(e.cargo); });
+  /* ---- التجار: لكل باخرة زبون أو أكثر، ولكل زبون أنواعه ---- */
+  function shipMerchants(){ return merchantsOf(curShip()); }
+  function refreshMerchantSel(){
+    var ms=shipMerchants(), sel=$("i_merchant");
+    $("f_merchant").style.display = ms.length ? "" : "none";
+    if(!ms.length){ prefs.merchantId=""; return; }
+    if(!ms.some(function(m){ return m.id===prefs.merchantId; })) prefs.merchantId = ms.length===1 ? ms[0].id : "";
+    sel.innerHTML='<option value="">اختر الزبون أو التاجر…</option>'+ms.map(function(m){ return '<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>'; }).join("");
+    sel.value=prefs.merchantId; savePrefs();
+    renderCargoSelect();
+  }
+  $("i_merchant").addEventListener("change", function(){ prefs.merchantId=$("i_merchant").value; savePrefs(); flag("merchant",""); renderCargoSelect(""); });
+  /* ---- أنواع الشحنة: يحدّدها المدير، والرصيف يختار فقط ---- */
+  function cargoTypes(){
+    var ms=shipMerchants(), m=null, out=[];
+    function add(c){ c=String(c||"").trim(); if(c && !out.some(function(x){ return normName(x)===normName(c); })) out.push(c); }
+    if(ms.length){ m=ms.filter(function(x){ return x.id===prefs.merchantId; })[0]; if(!m) return null; (m.types||[]).forEach(function(t){ add(t.name); }); }
+    /* باخرة قديمة لم تُحدَّد أنواعها بعد: نعرض الأنواع المسجّلة في سياراتها */
+    if(!out.length){ var es=entriesOfShip().sort(byCreatedAsc); es.forEach(function(e){ if(m && merOf(e)===m.id) add(e.cargo); }); if(!out.length) es.forEach(function(e){ add(e.cargo); }); }
     return out;
   }
-  function cargoValue(){ var v=$("i_cargo_sel").value; return v==="__new" ? $("i_cargo").value.trim() : v; }
-  function cargoFocusEl(){ return $("i_cargo_sel").value==="__new" ? $("i_cargo") : $("i_cargo_sel"); }
-  function syncCargoNew(){
-    var v=$("i_cargo_sel").value, isNew = v==="__new";
-    $("i_cargo").style.display = isNew ? "" : "none";
-    $("cargoDel").style.display = (!isNew && v) ? "" : "none";
-  }
+  function cargoValue(){ return $("i_cargo_sel").value; }
   function renderCargoSelect(keep){
-    var list=cargoList(), cur = keep===undefined ? $("i_cargo_sel").value : keep;
-    $("i_cargo_sel").innerHTML = '<option value="">اختر نوع الشحنة…</option>' +
-      list.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("") +
-      '<option value="__new">＋ إضافة نوع جديد…</option>';
-    $("i_cargo_sel").value = (cur && (cur==="__new" || list.indexOf(cur)>-1)) ? cur : (list.length ? "" : "__new");
-    syncCargoNew();
+    var list=cargoTypes(), sel=$("i_cargo_sel"), cur = keep===undefined ? sel.value : keep, ed=editId && findEntry(editId);
+    var ph = list===null ? 'اختر الزبون أو التاجر أولاً…' : list.length ? 'اختر نوع الشحنة…' : prefs.shipId ? 'لم يحدّد المدير أنواع الشحنة بعد' : 'اختر الباخرة أولاً…';
+    list=list||[];
+    if(ed && ed.cargo && list.indexOf(ed.cargo)<0) list=list.concat([ed.cargo]);
+    sel.innerHTML='<option value="">'+ph+'</option>'+list.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join("");
+    sel.value = list.indexOf(cur)>-1 ? cur : "";
   }
-  function setCargo(v){
-    if(cargoList().indexOf(v)>-1){ renderCargoSelect(v); $("i_cargo").value=""; }
-    else { renderCargoSelect("__new"); $("i_cargo").value = v||""; }
+  $("i_cargo_sel").addEventListener("change", function(){ flag("cargo",""); });
+
+  /* ---- رقم الإيصال المتسلسل: التالي لآخر سيارة فُتحت في هذه الفترة ---- */
+  var receiptTouched=false, justMade=null;
+  function nextNo(v){
+    v=String(v||""); if(!/^\d+$/.test(v)) return "";
+    var a=v.split(""), i=a.length-1;
+    while(i>=0 && a[i]==="9") a[i--]="0";
+    if(i<0) a.unshift("1"); else a[i]=String(+a[i]+1);
+    return a.join("");
   }
-  function rememberCargo(v){
-    v=String(v||"").trim(); if(!v) return;
-    prefs.cargos = (prefs.cargos||[]).filter(function(c){ return c!==v; }); prefs.cargos.unshift(v);
-    if(prefs.cargos.length>40) prefs.cargos.length=40;
-    prefs.hidden = (prefs.hidden||[]).filter(function(c){ return c!==v; });
-    savePrefs();
+  function suggestReceipt(){
+    if(!isDock() || editId || receiptTouched) return;
+    var list=entriesOfShip();
+    if(justMade){ if(findEntry(justMade.id)) justMade=null; else if(justMade.shipId===prefs.shipId) list.push(justMade); }
+    var last=list.filter(sessionMatch).sort(byCreatedDesc)[0], v=last ? nextNo(last.receipt) : "";
+    $("i_receipt").value=v; $("receiptHint").style.display = v ? "" : "none";
+    if(v) flag("receipt","");
   }
-  $("i_cargo_sel").addEventListener("change", function(){
-    syncCargoNew(); flag("cargo","");
-    if($("i_cargo_sel").value==="__new"){ try{ $("i_cargo").focus(); }catch(e){} }
+  /* ---- تكملة رقم السيارة من الأرقام المسجّلة سابقاً ---- */
+  function suggestPlates(){
+    var q=toLatin($("i_plate").value).trim(), seen={}, out=[];
+    if(q){
+      var dv=D().drivers||{};
+      entriesOfShip().map(function(e){ return e.plate; }).concat(Object.keys(dv).map(function(k){ return dv[k].plate; })).forEach(function(p){
+        p=String(p||""); var n=toLatin(p); if(!p || seen[n] || n===q || n.indexOf(q)<0) return; seen[n]=1; out.push({ p:p, at:n.indexOf(q) });
+      });
+      out.sort(function(a,b){ return (a.at>0)-(b.at>0) || a.p.localeCompare(b.p,"en",{ numeric:true }); });
+    }
+    $("plateSug").innerHTML=out.slice(0,6).map(function(x){ return '<button type="button" class="mono ltr" data-p="'+esc(x.p)+'">'+esc(x.p)+'</button>'; }).join("");
+  }
+  $("i_plate").addEventListener("input", suggestPlates);
+  $("plateSug").addEventListener("pointerdown", function(ev){ ev.preventDefault(); });
+  $("plateSug").addEventListener("click", function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    $("i_plate").value=b.dataset.p; flag("plate",""); $("plateSug").innerHTML="";
   });
-  $("cargoDel").addEventListener("click", function(){
-    var v=$("i_cargo_sel").value; if(!v || v==="__new") return;
-    ask("حذف نوع الشحنة","سيُحذف النوع \u201C"+v+"\u201D من قائمتك فقط. السيارات المسجّلة لا تتأثر.", function(){
-      prefs.cargos=(prefs.cargos||[]).filter(function(c){ return c!==v; });
-      prefs.hidden=prefs.hidden||[]; if(prefs.hidden.indexOf(v)<0) prefs.hidden.push(v);
-      savePrefs(); renderCargoSelect(""); toast("تم حذف النوع من القائمة.");
-    });
-  });
+  $("i_receipt").addEventListener("input", function(){ receiptTouched=true; $("receiptHint").style.display="none"; });
 
   /* ---- الرصيف: فتح / تعديل / حذف سيارة ---- */
   function clearForm(){
-    ["i_plate","i_receipt","i_dnotes"].forEach(function(k){ $(k).value=""; });
+    ["i_plate","i_receipt"].forEach(function(k){ $(k).value=""; });
     ["plate","cargo","receipt","arrive"].forEach(function(k){ flag(k,""); });
-    $("i_cargo").value=""; renderCargoSelect("");
+    renderCargoSelect("");
     $("i_arrive").value = nowHM();
+    $("plateSug").innerHTML=""; receiptTouched=false; $("receiptHint").style.display="none"; suggestReceipt();
     try{ $("i_plate").focus(); }catch(e){}
   }
   function startEdit(e){
     if(isDock()===false || e.closed){ toast("لا يمكن تعديل سيارة مغلقة."); return; }
     editId=e.id;
-    $("i_plate").value=e.plate||""; setCargo(e.cargo); $("i_receipt").value=e.receipt||"";
-    $("i_arrive").value=e.dockTime||nowHM(); $("i_dnotes").value=e.dockNotes||"";
+    $("i_plate").value=e.plate||""; $("plateSug").innerHTML="";
+    if(e.merchant && shipMerchants().some(function(m){ return m.id===e.merchant; })){ prefs.merchantId=e.merchant; $("i_merchant").value=e.merchant; }
+    renderCargoSelect(e.cargo); $("i_receipt").value=e.receipt||""; $("receiptHint").style.display="none"; $("plateSug").innerHTML="";
+    $("i_arrive").value=e.dockTime||nowHM();
     $("saveBtn").textContent="حفظ التعديل"; $("cancelEditBtn").style.display=""; $("editBadge").style.display="";
     try{ $("i_plate").scrollIntoView({behavior:"smooth", block:"center"}); }catch(x){}
   }
@@ -1554,36 +1729,53 @@ var XLSX_MINI = (function(){
     if(!prefs.shipId){ flag("ship","اختر الباخرة أولاً."); ok=false; first=first||$("i_shipSel"); } else flag("ship","");
     if(staffName().length<1){ flag("staff","اختر الموظف."); ok=false; first=first||$("i_staff"); } else flag("staff","");
     var plate=toLatin($("i_plate").value).trim(); if(plate.length<2){ flag("plate","أدخل رقم السيارة."); ok=false; first=first||$("i_plate"); } else flag("plate","");
-    var cargo=cargoValue(); if(cargo.length<2){ flag("cargo","اختر نوع الشحنة أو أضف نوعاً جديداً."); ok=false; first=first||cargoFocusEl(); } else flag("cargo","");
+    var cargo=cargoValue(); if(cargo.length<2){ flag("cargo", (cargoTypes()||[1]).length ? "اختر نوع الشحنة." : "لم يحدّد المدير أنواع هذه الباخرة بعد."); ok=false; first=first||$("i_cargo_sel"); } else flag("cargo","");
     var receipt=toLatin($("i_receipt").value).trim(); if(receipt.length<1){ flag("receipt","أدخل رقم الإيصال."); ok=false; first=first||$("i_receipt"); } else flag("receipt","");
+    var merchant=null;
+    if(shipMerchants().length){
+      merchant=shipMerchants().filter(function(m){ return m.id===prefs.merchantId; })[0] || null;
+      if(!merchant){ flag("merchant","اختر الزبون أو التاجر."); ok=false; first=first||$("i_merchant"); } else flag("merchant","");
+    }
     if(!ok){ try{ first.focus(); }catch(e){} toast("راجع الحقول المظللة قبل الحفظ."); return; }
     if(!canWrite()) return;
-    var t=$("i_arrive").value||nowHM(), notes=$("i_dnotes").value.trim();
+    var t=$("i_arrive").value||nowHM();
+    function receiptCheck(skipId, go){
+      var other=entriesOfShip().concat(justMade && justMade.shipId===prefs.shipId && !findEntry(justMade.id) ? [justMade] : [])
+        .filter(function(e){ return e.id!==skipId && String(e.receipt||"")===receipt; })[0];
+      if(other) ask("رقم إيصال مكرر","رقم الإيصال "+receipt+" مسجّل للسيارة "+other.plate+". هل تريد الحفظ بالرقم نفسه؟", go, { yes:"نعم، احفظ", no:"تعديل الرقم", safe:true });
+      else go();
+    }
     if(editId){
       var cur=findEntry(editId);
       if(!cur || cur.closed){ toast("لا يمكن تعديل سيارة مغلقة."); endEdit(); clearForm(); return; }
-      rememberCargo(cargo);
-      cloud.write([["set","entries/"+editId,{ plate:plate, cargo:cargo, receipt:receipt, dockTime:t, dockNotes:notes, ts:Date.now() }]]);
-      toast("تم حفظ تعديل السيارة."); endEdit(); clearForm(); return;
+      var eid=editId;
+      var save=function(){
+      cloud.write([["set","entries/"+eid,{ plate:plate, cargo:cargo, receipt:receipt, merchant:merchant?merchant.id:"", merchantName:merchant?merchant.name:"", dockTime:t, ts:Date.now() }]]);
+      toast("تم حفظ تعديل السيارة."); endEdit(); clearForm();
+      };
+      if(String(cur.receipt||"")!==receipt) receiptCheck(eid, save); else save();
+      return;
     }
     function create(){
-      rememberCargo(cargo);
       var id=newId("e"), now=Date.now();
-      cloud.write([["set","entries/"+id,{ id:id, shipId:prefs.shipId, date:workDate(), plate:plate, cargo:cargo, receipt:receipt, driver:"", dockTime:t,
-        dockStaff:staffName(), dockShift:prefs.shift, dockNotes:notes, closed:false,
+      justMade={ id:id, shipId:prefs.shipId, date:workDate(), plate:plate, receipt:receipt, dockStaff:staffName(), dockShift:prefs.shift, createdAt:now };
+      cloud.write([["set","entries/"+id,{ id:id, shipId:prefs.shipId, date:workDate(), plate:plate, cargo:cargo, receipt:receipt, driver:"", merchant:merchant?merchant.id:"", merchantName:merchant?merchant.name:"", dockTime:t,
+        dockStaff:staffName(), dockShift:prefs.shift, closed:false,
         whTime:"", whWeight:0, whStaff:"", whShift:"", whDate:"", closedAt:0, createdAt:now, ts:now }]]);
       toast("تم فتح السيارة 🟡 رقم "+plate); clearForm(); renderAll();
     }
+    receiptCheck("", function(){
     var dup = entriesOfShip().some(function(e){ return !e.closed && String(e.plate)===plate; });
     if(dup){ ask("سيارة مفتوحة بنفس الرقم","توجد سيارة مفتوحة بالرقم "+plate+" لم يُغلقه المستودع بعد. هل هذه رحلة جديدة؟", create, { yes:"نعم، افتح سيارة جديدة", no:"إلغاء", safe:true }); }
     else create();
+    });
   }
   $("saveBtn").addEventListener("click", saveEntry);
   $("clearBtn").addEventListener("click", function(){ endEdit(); clearForm(); });
   $("cancelEditBtn").addEventListener("click", function(){ endEdit(); clearForm(); });
 
   /* ---- المستودع: البحث وإكمال السيارة ---- */
-  var whOpen = "";
+  var whOpen = "", whEdit = "";          /* whEdit: سيارة اختيرت من القائمة وتُعرض وحدها */
   function plateKey(p){ return String(toLatin(p||"")).replace(/[\/\s.#$\[\]]+/g,"-"); }
   function driverFor(e){
     var k=plateKey(e.plate), r=(D().drivers||{})[k];
@@ -1599,7 +1791,7 @@ var XLSX_MINI = (function(){
     $("i_search").placeholder = by==="receipt" ? "اكتب رقم الإيصال…" : "اكتب رقم السيارة…";
   }
   document.querySelectorAll("#searchBy button").forEach(function(b){
-    b.addEventListener("click", function(){ setSearchBy(b.dataset.by); $("i_search").value=""; whOpen=""; renderWh(); });
+    b.addEventListener("click", function(){ setSearchBy(b.dataset.by); $("i_search").value=""; whOpen=whEdit=""; renderWh(); });
   });
   function whTile(e){
     var st=e.closed?'closed':'open', lab=e.closed?'مغلقة':'مفتوحة';
@@ -1611,7 +1803,7 @@ var XLSX_MINI = (function(){
     var t = d.t!=null ? d.t : (e.closed ? e.whTime : nowHM());
     return '<div class="wexp '+st+'" data-eid="'+esc(e.id)+'">'+
       '<button type="button" class="wexp-h" data-tile="'+esc(e.id)+'"><b class="mono ltr">'+esc(e.plate)+'</b><span class="etype">'+esc(e.cargo)+'</span><span class="etype">▲</span></button>'+
-      '<div class="erows"><span>النوع: <b>'+esc(e.cargo)+'</b> · رقم الإيصال: <b class="mono">'+esc(e.receipt||"—")+'</b></span>'+
+      '<div class="erows"><span>'+(e.merchantName?'التاجر: <b>'+esc(e.merchantName)+'</b> · ':'')+'النوع: <b>'+esc(e.cargo)+'</b> · رقم الإيصال: <b class="mono">'+esc(e.receipt||"—")+'</b></span>'+
         '<span>وقت الرصيف: <b class="mono">'+esc(e.dockTime||"—")+'</b> · '+esc(dmy(e.date))+'</span>'+
         (e.driver ? '<span>السائق: <b>'+esc(e.driver)+'</b></span>' : '')+
         (e.dockNotes ? '<span>ملاحظات الرصيف: <b>'+esc(e.dockNotes)+'</b></span>' : '')+'</div>'+
@@ -1619,7 +1811,8 @@ var XLSX_MINI = (function(){
         (!e.driver ? '<div><label>اسم السائق</label><input class="cw-d" type="text" placeholder="اسم السائق" value="'+esc(d.d!=null?d.d:driverFor(e))+'"></div>' : '')+
         '<div class="cwr"><div><label>الوزن (كجم)</label><input class="cw-w mono ltr" type="text" inputmode="decimal" placeholder="0" value="'+esc(w)+'"></div>'+
         '<div><label>وقت الوصول للمستودع <button type="button" class="now" data-wnow="'+esc(e.id)+'">الآن</button></label><input class="cw-t mono" type="time" value="'+esc(t)+'"></div></div>'+
-        '<div class="cwb"><button class="btn-sea" data-act="complete" data-id="'+esc(e.id)+'">'+(e.closed ? 'حفظ التعديل' : 'إغلاق السيارة 🟢')+'</button></div>'+
+        '<div class="cwb"><button class="btn-sea" data-act="complete" data-id="'+esc(e.id)+'">'+(e.closed ? 'حفظ التعديل' : 'إغلاق السيارة 🟢')+'</button>'+
+          '<button type="button" class="btn-ghost" data-act="cancel" data-id="'+esc(e.id)+'">'+(e.closed ? 'إلغاء التعديل' : 'إلغاء')+'</button></div>'+
       '</div></div>';
   }
   function renderWh(){
@@ -1629,7 +1822,10 @@ var XLSX_MINI = (function(){
     pendingWh=false;
     if(!prefs.shipId){ $("whHead").textContent="اختر الباخرة أولاً."; $("whResults").innerHTML=""; return; }
     var q=toLatin($("i_search").value).trim(), es=entriesOfShip(), list, head;
-    if(!q){ list=es.filter(function(e){ return !e.closed; }).sort(byCreatedAsc); head='سيارات بانتظار المستودع'; }
+    var sel = whEdit ? es.filter(function(e){ return e.id===whEdit; }) : [];
+    if(whEdit && !sel.length) whEdit=whOpen="";
+    if(sel.length){ list=sel; whOpen=whEdit; head = sel[0].closed ? 'تعديل السيارة' : 'إكمال السيارة'; }
+    else if(!q){ list=es.filter(function(e){ return !e.closed; }).sort(byCreatedAsc); head='سيارات بانتظار المستودع'; }
     else {
       list=es.filter(function(e){ return String(searchBy==="receipt" ? (e.receipt||"") : e.plate).indexOf(q)>-1; }).sort(function(a1,b1){
         if(!!a1.closed!==!!b1.closed) return a1.closed?1:-1; return byCreatedDesc(a1,b1); });
@@ -1640,7 +1836,12 @@ var XLSX_MINI = (function(){
     $("whResults").innerHTML = list.length ? '<div class="wgrid">'+list.slice(0,60).map(whTile).join("")+'</div>'
       : (q ? '<div class="empty"><b>لا توجد سيارة بهذا الرقم</b><p>يجب أن يفتحها الرصيف أولاً.</p></div>' : '<div class="empty"><p>لا توجد سيارات بانتظار المستودع حالياً.</p></div>');
   }
-  $("i_search").addEventListener("input", renderWh);
+  $("i_search").addEventListener("input", function(){ if(whEdit){ delete whDraft[whEdit]; whEdit=whOpen=""; } renderWh(); });
+  function cancelWh(id){
+    delete whDraft[id]; whOpen=whEdit=""; pendingWh=false;
+    var a=document.activeElement; if(a && $("whResults").contains(a)) a.blur();
+    renderWh();
+  }
   $("whResults").addEventListener("input", function(ev){
     var card=ev.target.closest(".wexp"); if(!card) return;
     var id=card.dataset.eid, d=whDraft[id]=whDraft[id]||{}, t=ev.target;
@@ -1652,7 +1853,9 @@ var XLSX_MINI = (function(){
   $("whResults").addEventListener("click", function(ev){
     var b=ev.target.closest("button"); if(!b) return;
     var ds=b.dataset;
+    if(ds.act==="cancel"){ cancelWh(ds.id); return; }
     if(ds.tile){
+      if(whEdit){ cancelWh(ds.tile); return; }
       whOpen = (whOpen===ds.tile) ? "" : ds.tile;
       if(whOpen){ var e0=findEntry(whOpen); if(e0 && !e0.closed){ var dr=whDraft[whOpen]=whDraft[whOpen]||{}; if(dr.t==null) dr.t=nowHM(); } }
       pendingWh=false; renderWh(); return;
@@ -1680,7 +1883,7 @@ var XLSX_MINI = (function(){
     var ops=[["set","entries/"+id,patch]];
     if(dEl){ patch.driver=drv; var pk=plateKey(e.plate); ops.push(["set","drivers/"+pk,{ id:pk, plate:e.plate, driver:drv, ts:now }]); }
     cloud.write(ops);
-    delete whDraft[id]; whOpen="";
+    delete whDraft[id]; whOpen=whEdit="";
     toast(e.closed ? "تم حفظ تعديل السيارة." : "تم إغلاق السيارة 🟢 — "+num(w)+" كجم");
     $("i_search").value=""; renderAll();
   }
@@ -1726,11 +1929,11 @@ var XLSX_MINI = (function(){
     return '<button class="edt" data-complete="'+esc(e.id)+'" aria-label="'+(e.closed?'تعديل':'إكمال')+'">'+(e.closed?'✎':'⚖')+'</button>';
   }
   function entTable(recs){
-    var dock=isDock(), asc=recs.slice().sort(byCreatedAsc), seq={};
+    var dock=isDock(), asc=recs.slice().sort(byCreatedAsc), seq={}, mc=shipMerchants().length>1;
     asc.forEach(function(e,i){ seq[e.id]=i+1; });
-    var head='<tr><th>م</th><th>السيارة</th><th>الإيصال</th>'+(dock?'':'<th>السائق</th>')+'<th>الرصيف</th>'+(dock?'':'<th>المستودع</th><th>الوزن</th>')+'<th>الحالة</th><th></th></tr>';
+    var head='<tr><th>م</th><th>السيارة</th>'+(mc?'<th>التاجر</th>':'')+'<th>الإيصال</th>'+(dock?'':'<th>السائق</th>')+'<th>الرصيف</th>'+(dock?'':'<th>المستودع</th><th>الوزن</th>')+'<th>الحالة</th><th></th></tr>';
     var rows=recs.map(function(e){
-      return '<tr><td class="mono">'+seq[e.id]+'</td><td class="mono ltr">'+esc(e.plate)+'</td><td class="mono">'+esc(e.receipt||"—")+'</td>'+
+      return '<tr><td class="mono">'+seq[e.id]+'</td><td class="mono ltr">'+esc(e.plate)+'</td>'+(mc?'<td>'+esc(e.merchantName||"—")+'</td>':'')+'<td class="mono">'+esc(e.receipt||"—")+'</td>'+
         (dock?'':'<td>'+esc(e.driver||"—")+'</td>')+
         '<td class="mono">'+esc(e.dockTime||"—")+'</td>'+
         (dock?'':'<td class="mono">'+esc(e.closed?(e.whTime||"—"):"—")+'</td><td class="mono">'+(e.closed?num(e.whWeight):"—")+'</td>')+
@@ -1741,7 +1944,7 @@ var XLSX_MINI = (function(){
   function entCard(e){
     var dock=isDock();
     return '<div class="ecard'+(e.closed?' closed':'')+'"><div class="ehead"><b class="mono ltr">'+esc(e.plate)+'</b><span class="etype">'+esc(e.cargo)+'</span>'+stBadge(e)+'</div>'+
-      '<div class="erows"><span>رقم الإيصال: <b class="mono">'+esc(e.receipt||"—")+'</b> · الرصيف: <b class="mono">'+esc(e.dockTime||"—")+'</b> · '+esc(dmy(e.date))+'</span>'+
+      '<div class="erows"><span>'+(e.merchantName?'التاجر: <b>'+esc(e.merchantName)+'</b> · ':'')+'رقم الإيصال: <b class="mono">'+esc(e.receipt||"—")+'</b> · الرصيف: <b class="mono">'+esc(e.dockTime||"—")+'</b> · '+esc(dmy(e.date))+'</span>'+
       (!dock && e.closed ? '<span>السائق: <b>'+esc(e.driver||"—")+'</b> · المستودع: <b class="mono">'+esc(e.whTime||"—")+'</b> · الوزن: <b class="mono">'+num(e.whWeight)+' كجم</b></span>' : '')+
       (e.dockNotes ? '<span>ملاحظات: <b>'+esc(e.dockNotes)+'</b></span>' : '')+'</div>'+
       '<div class="racts" style="margin-top:6px;text-align:left">'+actionBtns(e)+'</div></div>';
@@ -1750,17 +1953,17 @@ var XLSX_MINI = (function(){
     var me=normName(prefs.staff);
     return all.filter(sessionMatch);
   }
-  function typeBox(title, list, xl){
+  function typeBox(title, list){
     var gs=groupByType(list), n=0, w=0;
     var rows=gs.map(function(g){
       n+=g.items.length; w+=g.weight;
       return '<div class="cargo-row"><span class="nm">'+esc(g.name)+'</span><span class="qt">'+cars(g.items.length)+'</span>'+
-        (isDock() ? '<span class="wt mono" style="font-size:12px">🟡'+g.open+' · 🟢'+g.closed+'</span>' : '<span class="wt mono">'+num(g.weight)+'</span>')+
-        (xl ? '<button class="xlbtn" data-xl="'+esc(g.name)+'">Excel</button>' : '')+'</div>';
+        '<span class="wt mono">'+num(g.weight)+'</span>'+
+        '</div>';
     }).join("");
     if(!gs.length) rows='<div class="cargo-row"><span class="nm" style="color:var(--ink-soft)">لا توجد سيارات</span></div>';
     return '<div class="cargo-box"><h3>'+esc(title)+'</h3>'+rows+'<div class="cargo-row sum"><span class="nm">الإجمالي</span><span class="qt">'+cars(n)+'</span>'+
-      (isDock()?'':'<span class="wt mono">'+num(w)+'</span>')+'</div></div>';
+      '<span class="wt mono">'+num(w)+'</span>'+'</div></div>';
   }
   function renderList(){
     var dock=isDock();
@@ -1773,10 +1976,9 @@ var XLSX_MINI = (function(){
     if(view==="sum"){
       var wd=workDate();
       var dayList=all.filter(function(e){ return dock ? e.date===wd : (e.closed && eWhDate(e)===wd); });
-      $("list").innerHTML = typeBox("هذه الفترة"+(staffName()?" — "+staffName()+" — "+prefs.shift+" — "+dmy(wd):" (اختر الموظف)"), mineOf(all), true) +
-                            typeBox("اليوم كله — "+dmy(wd)+" (كل الموظفين والفترات)", dayList, false) +
-                            typeBox("كل سيارات الباخرة", all, false);
-      $("list").querySelectorAll("[data-xl]").forEach(function(b){ b.addEventListener("click", function(){ exportMine(b.dataset.xl); }); });
+      $("list").innerHTML = typeBox("هذه الفترة"+(staffName()?" — "+staffName()+" — "+prefs.shift+" — "+dmy(wd):" (اختر الموظف)"), mineOf(all)) +
+                            typeBox("اليوم كله — "+dmy(wd)+" (كل الموظفين والفترات)", dayList) +
+                            typeBox("كل سيارات الباخرة", all);
       return;
     }
     var recs=visibleEntries();
@@ -1802,8 +2004,8 @@ var XLSX_MINI = (function(){
     }
     $("list").innerHTML=recs.map(entCard).join("");
   }
-  function renderAll(){ renderTotals(); renderList(); renderWh(); }
-  function userOnData(){ refreshShipSel(); refreshStaffSel(); ensureEntriesWatch(); renderCargoSelect(); renderAll(); }
+  function renderAll(){ suggestReceipt(); renderTotals(); renderList(); renderWh(); }
+  function userOnData(){ refreshShipSel(); refreshStaffSel(); fillSession(); ensureEntriesWatch(); renderCargoSelect(); renderAll(); }
 
   $("list").addEventListener("click", function(ev){
     var b=ev.target.closest("button"); if(!b) return; var d=b.dataset;
@@ -1816,7 +2018,8 @@ var XLSX_MINI = (function(){
       });
     } else if(d.complete){
       var y=findEntry(d.complete); if(!y) return;
-      setSearchBy("plate"); $("i_search").value=y.plate; whOpen=y.id; pendingWh=false; renderWh();
+      setSearchBy("plate"); $("i_search").value=""; delete whDraft[y.id]; whOpen=whEdit=y.id;
+      if(!y.closed) whDraft[y.id]={ t:nowHM() }; pendingWh=false; renderWh();
       try{ $("blockWh").scrollIntoView({behavior:"smooth", block:"start"}); }catch(z){}
     }
   });
@@ -1835,7 +2038,7 @@ var XLSX_MINI = (function(){
   /* =====================  ملفات Excel  ===================== */
   function colL(n){ var s=""; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26);} return s; }
   function xlText(c){ return String(c && typeof c==="object" ? (c.v==null?"":c.v) : (c==null?"":c)); }
-  function xlLines(txt, w){ return Math.max(1, Math.ceil(xlText(txt).length*1.3/Math.max(w,1))); }
+  function xlLines(txt, w){ return xlText(txt).split("\n").reduce(function(a,l){ return a+Math.max(1, Math.ceil(l.length*1.3/Math.max(w,1))); },0); }
   /* بنّاء ورقة: عنوان، أزواج (اسم/قيمة) مدمجة، جدول، إجمالي — مع ارتفاع صفوف تلقائي */
   function XB(widths){
     var rows=[], merges=[], W=widths.length, C=function(v,s){ return {v:v,s:s}; };
@@ -1965,45 +2168,48 @@ var XLSX_MINI = (function(){
     used[n]=1; return n;
   }
   function fileName(parts){ return parts.map(function(p){ return String(p).replace(/[\\\/:*?"<>|]/g,"-"); }).join("-")+"-"+stamp()+".xlsx"; }
-  function dateSpanOf(list){
-    var ds=[]; list.forEach(function(e){ var d=e.date; if(d && ds.indexOf(d)<0) ds.push(d); }); ds.sort();
-    if(!ds.length) return "—";
-    return ds.length===1 ? dmy(ds[0]) : "من "+dmy(ds[0])+" إلى "+dmy(ds[ds.length-1]);
-  }
-
-  /* ملف لكل نوع: سياراتي أنا (رصيف: التي فتحتها، مستودع: التي أغلقتها) لهذه الباخرة */
-  function exportMine(t){
-    var dock=isDock(), ship=curShip();
-    if(!ship){ toast("اختر الباخرة أولاً."); return; }
-    var mine=mineOf(entriesOfShip()).filter(function(e){ return typeOf(e)===t; }).sort(byCreatedAsc);
-    if(!mine.length){ toast("لا توجد سيارات لهذا النوع."); return; }
-    var C=function(v,s){ return {v:v,s:s}; };
-    var head = dock ? ["م","التاريخ","رقم السيارة","رقم الإيصال","نوع الشحنة","وقت الرصيف","الحالة","ملاحظات الرصيف"]
-                    : ["م","التاريخ","رقم السيارة","رقم الإيصال","نوع الشحنة","اسم السائق","وقت الرصيف","وقت المستودع","ملاحظات الرصيف","الوزن (كجم)"];
-    var widths = dock ? [10,18,20,18,22,16,16,36] : [10,18,20,18,22,26,16,18,36,20];
-    var b=XB(widths);
-    b.title((dock?"سيارات الرصيف":"سيارات المستودع")+" — "+t); b.blank();
-    b.kv("اسم الباخرة", ship.name||"—"); b.kv("الشركة", ship.company||"—"); b.kv("التاريخ", dateSpanOf(mine));
-    b.kv("اسم الموظف", staffName()||"—"); b.kv("فترة الدوام", prefs.shift); b.kv("بدء الدوام", prefs.start||"—");
-    b.kv("انتهاء الدوام", prefs.end||"لم يُسجَّل بعد"); b.kv("نوع الشحنة", t); b.blank();
-    b.head(head);
-    var kg=0;
-    mine.forEach(function(e,i){
-      if(dock) b.row([i+1, dmy(e.date), e.plate, e.receipt||"—", e.cargo, e.dockTime||"", e.closed?"مغلق":"مفتوح", e.dockNotes||""]);
-      else { kg+=Number(e.whWeight)||0; b.row([i+1, dmy(e.whDate||e.date), e.plate, e.receipt||"—", e.cargo, e.driver||"—", e.dockTime||"", e.whTime||"", e.dockNotes||"", C(Number(e.whWeight)||0,5)]); }
-    });
-    b.total("الإجمالي", "عدد السيارات: "+mine.length, dock ? null : kg);
-    var file={ name:fileName(["سيارات",t,staffName()||"موظف"]), u8:XLSX_MINI.build([ b.sheet(safeSheet(t,{})) ]) };
-    saveAndShareMany([file]);
-  }
 
   /* تقرير الباخرة كاملاً للمدير — بلا أي معلومة عن الموظفين */
+  /* عمود «ملاحظات الرصيف» يظهر فقط لسيارات قديمة سُجّلت لها ملاحظة قبل نقل الملاحظات إلى الفترة */
+  function hasNotes(list){ return list.some(function(e){ return !!e.dockNotes; }); }
+  function carHead(list){ return ["م","التاريخ","رقم السيارة","رقم الإيصال","التاجر","نوع الشحنة","اسم السائق","وقت الرصيف","وقت المستودع","الحالة"].concat(hasNotes(list)?["ملاحظات الرصيف"]:[],["الوزن (كجم)"]); }
+  function carW(list){ return [8,16,18,16,22,22,24,16,18,14].concat(hasNotes(list)?[34]:[],[18]); }
+  function carRows(b, list){
+    var C=function(v,s){ return {v:v,s:s}; }, tk=0, hn=hasNotes(list), N=carW(list).length;
+    list.forEach(function(e,i){
+      var w=e.closed ? (Number(e.whWeight)||0) : 0; tk+=w;
+      b.row([i+1, dmy(e.date), e.plate, e.receipt||"—", merName(e), e.cargo, e.driver||"—", e.dockTime||"", e.closed?(e.whTime||""):"—", e.closed?"مغلق":"مفتوح"].concat(hn?[e.dockNotes||""]:[], [e.closed?C(w,5):"—"]));
+    });
+    var tot=[]; for(var i2=0;i2<N;i2++) tot.push(C("",4));
+    tot[2]=C("الإجمالي",4); tot[5]=C("عدد السيارات: "+list.length,4); tot[N-1]=C(tk,4);
+    tot.ht=30; b.row(tot);
+    return tk;
+  }
+  /* ملف فترة واحدة: أوقات الدوام والملاحظات أولاً ثم السيارات — بلا اسم الموظف */
+  function periodWorkbook(ship, p){
+    var C=function(v,s){ return {v:v,s:s}; }, es=p.list.slice().sort(byCreatedAsc), dock=p.sec==="rs", b=XB(carW(es)), sec=dock?"الرصيف":"المستودع";
+    b.title("تقرير فترة "+sec+" — "+(p.shift||"—")+" — "+dmy(p.date)); b.blank();
+    b.kv("وقت بدء الدوام", C(p.start||"لم يُسجَّل",7)); b.kv("وقت انتهاء الدوام", C(p.end||"لم يُسجَّل",7));
+    b.kv("ملاحظات الفترة", p.notes||"لا توجد ملاحظات"); b.blank();
+    b.kv("اسم الباخرة", ship.name||"—"); b.kv("الزبون أو التاجر", merchantNames(ship));
+    b.kv("القسم", sec); b.kv("التاريخ", dmy(p.date)); b.kv("فترة الدوام", p.shift||"—");
+    b.kv("عدد السيارات", C(es.length,5)); b.kv("الوزن المُفرَّغ (كجم)", C(kgOf(es),5)); b.blank();
+    if(es.length){
+      b.head(["م","التاجر","النوع","عدد السيارات","الوزن (كجم)"]);
+      var m={}, order=[];
+      es.forEach(function(e){ var k=merName(e)+"|"+typeOf(e); if(!m[k]){ m[k]={ a:merName(e), t:typeOf(e), n:0, kg:0 }; order.push(k); } m[k].n++; m[k].kg+=kgOf([e]); });
+      order.sort().forEach(function(k,i){ var g=m[k]; b.row([i+1, g.a, g.t, C(g.n,5), C(g.kg,5)]); });
+      b.blank(); b.head(carHead(es)); carRows(b, es);
+    }
+    return { name:fileName(["فترة",sec,p.shift||"دوام",p.date,ship.name||"باخرة"]), u8:XLSX_MINI.build([ b.sheet("تقرير الفترة") ]) };
+  }
   function shipWorkbook(ship, entries){
     var C=function(v,s){ return {v:v,s:s}; };
-    var es=entries.slice().sort(byCreatedAsc), used={}, sheets=[];
+    var es=entries.slice().sort(byCreatedAsc), used={}, sheets=[], ms=effMerchants(ship, es), QH=["الكمية الكلية (كجم)","الكمية المفرغة (كجم)","المتبقي (كجم)"];
+    function kgT(t){ return Math.round(t*1000); }
     var closedList=es.filter(function(e){ return e.closed; });
     var kg=closedList.reduce(function(a,e){ return a+(Number(e.whWeight)||0); },0);
-    var shipTon=Number(ship.weightTon)||0, unlTon=kg/1000, remTon=shipTon-unlTon;
+    var shipTon=shipTotalTon(ship), unlTon=kg/1000, remTon=shipTon-unlTon;
     function group(keyFn){
       var m={}, order=[];
       es.forEach(function(e){ var k=keyFn(e); if(!m[k]){ m[k]={k:k,n:0,c:0,o:0,kg:0}; order.push(k); }
@@ -2012,41 +2218,98 @@ var XLSX_MINI = (function(){
     }
     var s1=XB([26,18,18,18,22,22]);
     s1.title("تقرير الباخرة — "+(ship.name||"")); s1.blank();
-    s1.kv("اسم الباخرة", ship.name||"—"); s1.kv("الشركة", ship.company||"—"); s1.kv("تاريخ الوصول", dmy(ship.date)||"—");
+    s1.kv("اسم الباخرة", ship.name||"—"); s1.kv("الزبون أو التاجر", merchantNames(ship)); s1.kv("تاريخ الوصول", dmy(ship.date)||"—");
     s1.kv("حالة الباخرة", ship.status==="done" ? "مغلقة" : "مفتوحة");
-    s1.kv("وزن الباخرة الإجمالي (طن)", shipTon>0 ? C(shipTon,6) : "غير مُدخَل");
-    s1.kv("المُفرَّغ (طن)", C(unlTon,6));
-    s1.kv("المتبقي بالباخرة (طن)", shipTon>0 ? C(remTon,6) : "—");
+    s1.kv("وزن الباخرة الإجمالي (كجم)", shipTon>0 ? C(Math.round(shipTon*1000),5) : "غير مُدخَل");
+    s1.kv("المُفرَّغ (كجم)", C(kg,5));
+    s1.kv("المتبقي بالباخرة (كجم)", shipTon>0 ? C(Math.round(remTon*1000),5) : "—");
     s1.kv("إجمالي السيارات", C(es.length,5)); s1.kv("سيارات المستودع 🟢", C(closedList.length,5)); s1.kv("سيارات الرصيف 🟡", C(es.length-closedList.length,5));
     s1.blank();
-    s1.head(["النوع","عدد السيارات","مستودع","رصيف","الوزن (كجم)","الوزن (طن)"]);
-    group(typeOf).sort(function(a,b){ return b.kg-a.kg; }).forEach(function(g){ s1.row([g.k, C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5), C(g.kg/1000,6)]); });
+    if(ms.length){
+      s1.head(["التاجر","النوع"].concat(QH,["عدد السيارات"]));
+      var tT=0, tU=0, tR=0, tN=0;
+      ms.forEach(function(m){ m.types.forEach(function(t){
+        var tot=kgT(t.ton), u=kgFor(es,m.id,t.name,""),
+            n=es.filter(function(e){ return merOf(e)===m.id && normName(typeOf(e))===normName(t.name); }).length;
+        tT+=tot; tU+=u; if(tot) tR+=tot-u; tN+=n; s1.row([m.name||"—", t.name, tot?C(tot,5):"—", C(u,5), tot?C(tot-u,5):"—", C(n,5)]);
+      }); });
+      s1.row([C("الإجمالي",4), C("",4), C(tT||"—",4), C(tU,4), C(tT?tR:"—",4), C(tN,4)]);
+      s1.blank();
+    }
+    s1.head(["النوع","عدد السيارات","مستودع","رصيف","الوزن (كجم)"]);
+    group(typeOf).sort(function(a,b){ return b.kg-a.kg; }).forEach(function(g){ s1.row([g.k, C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5)]); });
     s1.blank();
-    s1.head(["التاريخ","عدد السيارات","مستودع","رصيف","الوزن (كجم)","الوزن (طن)"]);
-    group(function(e){ return e.date||""; }).sort(function(a,b){ return a.k<b.k?-1:a.k>b.k?1:0; }).forEach(function(g){ s1.row([dmy(g.k)||"—", C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5), C(g.kg/1000,6)]); });
+    s1.head(["التاريخ","عدد السيارات","مستودع","رصيف","الوزن (كجم)"]);
+    group(function(e){ return e.date||""; }).sort(function(a,b){ return a.k<b.k?-1:a.k>b.k?1:0; }).forEach(function(g){ s1.row([dmy(g.k)||"—", C(g.n,5), C(g.c,5), C(g.o,5), C(g.kg,5)]); });
     sheets.push(s1.sheet(safeSheet("ملخص الباخرة",used)));
 
-    var HEAD=["م","التاريخ","رقم السيارة","رقم الإيصال","نوع الشحنة","اسم السائق","وقت الرصيف","وقت المستودع","الحالة","ملاحظات الرصيف","الوزن (كجم)","الوزن (طن)"];
-    var W=[8,16,18,16,22,24,16,18,14,34,18,16];
+    /* ورقة لكل تاجر: حسبته الخاصة بالتفريغ + سياراته */
+    (merchantsOf(ship).length ? ms : []).forEach(function(m){
+      var mc=es.filter(function(e){ return merOf(e)===m.id; });
+      var b=XB(carW(mc));
+      b.title((m.virt ? "" : "الزبون أو التاجر: ")+m.name+" — "+(ship.name||"")); b.blank();
+      b.kv("اسم الباخرة", ship.name||"—"); b.kv("الزبون أو التاجر", m.name); b.blank();
+      b.head(["النوع"].concat(QH));
+      var a=0, u2=0, r2=0;
+      m.types.forEach(function(t){ var tot=kgT(t.ton), u=kgFor(es,m.id,t.name,""); a+=tot; u2+=u; if(tot) r2+=tot-u; b.row([t.name, tot?C(tot,5):"—", C(u,5), tot?C(tot-u,5):"—"]); });
+      b.row([C("الإجمالي",4), C(a||"—",4), C(u2,4), C(a?r2:"—",4)]);
+      b.blank(); b.head(carHead(mc)); carRows(b, mc);
+      sheets.push(b.sheet(safeSheet(m.virt ? m.name : "تاجر "+m.name,used)));
+    });
+
     function entriesSheet(title, list, nm){
-      var b=XB(W);
+      var b=XB(carW(list));
       b.title(title); b.blank();
-      b.kv("اسم الباخرة", ship.name||"—"); b.kv("الشركة", ship.company||"—"); b.blank();
-      b.head(HEAD);
-      var tk=0;
-      list.forEach(function(e,i){
-        var w=e.closed ? (Number(e.whWeight)||0) : 0; tk+=w;
-        b.row([i+1, dmy(e.date), e.plate, e.receipt||"—", e.cargo, e.driver||"—", e.dockTime||"", e.closed?(e.whTime||""):"—", e.closed?"مغلق":"مفتوح", e.dockNotes||"", e.closed?C(w,5):"—", e.closed?C(w/1000,6):"—"]);
-      });
-      var tot=[]; for(var i2=0;i2<W.length;i2++) tot.push(C("",4));
-      tot[2]=C("الإجمالي",4); tot[4]=C("عدد السيارات: "+list.length,4); tot[10]=C(tk,4); tot[11]=C(tk/1000,7);
-      tot.ht=30; b.row(tot);
+      b.kv("اسم الباخرة", ship.name||"—"); b.kv("الزبون أو التاجر", merchantNames(ship)); b.blank();
+      b.head(carHead(list)); carRows(b, list);
       sheets.push(b.sheet(safeSheet(nm,used)));
     }
     entriesSheet("كل السيارات — "+(ship.name||""), es, "كل السيارات");
     var types=[]; es.forEach(function(e){ var t=typeOf(e); if(types.indexOf(t)<0) types.push(t); });
     types.forEach(function(t){ entriesSheet("نوع الشحنة: "+t+" — "+(ship.name||""), es.filter(function(e){ return typeOf(e)===t; }), "نوع "+t); });
     return { name:fileName(["باخرة",ship.name||"باخرة"]), u8:XLSX_MINI.build(sheets) };
+  }
+  /* تقرير يوم واحد بيومه */
+  function dayWorkbook(ship, list, day){
+    var C=function(v,s){ return {v:v,s:s}; };
+    var es=list.filter(function(e){ return e.date===day || (e.closed && eWhDate(e)===day); }).sort(byCreatedAsc);
+    var openedN=list.filter(function(e){ return e.date===day; }).length;
+    var closedDay=list.filter(function(e){ return e.closed && eWhDate(e)===day; }), kgDay=kgOf(closedDay);
+    var s1=XB([26,22,18,18,22]);
+    s1.title("تقرير يوم "+dmy(day)+" — "+(ship.name||"")); s1.blank();
+    s1.kv("اسم الباخرة", ship.name||"—"); s1.kv("الزبون أو التاجر", merchantNames(ship)); s1.kv("التاريخ", dmy(day));
+    s1.kv("سيارات الرصيف في هذا اليوم", C(openedN,5)); s1.kv("سيارات المستودع (أُغلقت في هذا اليوم)", C(closedDay.length,5));
+    s1.kv("الوزن المُفرَّغ في هذا اليوم (كجم)", C(kgDay,5));
+    s1.blank();
+    s1.head(["التاجر","النوع","سيارات الرصيف","سيارات المستودع","الوزن (كجم)"]);
+    var m={}, order=[];
+    list.forEach(function(e){
+      var o=e.date===day, c=e.closed && eWhDate(e)===day; if(!o && !c) return;
+      var k=merName(e)+"|"+typeOf(e);
+      if(!m[k]){ m[k]={ mer:merName(e), t:typeOf(e), o:0, c:0, kg:0 }; order.push(k); }
+      if(o) m[k].o++; if(c){ m[k].c++; m[k].kg+=Number(e.whWeight)||0; }
+    });
+    var to=0, tc=0, tk=0;
+    order.sort().forEach(function(k){ var g=m[k]; to+=g.o; tc+=g.c; tk+=g.kg; s1.row([g.mer, g.t, C(g.o,5), C(g.c,5), C(g.kg,5)]); });
+    s1.row([C("الإجمالي",4), C("",4), C(to,4), C(tc,4), C(tk,4)]);
+    var used={}, sheets=[ s1.sheet(safeSheet("ملخص اليوم",used)) ];
+    var b=XB(carW(es));
+    b.title("سيارات يوم "+dmy(day)+" — "+(ship.name||"")); b.blank();
+    b.kv("اسم الباخرة", ship.name||"—"); b.kv("التاريخ", dmy(day)); b.blank();
+    b.head(carHead(es)); carRows(b, es);
+    sheets.push(b.sheet(safeSheet("سيارات اليوم",used)));
+    return { name:fileName(["باخرة",ship.name||"باخرة",day]), u8:XLSX_MINI.build(sheets) };
+  }
+  function exportDays(ship){
+    var m=cloud.data().entries[ship.id];
+    if(!m){ toast("لم تُحمَّل سيارات هذه الباخرة بعد، انتظر لحظة وأعد المحاولة."); return; }
+    var list=Object.keys(m).map(function(k){ return m[k]; });
+    if(!list.length){ toast("لا توجد سيارات لهذه الباخرة."); return; }
+    var days={}; list.forEach(function(e){ if(e.date) days[e.date]=1; if(e.closed && eWhDate(e)) days[eWhDate(e)]=1; });
+    var ds=Object.keys(days).sort();
+    if(shDates.length) ds=ds.filter(function(d){ return shDates.indexOf(d)>-1; });
+    if(!ds.length){ toast("لا توجد أيام مطابقة."); return; }
+    saveAndShareMany(ds.map(function(d){ return dayWorkbook(ship, list, d); }));
   }
   function exportShip(ship){
     var m=cloud.data().entries[ship.id];
@@ -2068,7 +2331,7 @@ var XLSX_MINI = (function(){
   function dayMatch(d, dates){ return !dates.length || dates.indexOf(d)>-1; }
   function maxDate(dates){ return dates.length ? dates.slice().sort().pop() : ""; }
   function kgOf(list){ return list.reduce(function(a,e){ return a+(e.closed ? (Number(e.whWeight)||0) : 0); },0); }
-  function fmtTon(x){ return Number(x||0).toLocaleString("en-US",{ maximumFractionDigits:3 }); }
+  function fmtKg(t){ return Math.round(Number(t||0)*1000).toLocaleString("en-US"); }
   function findAdEntry(id){
     var ids=Object.keys(D().entries);
     for(var i=0;i<ids.length;i++){ var e=D().entries[ids[i]][id]; if(e) return e; }
@@ -2112,6 +2375,10 @@ var XLSX_MINI = (function(){
       return true;
     }).sort(byCreatedAsc);
   }
+  function datesUnion(list){
+    var set={}; list.forEach(function(e){ if(e.date) set[e.date]=1; if(e.closed && eWhDate(e)) set[eWhDate(e)]=1; });
+    return Object.keys(set).sort().reverse();
+  }
   function datesOfEntries(list, wh){
     var set={};
     list.forEach(function(e){ var d = wh ? (e.closed ? eWhDate(e) : "") : e.date; if(d) set[d]=1; });
@@ -2119,17 +2386,33 @@ var XLSX_MINI = (function(){
   }
 
   /* ----- جداول السيارات ----- */
+  /* sh: أعداد وأوزان حسب التاريخ والنوع — بلا رقم سيارة أو سائق أو إيصال أو توقيت */
+  function roSumTable(list, mode){
+    var m={}, order=[], wh=mode==="wh", mc=list.some(function(e){ return merName(e)!=="—"; }), T={n:0,c:0,kg:0};
+    list.forEach(function(e){
+      var d=wh?eWhDate(e):(e.date||""), k=[d,merName(e),typeOf(e)].join("|");
+      if(!m[k]){ m[k]={ d:d, a:merName(e), t:typeOf(e), n:0, c:0, kg:0 }; order.push(k); }
+      var g=m[k], w=kgOf([e]); g.n++; T.n++; g.kg+=w; T.kg+=w; if(e.closed){ g.c++; T.c++; }
+    });
+    function cells(g){ return '<td class="mono">'+num(g.kg)+'</td><td class="mono">'+num(g.n)+'</td>'+(wh?'':'<td class="mono">'+num(g.c)+'</td><td class="mono">'+num(g.n-g.c)+'</td>'); }
+    order.sort(function(a,b){ return m[a].d<m[b].d?1:m[a].d>m[b].d?-1:(a<b?-1:1); });
+    return '<div class="tblwrap"><table class="rt"><tr><th>التاريخ</th>'+(mc?'<th>التاجر</th>':'')+'<th>النوع</th><th>الوزن (كجم)</th><th>السيارات</th>'+(wh?'':'<th>🟢 مستودع</th><th>🟡 رصيف</th>')+'</tr>'+
+      order.map(function(k){ var g=m[k]; return '<tr><td class="mono">'+esc(dmy(g.d)||"—")+'</td>'+(mc?'<td>'+esc(g.a)+'</td>':'')+'<td>'+esc(g.t)+'</td>'+cells(g)+'</tr>'; }).join("")+
+      '<tr style="font-weight:700;background:#FFF9EC"><td>الإجمالي</td>'+(mc?'<td></td>':'')+'<td></td>'+cells(T)+'</tr></table></div>';
+  }
   function adEntTable(list, mode){
+    if(ro()) return roSumTable(list, mode);
+    var hn=hasNotes(list);
     var head = mode==="wh"
       ? '<tr><th>م</th><th>التاريخ</th><th>السيارة</th><th>النوع</th><th>السائق</th><th>الوزن</th><th>الوقت</th><th>الموظف</th><th>الدوام</th><th></th></tr>'
       : mode==="dock"
-      ? '<tr><th>م</th><th>التاريخ</th><th>السيارة</th><th>النوع</th><th>الإيصال</th><th>الوقت</th><th>الموظف</th><th>الدوام</th><th>ملاحظات</th><th>الحالة</th><th></th></tr>'
+      ? '<tr><th>م</th><th>التاريخ</th><th>السيارة</th><th>النوع</th><th>الإيصال</th><th>الوقت</th><th>الموظف</th><th>الدوام</th>'+(hn?'<th>ملاحظات</th>':'')+'<th>الحالة</th><th></th></tr>'
       : '<tr><th>م</th><th>التاريخ</th><th>السيارة</th><th>الإيصال</th><th>النوع</th><th>السائق</th><th>الرصيف</th><th>المستودع</th><th>الوزن</th><th>الحالة</th><th></th></tr>';
     var rows=list.map(function(e,i){
       var acts='<td class="racts"><button class="edt" data-aedit="'+esc(e.id)+'">✎</button><button class="del" data-adel="'+esc(e.id)+'">✕</button></td>';
       var base='<td class="mono">'+(i+1)+'</td>';
       if(mode==="wh") return '<tr>'+base+'<td class="mono">'+esc(dmy(eWhDate(e)))+'</td><td class="mono ltr">'+esc(e.plate)+'</td><td>'+esc(e.cargo)+'</td><td>'+esc(e.driver||"—")+'</td><td class="mono">'+num(e.whWeight)+'</td><td class="mono">'+esc(e.whTime||"—")+'</td><td>'+esc(e.whStaff||"—")+'</td><td>'+esc(e.whShift||"—")+'</td>'+acts+'</tr>';
-      if(mode==="dock") return '<tr>'+base+'<td class="mono">'+esc(dmy(e.date))+'</td><td class="mono ltr">'+esc(e.plate)+'</td><td>'+esc(e.cargo)+'</td><td class="mono">'+esc(e.receipt||"—")+'</td><td class="mono">'+esc(e.dockTime||"—")+'</td><td>'+esc(e.dockStaff||"—")+'</td><td>'+esc(e.dockShift||"—")+'</td><td>'+esc(e.dockNotes||"—")+'</td><td>'+stBadge(e)+'</td>'+acts+'</tr>';
+      if(mode==="dock") return '<tr>'+base+'<td class="mono">'+esc(dmy(e.date))+'</td><td class="mono ltr">'+esc(e.plate)+'</td><td>'+esc(e.cargo)+'</td><td class="mono">'+esc(e.receipt||"—")+'</td><td class="mono">'+esc(e.dockTime||"—")+'</td><td>'+esc(e.dockStaff||"—")+'</td><td>'+esc(e.dockShift||"—")+'</td>'+(hn?'<td>'+esc(e.dockNotes||"—")+'</td>':'')+'<td>'+stBadge(e)+'</td>'+acts+'</tr>';
       return '<tr>'+base+'<td class="mono">'+esc(dmy(e.date))+'</td><td class="mono ltr">'+esc(e.plate)+'</td><td class="mono">'+esc(e.receipt||"—")+'</td><td>'+esc(e.cargo)+'</td><td>'+esc(e.driver||"—")+'</td><td class="mono">'+esc(e.dockTime||"—")+'</td><td class="mono">'+esc(e.closed?(e.whTime||"—"):"—")+'</td><td class="mono">'+(e.closed?num(e.whWeight):"—")+'</td><td>'+stBadge(e)+'</td>'+acts+'</tr>';
     }).join("");
     return '<div class="tblwrap"><table class="rt">'+head+rows+'</table></div>';
@@ -2156,11 +2439,11 @@ var XLSX_MINI = (function(){
   /* ----- البواخر ----- */
   function adShipsList(){
     var list=allShips();
-    var h='<button class="newship" data-newship="1">＋ باخرة جديدة</button>';
-    if(!list.length) return h+'<div class="empty"><b>'+(cloud.ready("ships")?'لا توجد بواخر':'جارٍ التحميل…')+'</b><p>اضغط «باخرة جديدة» لفتح أول باخرة، ثم تظهر للرصيف والمستودع.</p></div>';
+    var h=ro() ? '' : '<button class="newship" data-newship="1">＋ باخرة جديدة</button>';
+    if(!list.length) return h+'<div class="empty"><b>'+(cloud.ready("ships")?'لا توجد بواخر':'جارٍ التحميل…')+'</b><p>'+(ro()?'':'اضغط «باخرة جديدة» لفتح أول باخرة، ثم تظهر للرصيف والمستودع.')+'</p></div>';
     h+='<div class="adsub">البواخر ('+list.length+')</div>';
     list.forEach(function(s){
-      h+='<div class="shipcard" data-ship="'+esc(s.id)+'" role="button" tabindex="0"><button class="shipdel" data-shipdel="'+esc(s.id)+'" aria-label="حذف الباخرة">✕</button>'+
+      h+='<div class="shipcard" data-ship="'+esc(s.id)+'" role="button" tabindex="0">'+(ro() ? '' : '<button class="shipdel" data-shipdel="'+esc(s.id)+'" aria-label="حذف الباخرة">✕</button>')+
         '<span class="sn">'+esc(s.name)+' <span class="shipstate '+(s.status==="done"?'off':'on')+'">'+(s.status==="done"?'مغلقة':'مفتوحة')+'</span></span>'+
         '<span class="sc" style="margin-bottom:0">وصول '+esc(dmy(s.date)||"—")+'</span></div>';
     });
@@ -2196,7 +2479,7 @@ var XLSX_MINI = (function(){
     function add(key, name, sec, day, e){
       if(date.length && day>maxDate(date)) return;
       if(!staff[key]){ staff[key]={ name:name, sec:sec, days:{}, n:0, hit:false }; order.push(key); }
-      var m=staff[key]; if(day) m.days[day]=1;
+      var m=staff[key]; if(day) m.days[day+"|"+((sec==="الرصيف" ? e.dockShift : e.whShift)||"")]=1;
       if(dayMatch(day,date)){ m.n++; m.hit=true; }
     }
     list.forEach(function(e){
@@ -2207,29 +2490,32 @@ var XLSX_MINI = (function(){
   }
   function adShipReport(s, list, dates){
     var all=!dates.length, mx=maxDate(dates), multi=dates.length>1;
-    var day=list.filter(function(e){ return dayMatch(e.date,dates); });
-    var shipTon=Number(s.weightTon)||0;
+    var day=list.filter(function(e){ return dayMatch(e.date,dates) || (e.closed && dayMatch(eWhDate(e),dates)); });
+    var shipTon=shipTotalTon(s);
     var unlKg=kgOf(list.filter(function(e){ return all || eWhDate(e)<=mx; }));
     var dayKg=kgOf(list.filter(function(e){ return all || dayMatch(eWhDate(e),dates); }));
     var h=statsHTML(day);
-    h+='<div class="adsub">وزن الباخرة (بالطن)</div><div class="cargo-box">';
-    if(shipTon>0) h+='<div class="cargo-row"><span class="nm">وزن الباخرة الإجمالي</span><span class="wt mono">'+fmtTon(shipTon)+'</span></div>';
+    h+='<div class="adsub">وزن الباخرة (بالكيلوغرام)</div><div class="cargo-box">';
+    if(shipTon>0) h+='<div class="cargo-row"><span class="nm">وزن الباخرة الإجمالي</span><span class="wt mono">'+fmtKg(shipTon)+'</span></div>';
     if(!all){
-      h+='<div class="cargo-row"><span class="nm">المُفرَّغ في '+(multi?'هذه الأيام':'هذا اليوم')+'</span><span class="wt mono">'+fmtTon(dayKg/1000)+'</span></div>'+
-         '<div class="cargo-row"><span class="nm">المُفرَّغ حتى تاريخ '+(multi?'آخر يوم محدّد ('+dmy(mx)+')':'هذا اليوم')+'</span><span class="wt mono">'+fmtTon(unlKg/1000)+'</span></div>';
-    } else h+='<div class="cargo-row"><span class="nm">المُفرَّغ</span><span class="wt mono">'+fmtTon(unlKg/1000)+'</span></div>';
+      h+='<div class="cargo-row"><span class="nm">المُفرَّغ في '+(multi?'هذه الأيام':'هذا اليوم')+'</span><span class="wt mono">'+fmtKg(dayKg/1000)+'</span></div>'+
+         '<div class="cargo-row"><span class="nm">المُفرَّغ حتى تاريخ '+(multi?'آخر يوم محدّد ('+dmy(mx)+')':'هذا اليوم')+'</span><span class="wt mono">'+fmtKg(unlKg/1000)+'</span></div>';
+    } else h+='<div class="cargo-row"><span class="nm">المُفرَّغ</span><span class="wt mono">'+fmtKg(unlKg/1000)+'</span></div>';
     if(shipTon>0){
       var rem=shipTon-unlKg/1000;
-      h+='<div class="cargo-row rem"><span class="nm">الوزن المتبقي بالباخرة</span><span class="wt mono" style="color:'+(rem<0?'var(--alert)':'#1F6E58')+'">'+fmtTon(rem)+'</span></div>';
-    } else h+='<div class="cargo-row"><span class="nm">لم يُدخل وزن الباخرة الإجمالي بعد — عدّله من «تعديل بيانات الباخرة».</span></div>';
+      h+='<div class="cargo-row rem"><span class="nm">الوزن المتبقي بالباخرة</span><span class="wt mono" style="color:'+(rem<0?'var(--alert)':'#1F6E58')+'">'+fmtKg(rem)+'</span></div>';
+    } else h+='<div class="cargo-row"><span class="nm">لم يُدخل وزن الباخرة الإجمالي بعد'+(ro()?'':' — عدّله من «تعديل بيانات الباخرة»')+'.</span></div>';
     h+='</div>';
     if(!all){
       var tm={}, to=[];
       list.forEach(function(e){ var t=typeOf(e); if(tm[t]===undefined){ tm[t]=0; to.push(t); } if(e.closed && eWhDate(e)<=mx) tm[t]+=Number(e.whWeight)||0; });
       to.sort(function(a,b){ return tm[b]-tm[a]; });
-      h+='<div class="adsub">المُفرَّغ حتى هذا التاريخ — حسب النوع (بالطن)</div><div class="cargo-box">'+
-        (to.length ? to.map(function(t){ return '<div class="cargo-row"><span class="nm">'+esc(t)+'</span><span class="wt mono">'+fmtTon(tm[t]/1000)+'</span></div>'; }).join("") : '<div class="cargo-row"><span class="nm">لا بيانات</span></div>')+'</div>';
+      h+='<div class="adsub">المُفرَّغ حتى هذا التاريخ — حسب النوع (بالكيلوغرام)</div><div class="cargo-box">'+
+        (to.length ? to.map(function(t){ return '<div class="cargo-row"><span class="nm">'+esc(t)+'</span><span class="wt mono">'+fmtKg(tm[t]/1000)+'</span></div>'; }).join("") : '<div class="cargo-row"><span class="nm">لا بيانات</span></div>')+'</div>';
     }
+    effMerchants(s, list).forEach(function(m){
+      h+='<div class="adsub">'+merTitle(m)+'</div><div class="cargo-box"><div class="tblwrap"><table class="rt">'+merchantTable(m,list,dates)+'</table></div></div>';
+    });
     var gs=groupByType(day);
     h+='<div class="adsub">السيارات حسب النوع</div><div class="cargo-box"><div class="tblwrap"><table class="rt"><tr><th>النوع</th><th>السيارات</th><th>🟢 مستودع</th><th>🟡 رصيف</th><th>الوزن (كجم)</th></tr>'+
       (gs.length ? gs.map(function(g){ return '<tr><td>'+esc(g.name)+'</td><td class="mono">'+num(g.items.length)+'</td><td class="mono">'+num(g.closed)+'</td><td class="mono">'+num(g.open)+'</td><td class="mono">'+num(g.weight)+'</td></tr>'; }).join("") : '<tr><td colspan="5">لا بيانات</td></tr>')+
@@ -2243,18 +2529,18 @@ var XLSX_MINI = (function(){
 
   /* ----- دولاب القيادة ----- */
   function helmItems(s, list, date){
-    var day=list.filter(function(e){ return dayMatch(e.date,date); });
+    var day=list.filter(function(e){ return dayMatch(e.date,date) || (e.closed && dayMatch(eWhDate(e),date)); });
     var c=day.filter(function(e){ return e.closed; }).length, o=day.length-c;
-    var shipTon=Number(s.weightTon)||0, has=shipTon>0;
+    var shipTon=shipTotalTon(s), has=shipTon>0;
     var unlTon=kgOf(list.filter(function(e){ return !date.length || eWhDate(e)<=maxDate(date); }))/1000;
     var gs=groupByType(day), st=shipStaffTable(s, list, date);
     return [
       { t:"إجمالي السيارات", v:num(day.length), u:"سيارة", note:"مستودع "+num(c)+" · رصيف "+num(o) },
       { t:"سيارات المستودع", v:num(c), u:"سيارة", note:"أكملها المستودع 🟢" },
       { t:"سيارات الرصيف", v:num(o), u:"سيارة", note:"بانتظار المستودع 🟡" },
-      { t:"وزن الباخرة", v:has?fmtTon(shipTon):"—", u:has?"طن":"", note:has?"":"لم يُدخل وزن الباخرة بعد" },
-      { t:"المُفرَّغ", v:fmtTon(unlTon), u:"طن", bar:has?unlTon/shipTon:null },
-      { t:"المتبقي", v:has?fmtTon(shipTon-unlTon):"—", u:has?"طن":"", bar:has?Math.max(0,shipTon-unlTon)/shipTon:null, warn:has&&unlTon>shipTon },
+      { t:"وزن الباخرة", v:has?fmtKg(shipTon):"—", u:has?"كجم":"", note:has?"":"لم يُدخل وزن الباخرة بعد" },
+      { t:"المُفرَّغ", v:fmtKg(unlTon), u:"كجم", bar:has?unlTon/shipTon:null },
+      { t:"المتبقي", v:has?fmtKg(shipTon-unlTon):"—", u:has?"كجم":"", bar:has?Math.max(0,shipTon-unlTon)/shipTon:null, warn:has&&unlTon>shipTon },
       { t:"الأنواع", v:num(gs.length), u:"نوع", list:gs.map(function(g){ return [g.name, cars(g.items.length)+""+(g.weight?" · "+num(g.weight)+" كجم":"")]; }) },
       { t:"الموظفون", v:num(st.length), u:"موظف", list:st.map(function(x){ return [x.name+" — "+x.sec, num(Math.max(1,Object.keys(x.days).length))+" يوم"]; }) }
     ];
@@ -2348,7 +2634,7 @@ var XLSX_MINI = (function(){
       S = S || { name:name, sec:rs?"الرصيف":"المستودع", u:sec, days:{}, n:0, kg:0, types:{}, rows:[] };
       var shift = rs ? e.dockShift : e.whShift, k=day+"|"+p.s.id+"|"+shift;
       if(!byK[k]){ byK[k]={ date:day, ship:p.s.name||"—", shift:shift||"", n:0, kg:0 }; S.rows.push(byK[k]); }
-      var r=byK[k]; r.n++; S.n++; S.days[day]=1; var t=typeOf(e); S.types[t]=(S.types[t]||0)+1;
+      var r=byK[k]; r.n++; S.n++; S.days[day+"|"+(shift||"")]=1; var t=typeOf(e); S.types[t]=(S.types[t]||0)+1;
       if(!rs){ var w=Number(e.whWeight)||0; r.kg+=w; S.kg+=w; }
     });
     if(S){
@@ -2369,9 +2655,8 @@ var XLSX_MINI = (function(){
       '<div class="stat gold"><b class="mono">'+num(S.n)+'</b><small>السيارات</small></div>'+
       (dock?'':'<div class="stat"><b class="mono">'+num(S.kg)+'</b><small>الوزن (كجم)</small></div>')+'</div>';
     h+='<div class="chipsrow">'+Object.keys(S.types).map(function(t){ return '<i>'+esc(t)+' <b class="mono">'+num(S.types[t])+'</b></i>'; }).join("")+'</div>';
-    h+='<div class="cargo-box"><div class="tblwrap"><table class="rt"><tr><th>التاريخ</th><th>الباخرة</th><th>الدوام</th><th>البدء</th><th>الانتهاء</th><th>السيارات</th>'+(dock?'':'<th>الوزن</th>')+'</tr>'+
-      S.rows.map(function(r){ return '<tr><td class="mono">'+(r.date?dmy(r.date):"—")+'</td><td>'+esc(r.ship)+'</td><td>'+esc(r.shift||"—")+'</td><td class="mono">'+esc(r.start||"—")+
-        '</td><td class="mono">'+esc(r.end||"—")+'</td><td class="mono">'+num(r.n)+'</td>'+(dock?'':'<td class="mono">'+num(r.kg)+'</td>')+'</tr>'; }).join("")+'</table></div></div>';
+    h+='<div class="cargo-box"><div class="tblwrap"><table class="rt"><tr><th>التاريخ</th><th>الباخرة</th><th>الدوام</th>'+(ro()?'':'<th>البدء</th><th>الانتهاء</th>')+'<th>السيارات</th>'+(dock?'':'<th>الوزن</th>')+'</tr>'+
+      S.rows.map(function(r){ return '<tr><td class="mono">'+(r.date?dmy(r.date):"—")+'</td><td>'+esc(r.ship)+'</td><td>'+esc(r.shift||"—")+'</td>'+(ro()?'':'<td class="mono">'+esc(r.start||"—")+'</td><td class="mono">'+esc(r.end||"—")+'</td>')+'<td class="mono">'+num(r.n)+'</td>'+(dock?'':'<td class="mono">'+num(r.kg)+'</td>')+'</tr>'; }).join("")+'</table></div></div>';
     return h;
   }
   function adStaffPage(){
@@ -2396,10 +2681,118 @@ var XLSX_MINI = (function(){
         (l.length ? l.map(function(x){ return '<div class="cargo-row"><span class="nm">'+esc(x.name)+'</span><button class="shipdel" style="position:static" data-staffdel="'+esc(x.id)+'" aria-label="حذف الموظف">✕</button></div>'; }).join("")
                   : '<div class="cargo-row"><span class="nm" style="color:var(--ink-soft)">لا يوجد موظفون</span></div>')+'</div>';
     }
-    return '<div class="adsub">الموظفون يظهرون كقائمة منسدلة عند الرصيف والمستودع</div>'+
+    return '<div class="adsub" style="margin-top:22px;font-weight:700">إضافة وحذف الموظفين</div>'+
+      '<div class="adsub">الموظفون يظهرون كقائمة منسدلة عند الرصيف والمستودع</div>'+
       '<div class="cargo-box"><h3>إضافة موظف</h3><div class="adinfo"><div><label for="mg_name">اسم الموظف</label><input id="mg_name" type="text" placeholder="الاسم الكامل"></div>'+
       '<div><label for="mg_sec">القسم</label><select id="mg_sec"><option value="rs">الرصيف</option><option value="ms">المستودع</option></select></div>'+
       '<button class="btn-dark" data-staffadd="1">إضافة</button></div></div>'+col("rs","موظفو الرصيف")+col("ms","موظفو المستودع");
+  }
+
+  function saveMerchants(shipId, ms){
+    cloud.write([["set","ships/"+shipId,{ merchants:ms, company:ms.map(function(m){ return m.name; }).join("، "), ts:Date.now() }]]);
+  }
+  /* جدول التاجر: الصفوف أنواع الحمولة، الكمية الكلية والمفرغة والمتبقي */
+  function merchantTable(m, list, dates){
+    var mx=maxDate(dates), hasD=!!dates.length, tT=0, tU=0, tR=0, tP=0;
+    var rows=m.types.map(function(t){
+      var total=Math.round(t.ton*1000), unl=kgFor(list,m.id,t.name,mx), per=hasD ? kgFor(list,m.id,t.name,"",dates) : 0, rem=total-unl;
+      tT+=total; tU+=unl; tP+=per; if(total) tR+=rem;
+      return '<tr><td>'+esc(t.name)+'</td><td class="mono">'+(total ? num(total) : "—")+'</td><td class="mono">'+num(unl)+'</td>'+
+        '<td class="mono" style="color:'+(total && rem<0?'var(--alert)':'#1F6E58')+'">'+(total ? num(rem) : "—")+'</td>'+
+        (hasD ? '<td class="mono">'+num(per)+'</td>' : '')+'</tr>';
+    }).join("");
+    var head='<tr><th>النوع</th><th>الكمية الكلية (كجم)</th><th>المفرغة (كجم)</th><th>المتبقي (كجم)</th>'+(hasD?'<th>المفرغ في الفترة (كجم)</th>':'')+'</tr>';
+    var tot='<tr style="font-weight:700;background:#FFF9EC"><td>الإجمالي</td><td class="mono">'+(tT?num(tT):"—")+'</td><td class="mono">'+num(tU)+'</td><td class="mono">'+(tT?num(tR):"—")+'</td>'+(hasD?'<td class="mono">'+num(tP)+'</td>':'')+'</tr>';
+    return head+(rows ? rows+tot : '<tr><td colspan="'+(hasD?5:4)+'">لا أنواع معرّفة لهذا التاجر بعد</td></tr>');
+  }
+  function merTitle(m){ return m.virt && m.id==="_" && !m.name ? 'الأنواع المسجّلة' : (m.name==="سيارات بلا تاجر محدد" ? '' : 'الزبون أو التاجر: ')+esc(m.name); }
+  /* ----- تبويب الأنواع: عرض نظيف، والخانات تظهر عند التعديل أو الإضافة فقط ----- */
+  var tyForm="";                                   /* "add|تاجر" أو "e|تاجر|رقم" أو "x|تاجر|اسم" */
+  function tyFormHTML(kind, m, t){
+    var add=kind==="add", id=esc(m.id);
+    return '<div class="tyform">'+
+      '<div class="tyf"><label for="ty_name">اسم النوع</label><input id="ty_name" type="text" placeholder="صويا، ذرة…" value="'+esc(t?t.name:"")+'"'+(kind==="x"?' readonly':'')+'></div>'+
+      '<div class="tyf"><label for="ty_kg">الكمية الكلية (كجم)</label><input id="ty_kg" class="mono ltr" type="text" inputmode="decimal" placeholder="0" value="'+(t&&t.ton?num(Math.round(t.ton*1000)):"")+'"></div>'+
+      '<div class="tyacts"><button class="btn-sea" data-tysave="1">'+(add?'إضافة':'حفظ')+'</button><button class="btn-ghost" data-tycancel="1">إلغاء</button>'+
+      (kind==="e" ? '<button class="tydel" data-typedel="'+id+'|'+t.i+'">حذف النوع</button>' : '')+'</div></div>';
+  }
+  function tyNums(total, unl){
+    var rem=total-unl;
+    function c(l,v,k){ return '<div'+(k?' class="'+k+'"':'')+'><small>'+l+'</small><b>'+v+'</b></div>'; }
+    return '<div class="tynums">'+c('الكلية', total?num(total):"—")+c('المفرغة', num(unl))+c('المتبقي', total?num(rem):"—", total&&rem<0?'neg':'rem')+'</div>';
+  }
+  function tyBar(total, unl){
+    if(!total) return '';
+    var p=unl/total*100, t=(p>0&&p<0.1) ? "أقل من 0.1" : (Math.floor(p*10)/10).toLocaleString("en-US");
+    return '<div class="tybar'+(p>100?' over':'')+'"><i style="width:'+Math.min(100,p).toFixed(1)+'%"></i></div><div class="typct">أُفرغ <b class="ltr" style="unicode-bidi:isolate">'+t+'%</b></div>';
+  }
+  function adTypesTab(s, list){
+    var ms=effMerchants(s, list);
+    if(!ms.length) return '<div class="empty"><b>لا توجد أنواع بعد</b>'+(ro()?'':'<p>أضف التاجر وأنواعه من «تعديل بيانات الباخرة».</p>')+'</div>';
+    var h=(!ro() && !merchantsOf(s).length) ? '<div class="adsub">لتحديد وزن كل نوع اضغط «تعديل بيانات الباخرة»، وستجد الأنواع المسجّلة جاهزة هناك</div>' : '';
+    ms.forEach(function(m){
+      var ed=!ro() && !m.virt, orphan=m.virt && merchantsOf(s).length, T=0, U=0;
+      var rows=m.types.map(function(t){
+        var total=Math.round(t.ton*1000), unl=kgFor(list,m.id,t.name,""), key=(t.extra?"x|":"e|")+m.id+"|"+(t.extra?t.name:t.i);
+        T+=total; U+=unl;
+        if(ed && tyForm===key) return tyFormHTML(t.extra?"x":"e", m, t);
+        return '<div class="tyrow"><div class="tyhead"><strong>'+esc(t.name)+'</strong>'+
+          (ed ? '<button class="tyedit" data-tyopen="'+esc(key)+'">'+(total?'تعديل':'تحديد الكمية')+'</button>' : '')+'</div>'+
+          tyBar(total,unl)+tyNums(total,unl)+'</div>';
+      }).join("");
+      h+='<section class="tycard"><header class="tytop"><div><small>'+(orphan?'تنبيه':m.name?'الزبون أو التاجر':'الباخرة')+'</small><h4>'+esc(m.name||"الأنواع المسجّلة")+'</h4></div>'+
+        '<span class="tyunit">الأوزان بالكيلوغرام</span></header>'+
+        (rows || '<div class="tynone">لا أنواع محدّدة لهذا التاجر بعد</div>')+
+        (m.types.length>1 ? '<div class="tytotal"><strong>الإجمالي</strong>'+tyNums(m.types.every(function(t){ return t.ton>0; }) ? T : 0, U)+'</div>' : '')+
+        (!ed ? '' : tyForm==="add|"+m.id ? tyFormHTML("add", m, null) : '<button class="tyadd" data-tyopen="add|'+esc(m.id)+'">＋ إضافة نوع</button>')+'</section>';
+    });
+    return h;
+  }
+  function tySave(){
+    var s=shipById(adShip); if(!s || !tyForm) return;
+    var p=tyForm.split("|"), kind=p[0], key=p.slice(2).join("|"), nm=$("ty_name").value.trim(), q=kgIn($("ty_kg").value);
+    if(!nm){ toast("أدخل اسم النوع."); $("ty_name").focus(); return; }
+    if(q!=="" && (isNaN(+q) || +q<0)){ toast("أدخل الكمية الكلية بالكيلوغرام بشكل صحيح."); $("ty_kg").focus(); return; }
+    var ms=clone(merchantsOf(s)), m=ms.filter(function(x){ return x.id===p[1]; })[0]; if(!m) return;
+    m.types=m.types||[];
+    var row=kind==="e" ? m.types[+key] : null; if(kind==="e" && !row) return;
+    if(m.types.some(function(t){ return t!==row && normName(t.name)===normName(nm); })){ toast("هذا النوع موجود لهذا التاجر."); return; }
+    if(!row){ row={}; m.types.push(row); }
+    row.name=nm; row.totalTon=q==="" ? 0 : Number(q)/1000;
+    tyForm=""; saveMerchants(s.id, ms); renderAdmin(); toast(kind==="add" ? "تمت إضافة النوع." : "تم الحفظ.");
+  }
+
+  /* ----- فترات الدوام في الباخرة: البدء والانتهاء والملاحظات + Excel لكل فترة ----- */
+  function shipPeriods(s, list){
+    var m={}, sh=D().shifts||{};
+    function get(sec, name, date, shift){
+      var k=[sec,normName(name),date||"",shift||""].join("|");
+      return m[k] || (m[k]={ key:k, sec:sec, staff:name||"—", who:sec+"|"+normName(name), date:date||"", shift:shift||"", start:"", end:"", notes:"", list:[] });
+    }
+    list.forEach(function(e){
+      get("rs", e.dockStaff, e.date, e.dockShift).list.push(e);
+      if(e.closed) get("ms", e.whStaff, eWhDate(e), e.whShift).list.push(e);
+    });
+    Object.keys(sh).forEach(function(id){
+      var x=sh[id], k=[x.section,normName(x.staff),x.date||"",x.shift||""].join("|");
+      if(!m[k] && !(x.ships && x.ships[s.id])) return;
+      var p=get(x.section, x.staff, x.date, x.shift); p.start=x.start||""; p.end=x.end||""; p.notes=String(x.notes||"").trim();
+    });
+    var so={ "صباحي":1, "مسائي":2, "إضافي":3 };
+    return Object.keys(m).map(function(k){ return m[k]; }).sort(function(a,b){
+      return a.date<b.date?1 : a.date>b.date?-1 : (so[a.shift]||9)-(so[b.shift]||9) || (a.sec<b.sec?1:a.sec>b.sec?-1:0) || a.staff.localeCompare(b.staff,"ar"); });
+  }
+  function adPeriodsTab(ps){
+    if(!ps.length) return '<div class="empty"><b>لا توجد فترات</b><p>تظهر الفترة هنا عندما يسجّل الموظف وقت دوامه أو أول سيارة.</p></div>';
+    return ps.map(function(p){
+      function cell(t,v,c){ return '<div><small>'+t+'</small><b class="mono'+(c?' '+c:'')+'">'+v+'</b></div>'; }
+      return '<div class="cargo-box period"><h3>'+(p.sec==="rs"?'الرصيف':'المستودع')+' — '+esc(p.shift||"—")+' — <span class="mono">'+esc(dmy(p.date)||"—")+'</span></h3>'+
+        '<div class="pwho">'+esc(p.staff)+'</div><div class="pgrid">'+
+        (ro() ? '' : cell('بدء الدوام', esc(p.start||"لم يُسجَّل"), p.start?'':'no')+cell('انتهاء الدوام', esc(p.end||"لم يُسجَّل"), p.end?'':'no'))+
+        cell('السيارات', num(p.list.length))+cell('الوزن (كجم)', num(kgOf(p.list)))+'</div>'+
+        (p.notes ? '<div class="pnote"><small>ملاحظات الفترة</small>'+esc(p.notes)+'</div>' : '')+
+        (ro() || p.sec!=="rs" ? '' : '<div class="pact"><button class="exbtn" data-experiod="'+esc(p.key)+'">📥 Excel</button></div>')+'</div>';
+    }).join("");
   }
 
   /* ----- صفحة الباخرة ----- */
@@ -2407,23 +2800,27 @@ var XLSX_MINI = (function(){
     var s=shipById(adShip);
     if(!s){ adShip=""; return adShipsList(); }
     var list=shipEntries(s.id), loaded=D().entries[s.id]!==undefined, tab=adShipTab;
-    var ds=datesOfEntries(list, tab==="wh");
+    var ps = tab==="periods" ? shipPeriods(s, list) : [], pd={}; ps.forEach(function(p){ if(p.date) pd[p.date]=1; });
+    var ds = tab==="periods" ? Object.keys(pd).sort().reverse() : (tab==="rep") ? datesUnion(list) : datesOfEntries(list, tab==="wh");
     shDates=shDates.filter(function(d){ return ds.indexOf(d)>-1; });
     var opts=staffOptsFrom(list, tab==="wh"?"wh":"dock");
+    if(tab==="periods"){ var sn={}; opts=[]; ps.forEach(function(p){ if(!sn[p.who]){ sn[p.who]=1; opts.push({ key:p.who, name:p.staff, sec:p.sec==="rs"?"الرصيف":"المستودع" }); } }); }
     if(adShipStaff!=="all" && !opts.some(function(o){ return o.key===adShipStaff; })) adShipStaff="all";
     var h='<button class="backbtn" data-back="1">‹ كل البواخر</button>'+
       '<div class="shiphead"><div><div class="sn">'+esc(s.name)+' <span class="shipstate '+(s.status==="done"?'off':'on')+'">'+(s.status==="done"?'مغلقة':'مفتوحة')+'</span></div>'+
-      '<div class="sc">'+esc(s.company||"—")+' · وصول '+esc(dmy(s.date)||"—")+(Number(s.weightTon)>0?' · '+fmtTon(s.weightTon)+' طن':'')+'</div></div></div>'+
-      '<div class="shipacts"><button class="btn-ghost" data-shedit="1">تعديل بيانات الباخرة</button>'+
-      '<button class="btn-ghost" data-shstate="1">'+(s.status==="done"?'إعادة فتح الباخرة':'إنهاء الباخرة')+'</button></div>';
+      '<div class="sc">'+esc(merchantNames(s))+' · وصول '+esc(dmy(s.date)||"—")+(shipTotalTon(s)>0?' · '+fmtKg(shipTotalTon(s))+' كجم':'')+'</div></div></div>'+
+      (ro() ? '' : '<div class="shipacts"><button class="btn-ghost" data-shedit="1">تعديل بيانات الباخرة</button>'+
+      '<button class="btn-ghost" data-shstate="1">'+(s.status==="done"?'إعادة فتح الباخرة':'إنهاء الباخرة')+'</button></div>');
     if(!loaded) return h+'<div class="empty"><b>جارٍ تحميل السيارات…</b></div>';
     h+=adHelm(s, list, shDates)+
-      '<button class="exbtn" data-exship="1">📥 Excel</button>'+
+      (ro() ? '' : '<div class="exrow"><button class="exbtn" data-exship="1">📥 Excel</button><button class="exbtn" data-exdays="1">📥 Excel لكل يوم</button></div>')+
       '<div class="filters">'+dateMulti("sh", ds, shDates)+
         (tab==="entries"||tab==="dock" ? statusSelect(adStatus,'data-shstatus="1"') : '')+
-        (tab==="dock"||tab==="wh" ? staffSelectHTML(opts, adShipStaff, 'data-shstaff="1"') : '')+'</div>'+
-      '<div class="viewbar">'+[["entries","السيارات"],["dock","الرصيف"],["wh","المستودع"],["rep","التقرير"]].map(function(t){
+        (tab==="dock"||tab==="wh"||tab==="periods" ? staffSelectHTML(opts, adShipStaff, 'data-shstaff="1"') : '')+'</div>'+
+      '<div class="viewbar six">'+[["entries","السيارات"],["types","الأنواع"],["dock","الرصيف"],["wh","المستودع"],["periods","الفترات"],["rep","التقرير"]].map(function(t){
         return '<button data-st="'+t[0]+'"'+(tab===t[0]?' class="on"':'')+'>'+t[1]+'</button>'; }).join("")+'</div>';
+    if(tab==="types") return h+adTypesTab(s, list);
+    if(tab==="periods") return h+adPeriodsTab(ps.filter(function(p){ return dayMatch(p.date,shDates) && (adShipStaff==="all" || p.who===adShipStaff); }));
     if(tab==="rep") return h+adShipReport(s, list, shDates);
     var mode = tab==="entries" ? "all" : tab;
     var fl=filterEntries(list, mode, shDates, tab==="entries"?"all":adShipStaff, tab==="wh"?"all":adStatus);
@@ -2435,7 +2832,7 @@ var XLSX_MINI = (function(){
   /* ----- العرض العام ----- */
   function renderAdmin(){
     $("adSide").querySelectorAll("[data-sec]").forEach(function(b){ b.classList.toggle("on", b.dataset.sec===adSec); });
-    var ships = adSec==="ships" || adSec==="staffmgr";
+    var ships = adSec==="ships";
     $("adDateBox").style.display = ships ? "none" : "";
     $("adStaff").style.display = ships ? "none" : "";
     if(!ships){
@@ -2450,13 +2847,13 @@ var XLSX_MINI = (function(){
       $("adStaff").innerHTML='<option value="all">كل الموظفين</option>'+so.map(function(o){ return '<option value="'+esc(o.key)+'">'+esc(o.name)+(o.sec?' — '+o.sec:'')+'</option>'; }).join("");
       $("adStaff").value=adStaff;
     }
-    $("adBody").innerHTML = adSec==="dock" ? adSectionView("dock") : adSec==="wh" ? adSectionView("wh") : adSec==="staff" ? adStaffPage() : adSec==="staffmgr" ? adStaffMgr() : (adShip ? adShipPage() : adShipsList());
+    $("adBody").innerHTML = adSec==="dock" ? adSectionView("dock") : adSec==="wh" ? adSectionView("wh") : adSec==="staff" ? adStaffPage()+(ro() || adStaff!=="all" ? "" : adStaffMgr()) : (adShip ? adShipPage() : adShipsList());
   }
   function scheduleAdRender(){
     clearTimeout(adRT);
     adRT=setTimeout(function(){
       var a=document.activeElement;
-      var busy = (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && $("adBody").contains(a)) || helmDrag ||
+      var busy = (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && $("adBody").contains(a)) || helmDrag || (tyForm && $("ty_kg")) ||
                  $("edModal").classList.contains("on") || $("shipModal").classList.contains("on") || $("modal").classList.contains("on");
       if(busy){ scheduleAdRender(); return; }
       if($("admin").classList.contains("active")) renderAdmin();
@@ -2473,7 +2870,7 @@ var XLSX_MINI = (function(){
   $("adMenuBtn").addEventListener("click", function(){ sideOpen(!$("adSide").classList.contains("open")); });
   $("adOv").addEventListener("click", function(){ sideOpen(false); });
   $("adSide").querySelectorAll("[data-sec]").forEach(function(b){
-    b.addEventListener("click", function(){ adSec=b.dataset.sec; adShip=""; adStaff="all"; sideOpen(false); renderAdmin(); });
+    b.addEventListener("click", function(){ tyForm=""; adSec=b.dataset.sec; adShip=""; adStaff="all"; sideOpen(false); renderAdmin(); });
   });
   function dpChange(ev){
     var t=ev.target; if(!t.dataset) return;
@@ -2498,34 +2895,99 @@ var XLSX_MINI = (function(){
   $("adRefresh").addEventListener("click", function(){ renderAdmin(); toast("البيانات تتحدّث تلقائياً."); });
 
   /* ----- باخرة جديدة / تعديل بيانات الباخرة ----- */
-  var shipEditId = "";
+  var shipEditId = "", shMerch = [];
+  function renderShMerch(){
+    $("sh_merchants").innerHTML = shMerch.map(function(m,i){
+      return '<div class="shm"><div class="mrow"><input class="sh-m" data-i="'+i+'" type="text" aria-label="الزبون أو التاجر" placeholder="الزبون أو التاجر" value="'+esc(m.name||"")+'">'+
+        (shMerch.length>1 ? '<button type="button" class="seldel" data-mrm="'+i+'" aria-label="حذف التاجر">✕</button>' : '')+'</div>'+
+        '<div class="shth"><span>النوع</span><span>الوزن (كجم)</span></div>'+
+        m.types.map(function(t,j){
+          return '<div class="shty" data-i="'+i+'" data-j="'+j+'"><input class="sh-tn" type="text" aria-label="اسم النوع" placeholder="صويا، ذرة…" value="'+esc(t.name||"")+'">'+
+            '<input class="sh-tw mono ltr" type="text" inputmode="decimal" aria-label="وزن النوع بالكيلوغرام" placeholder="0" value="'+esc(t.kg||"")+'">'+
+            '<button type="button" class="seldel" data-trm="'+i+'|'+j+'" aria-label="حذف النوع">✕</button></div>'; }).join("")+
+        '<button type="button" class="shadd" data-tadd="'+i+'">＋ إضافة نوع</button></div>';
+    }).join("");
+    shSum();
+  }
+  function kgIn(v){ return toLatin(v).replace(/[,\u066C\s]/g,"").trim(); }
+  function syncShMerch(){
+    document.querySelectorAll("#sh_merchants .sh-m").forEach(function(el){ shMerch[+el.dataset.i].name=el.value; });
+    document.querySelectorAll("#sh_merchants .shty").forEach(function(el){
+      var t=shMerch[+el.dataset.i].types[+el.dataset.j]; t.name=el.querySelector(".sh-tn").value; t.kg=el.querySelector(".sh-tw").value; });
+  }
+  /* مجموع أوزان الأنواع مقابل وزن الباخرة */
+  function shSum(){
+    var t=0, w=Number(kgIn($("sh_weight").value))||0;
+    shMerch.forEach(function(m){ m.types.forEach(function(x){ t+=Number(kgIn(x.kg))||0; }); });
+    $("sh_sum").textContent = t ? "مجموع الأنواع: "+num(t)+" كجم"+(w && Math.round(w)!==Math.round(t) ? " — يختلف عن وزن الباخرة" : "") : "";
+  }
+  $("sh_addm").addEventListener("click", function(){ syncShMerch(); shMerch.push({ id:newId("m"), name:"", types:[{ name:"", kg:"" }] }); renderShMerch(); });
+  $("sh_merchants").addEventListener("click", function(ev){
+    var b=ev.target.closest("button"); if(!b) return; var d=b.dataset;
+    syncShMerch();
+    if(d.mrm!==undefined) shMerch.splice(+d.mrm,1);
+    else if(d.trm!==undefined){ var p=d.trm.split("|"); shMerch[+p[0]].types.splice(+p[1],1); }
+    else if(d.tadd!==undefined) shMerch[+d.tadd].types.push({ name:"", kg:"" });
+    else return;
+    renderShMerch();
+    if(d.tadd!==undefined){ var ns=$("sh_merchants").querySelectorAll('.shty[data-i="'+d.tadd+'"] .sh-tn'); ns[ns.length-1].focus(); }
+  });
+  $("sh_merchants").addEventListener("input", function(ev){
+    var t=ev.target; if(t.classList.contains("sh-tw")){ var v=toLatin(t.value); if(v!==t.value) t.value=v; }
+    syncShMerch(); shSum();
+  });
   function openShipModal(s){
     shipEditId = s ? s.id : "";
     $("shTitle").textContent = s ? "تعديل بيانات الباخرة" : "باخرة جديدة";
     $("shYes").textContent = s ? "حفظ" : "إنشاء";
-    $("sh_name").value = s ? s.name||"" : ""; $("sh_company").value = s ? s.company||"" : "";
-    $("sh_weight").value = s && s.weightTon!=="" && s.weightTon!=null ? s.weightTon : "";
+    $("sh_name").value = s ? s.name||"" : "";
+    var eff = s ? effMerchants(s, shipEntries(s.id)) : [];
+    shMerch = merchantsOf(s).map(function(m){ return { id:m.id, name:m.name }; });
+    if(!shMerch.length) shMerch=[{ id:newId("m"), name:(s && s.company) ? s.company : "", src:"_" }];
+    shMerch.forEach(function(m){
+      var x=eff.filter(function(y){ return y.id===(m.src||m.id); })[0], ts=x ? x.types : [], def=ts.filter(function(t){ return !t.extra; });
+      /* لم تُحدَّد أنواع بعد: نعبّئ الأنواع المسجّلة في السيارات ليضع المدير أوزانها */
+      m.types=(def.length ? def : ts).map(function(t){ return { name:t.name, kg:t.ton ? String(Math.round(t.ton*1000)) : "" }; });
+      if(!m.types.length) m.types=[{ name:"", kg:"" }];
+    });
+    $("sh_weight").value = s && Number(s.weightTon)>0 ? Math.round((Number(s.weightTon)>=500000 ? Number(s.weightTon)/1000 : Number(s.weightTon))*1000) : "";
+    renderShMerch();
     $("sh_date").value = s ? s.date||todayISO() : todayISO();
     $("shipModal").classList.add("on");
   }
-  $("sh_weight").addEventListener("input", function(){ var v=toLatin($("sh_weight").value); if(v!==$("sh_weight").value) $("sh_weight").value=v; });
+  $("sh_weight").addEventListener("input", function(){ var v=toLatin($("sh_weight").value); if(v!==$("sh_weight").value) $("sh_weight").value=v; shSum(); });
   $("shNo").addEventListener("click", function(){ $("shipModal").classList.remove("on"); });
   $("shYes").addEventListener("click", function(){
-    var name=$("sh_name").value.trim(), comp=$("sh_company").value.trim(), w=toLatin($("sh_weight").value).replace(/,/g,"").trim(), dt=$("sh_date").value||todayISO();
+    syncShMerch();
+    var name=$("sh_name").value.trim(), w=kgIn($("sh_weight").value), dt=$("sh_date").value||todayISO();
+    var err="", ms=shMerch.map(function(m){
+      var ts=[], nm=String(m.name||"").trim();
+      m.types.forEach(function(t){
+        var tn=String(t.name||"").trim(), k=kgIn(t.kg);
+        if(!tn){ if(k) err=err||"اكتب اسم النوع بجانب وزنه."; return; }
+        if(k!=="" && (isNaN(+k) || +k<0)) err=err||"أدخل وزن النوع «"+tn+"» بالكيلوغرام بشكل صحيح.";
+        if(ts.some(function(x){ return normName(x.name)===normName(tn); })) err=err||"النوع «"+tn+"» مكرر عند التاجر نفسه.";
+        ts.push({ name:tn, totalTon:k==="" ? 0 : Number(k)/1000 });
+      });
+      if(!nm && ts.length) err=err||"أدخل اسم الزبون أو التاجر.";
+      if(nm && !ts.length && !shipEditId) err=err||"أضف نوعاً واحداً على الأقل للتاجر «"+nm+"».";
+      return { id:m.id, name:nm, types:ts };
+    }).filter(function(m){ return m.name.length>0; });
     if(name.length<2){ toast("أدخل اسم الباخرة."); return; }
-    if(w!=="" && (isNaN(+w) || +w<0)){ toast("أدخل وزن الباخرة بالطن بشكل صحيح."); return; }
+    if(!ms.length){ toast("أدخل اسم الزبون أو التاجر."); return; }
+    if(err){ toast(err); return; }
+    if(w!=="" && (isNaN(+w) || +w<0)){ toast("أدخل وزن الباخرة بالكيلوغرام بشكل صحيح."); return; }
     if(!cloud.ok || !cloud.signedFor("ad")){ toast("غير متصل بالخادم."); return; }
-    var weight = w==="" ? "" : Number(w), now=Date.now();
-    if(shipEditId){ cloud.write([["set","ships/"+shipEditId,{ name:name, company:comp, weightTon:weight, date:dt, ts:now }]]); toast("تم حفظ بيانات الباخرة."); }
+    var weight = w==="" ? "" : Number(w)/1000, now=Date.now(), comp=ms.map(function(m){ return m.name; }).join("، ");
+    if(shipEditId){ cloud.write([["set","ships/"+shipEditId,{ name:name, merchants:ms, company:comp, weightTon:weight, date:dt, ts:now }]]); toast("تم حفظ بيانات الباخرة."); }
     else {
       var id=newId("s");
-      cloud.write([["set","ships/"+id,{ id:id, name:name, company:comp, weightTon:weight, date:dt, status:"active", createdAt:now, ts:now }]]);
-      toast("تم فتح الباخرة. تظهر الآن للرصيف والمستودع.");
+      cloud.write([["set","ships/"+id,{ id:id, name:name, merchants:ms, company:comp, weightTon:weight, date:dt, status:"active", createdAt:now, ts:now }]]);
+      toast("تم فتح الباخرة بأنواعها.");
     }
     $("shipModal").classList.remove("on");
   });
 
-  /* ----- تعديل / حذف سيارة ----- */
   var edId = "";
   function edToggle(){ document.querySelectorAll(".ed-wh").forEach(function(el){ el.classList.toggle("off", $("ed_state").value!=="closed"); }); }
   $("ed_state").addEventListener("change", edToggle);
@@ -2541,7 +3003,7 @@ var XLSX_MINI = (function(){
     if(cargo.length<2){ toast("أدخل نوع الشحنة."); return; }
     if(closed && (w==="" || isNaN(+w) || +w<=0)){ toast("أدخل وزناً صحيحاً للسيارة المغلقة."); return; }
     if(closed && !wt){ toast("أدخل وقت المستودع للسيارة المغلقة."); return; }
-    var now=Date.now(), patch={ plate:plate, cargo:cargo, receipt:toLatin($("ed_receipt").value).trim(), driver:$("ed_driver").value.trim(), dockTime:$("ed_dtime").value,
+    var now=Date.now(), patch={ plate:plate, cargo:cargo, receipt:toLatin($("ed_receipt").value).trim(), merchant:$("ed_merchant").value, merchantName:(merchantsOf(shipById(e.shipId)).filter(function(m){ return m.id===$("ed_merchant").value; })[0]||{}).name||"", driver:$("ed_driver").value.trim(), dockTime:$("ed_dtime").value,
       date:$("ed_date").value||e.date, dockNotes:$("ed_dnotes").value.trim(), ts:now };
     if(closed){ patch.closed=true; patch.whTime=wt; patch.whWeight=Number(w); patch.whDate=e.whDate||todayISO(); patch.closedAt=e.closedAt||now; }
     else { patch.closed=false; patch.whTime=""; patch.whWeight=0; patch.whStaff=""; patch.whShift=""; patch.whDate=""; patch.closedAt=0; }
@@ -2552,6 +3014,10 @@ var XLSX_MINI = (function(){
   });
 
   /* ----- أحداث لوحة المدير (تفويض) ----- */
+  $("adBody").addEventListener("keydown", function(ev){
+    if(!ev.target.id || ev.target.id.indexOf("ty_")!==0) return;
+    if(ev.key==="Enter"){ ev.preventDefault(); tySave(); } else if(ev.key==="Escape"){ tyForm=""; renderAdmin(); }
+  });
   $("adBody").addEventListener("change", function(ev){
     var t=ev.target; if(!t.dataset) return;
     if(t.dataset.shstaff){ adShipStaff=t.value||"all"; renderAdmin(); }
@@ -2567,7 +3033,19 @@ var XLSX_MINI = (function(){
     var b=ev.target.closest ? ev.target.closest("button") : null;
     if(!b) return;
     var d=b.dataset;
+    if(ro() && !(d.back || d.st || d.staffrow)) return;
     if(d.newship){ openShipModal(null); return; }
+    if(d.exdays){ var sx2=shipById(adShip); if(sx2) exportDays(sx2); return; }
+    if(d.tyopen){ tyForm=d.tyopen; renderAdmin(); var fi=$(tyForm.charAt(0)==="a" ? "ty_name" : "ty_kg"); if(fi){ fi.focus(); if(fi.id==="ty_kg") fi.select(); } return; }
+    if(d.tycancel){ tyForm=""; renderAdmin(); return; }
+    if(d.tysave){ tySave(); return; }
+    if(d.typedel){
+      var sd2=shipById(adShip); if(!sd2) return;
+      var parts=d.typedel.split("|"), ms3=clone(merchantsOf(sd2)), m3=ms3.filter(function(x){ return x.id===parts[0]; })[0], row3=m3 && (m3.types||[])[+parts[1]];
+      if(!row3) return;
+      ask("حذف النوع","هل تريد حذف النوع «"+row3.name+"» من جدول «"+m3.name+"»؟ لا تُحذف السيارات المسجّلة.", function(){ m3.types.splice(+parts[1],1); tyForm=""; saveMerchants(sd2.id, ms3); toast("تم حذف النوع."); });
+      return;
+    }
     if(d.staffadd){
       var nm=($("mg_name").value||"").trim(), sec=$("mg_sec").value;
       if(nm.length<2){ toast("أدخل اسم الموظف."); return; }
@@ -2582,8 +3060,8 @@ var XLSX_MINI = (function(){
       ask("حذف الموظف","هل تريد حذف الموظف «"+sx.name+"» من قائمة "+(sx.section==="rs"?"الرصيف":"المستودع")+"؟ لا تتأثر السيارات التي سجّلها سابقاً.", function(){ cloud.write([["del","staff/"+sx.id]]); toast("تم حذف الموظف."); });
       return;
     }
-    if(d.back){ adShip=""; renderAdmin(); return; }
-    if(d.st){ adShipTab=d.st; adShipStaff="all"; renderAdmin(); return; }
+    if(d.back){ tyForm=""; adShip=""; renderAdmin(); return; }
+    if(d.st){ tyForm=""; adShipTab=d.st; adShipStaff="all"; renderAdmin(); return; }
     if(d.staffrow){ adStaff=d.staffrow; renderAdmin(); return; }
     if(d.shedit){ var s1=shipById(adShip); if(s1) openShipModal(s1); return; }
     if(d.shstate){
@@ -2594,14 +3072,23 @@ var XLSX_MINI = (function(){
         { yes:done?"إنهاء":"إعادة فتح", safe:true });
       return;
     }
+    if(d.experiod){
+      var s4=shipById(adShip), pp=s4 && shipPeriods(s4, shipEntries(s4.id)).filter(function(x){ return x.key===d.experiod; })[0];
+      if(pp && pp.sec==="rs") saveAndShareMany([ periodWorkbook(s4, pp) ]);
+      return;
+    }
     if(d.exship){ var s3=shipById(adShip); if(s3) exportShip(s3); return; }
     if(d.aedit){
       var e=findAdEntry(d.aedit); if(!e) return;
       edId=e.id;
+      var msE=merchantsOf(shipById(e.shipId));
+      $("ed_wrap_m").style.display = msE.length ? "" : "none";
+      $("ed_merchant").innerHTML='<option value="">—</option>'+msE.map(function(m){ return '<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>'; }).join("");
+      $("ed_merchant").value=e.merchant||"";
       $("ed_plate").value=e.plate||""; $("ed_cargo").value=e.cargo||""; $("ed_receipt").value=e.receipt||""; $("ed_driver").value=e.driver||"";
-      $("ed_dtime").value=e.dockTime||""; $("ed_date").value=e.date||""; $("ed_dnotes").value=e.dockNotes||"";
+      $("ed_dtime").value=e.dockTime||""; $("ed_date").value=e.date||""; $("ed_dnotes").value=e.dockNotes||""; $("ed_wrap_n").style.display = e.dockNotes ? "" : "none";
       $("ed_state").value=e.closed?"closed":"open"; $("ed_wtime").value=e.whTime||""; $("ed_weight").value=e.closed?e.whWeight:"";
-      var tl={}; Object.keys(D().entries).forEach(function(k){ Object.keys(D().entries[k]).forEach(function(i){ tl[typeOf(D().entries[k][i])]=1; }); });
+      var tl={}; msE.forEach(function(m){ (m.types||[]).forEach(function(t){ tl[t.name]=1; }); }); Object.keys(D().entries).forEach(function(k){ Object.keys(D().entries[k]).forEach(function(i){ tl[typeOf(D().entries[k][i])]=1; }); });
       $("ed_types").innerHTML=Object.keys(tl).map(function(c){ return '<option value="'+esc(c)+'">'; }).join("");
       edToggle(); $("edModal").classList.add("on"); return;
     }
